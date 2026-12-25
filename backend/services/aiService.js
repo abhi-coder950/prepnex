@@ -1,97 +1,236 @@
-let GoogleGenerativeAI = null;
-try {
-  const genAi = require('@google/generative-ai');
-  GoogleGenerativeAI = genAi.GoogleGenerativeAI;
-} catch (e) {
-  console.warn('Google Generative AI SDK not available. Using intelligent local fallbacks.');
+const { GoogleGenAI } = require('@google/genai');
+
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+function createAiError(message, status = 502) {
+  const err = new Error(message);
+  err.status = status;
+  return err;
 }
 
-function getGeminiModel() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || !GoogleGenerativeAI || apiKey.trim() === '' || apiKey.includes('your_gemini')) {
-    return null;
+function getGeminiClient() {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey || apiKey.includes('your_gemini')) {
+    throw createAiError(
+      'AI service is not configured. Missing GEMINI_API_KEY on the server.',
+      503
+    );
   }
+  return new GoogleGenAI({ apiKey });
+}
+
+function parseJsonResponse(rawText) {
+  const cleaned = String(rawText || '')
+    .trim()
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
+
+  if (!cleaned) {
+    throw createAiError('Gemini API returned an empty response.', 502);
+  }
+
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-    return genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    return JSON.parse(cleaned);
   } catch (err) {
-    console.error('Failed to initialize Gemini model:', err.message);
-    return null;
+    console.error('Failed to parse Gemini JSON response:', err.message);
+    throw createAiError('Gemini API returned invalid JSON. Please try again.', 502);
+  }
+}
+
+async function callGeminiJSON(prompt) {
+  const ai = getGeminiClient();
+  try {
+    const response = await ai.models.generateContent({
+      model: DEFAULT_MODEL,
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json'
+      }
+    });
+    return parseJsonResponse(response.text);
+  } catch (err) {
+    if (err.status) throw err;
+    console.error('Gemini API request failed:', err.message);
+    const status = err.statusCode === 429 ? 429 : 502;
+    throw createAiError(
+      `Gemini AI request failed: ${err.message || 'Unknown error'}`,
+      status
+    );
   }
 }
 
 /**
- * 1. AI Interview Questions Generator
+ * 1. AI Resume Analyzer (ATS Score, Strengths, Missing Skills, Improvements)
  */
-async function generateInterviewQuestions(category = 'General', role = 'Software Developer') {
-  const model = getGeminiModel();
-  if (model) {
-    try {
-      const prompt = `You are a Senior Technical Recruiter at a top tech company. Generate 5 realistic, high-impact interview questions for a candidate preparing for the role of "${role}" specializing in "${category}".
-Return ONLY a valid raw JSON array of objects without markdown formatting or backticks:
+async function analyzeResumeWithAI(resumeText, fileName = 'resume') {
+  const trimmedText = String(resumeText || '').trim();
+  if (!trimmedText || trimmedText.length < 10) {
+    throw createAiError(
+      'Could not extract enough readable text from the uploaded resume. Please upload a text-based PDF, DOCX, or TXT file.',
+      400
+    );
+  }
+
+  const prompt = `You are an expert ATS (Applicant Tracking System) evaluator and Technical Recruiter.
+Analyze the following resume ("${fileName}") carefully for campus placements and software engineering roles.
+
+Resume Text:
+"""
+${trimmedText.substring(0, 12000)}
+"""
+
+Return ONLY a valid JSON object matching this exact structure:
+{
+  "score": 0,
+  "keyStrengths": ["Specific strength 1", "Specific strength 2"],
+  "missingSkills": ["Important missing skill 1", "Important missing skill 2"],
+  "improvements": ["Actionable improvement suggestion 1", "Actionable improvement suggestion 2"],
+  "rawFeedback": "A concise 3-4 sentence overall ATS evaluation summary."
+}
+
+Rules:
+- "score" must be an integer from 0 to 100 based strictly on the actual resume content (skills, projects, impact metrics, formatting clues, links, education).
+- Provide 3 to 6 specific items each for "keyStrengths", "missingSkills", and "improvements".
+- Base every point strictly on the provided resume text. Do not invent facts.`;
+
+  const parsed = await callGeminiJSON(prompt);
+
+  const numericScore = Number(parsed.score);
+  const score = Number.isFinite(numericScore)
+    ? Math.max(0, Math.min(100, Math.round(numericScore)))
+    : 0;
+
+  return {
+    score,
+    keyStrengths: Array.isArray(parsed.keyStrengths) ? parsed.keyStrengths : [],
+    improvements: Array.isArray(parsed.improvements) ? parsed.improvements : [],
+    missingSkills: Array.isArray(parsed.missingSkills) ? parsed.missingSkills : [],
+    rawFeedback: typeof parsed.rawFeedback === 'string' && parsed.rawFeedback.trim()
+      ? parsed.rawFeedback.trim()
+      : 'AI resume analysis completed.'
+  };
+}
+
+/**
+ * 2. AI Interview Questions Generator
+ */
+async function generateInterviewQuestions(category = 'General', role = 'Software Developer', difficulty = 'medium', count = 5) {
+  const safeCount = Math.max(1, Math.min(10, Number(count) || 5));
+  const prompt = `You are a Senior Technical Recruiter at a top tech company.
+Generate ${safeCount} fresh, realistic, ${difficulty}-difficulty interview questions for a candidate preparing for the role of "${role}" specializing in "${category}".
+
+Return ONLY a valid JSON array of objects matching this exact structure:
 [
   {
     "id": 1,
     "type": "technical",
+    "difficulty": "${difficulty}",
     "question": "Question text here",
     "evaluationCriteria": "What to look for in a great answer",
-    "suggestedAnswer": "A model answer using STAR or technical breakdown"
+    "suggestedAnswer": "A strong model answer with clear structure"
   }
 ]`;
-      const result = await model.generateContent(prompt);
-      let text = result.response.text().trim();
-      text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-      const parsed = JSON.parse(text);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    } catch (e) {
-      console.warn('Gemini interview generation fallback:', e.message);
-    }
-  }
 
-  // Domain-specific intelligent fallback
-  return [
-    {
-      id: 1,
-      type: 'technical',
-      question: `In ${category}, what are the core architectural tradeoffs you consider when building scalable systems?`,
-      evaluationCriteria: 'Look for modularity, state management, latency considerations, and error handling.',
-      suggestedAnswer: `Focus on decoupling components, caching frequent reads, normalizing vs denormalizing data based on access patterns, and ensuring idempotent API designs.`
-    },
-    {
-      id: 2,
-      type: 'technical',
-      question: `How would you diagnose and resolve a severe performance bottleneck in a ${category} application?`,
-      evaluationCriteria: 'Systematic debugging approach: monitoring, metrics, isolating hotspots, and testing solutions.',
-      suggestedAnswer: `1. Reproduce under load. 2. Profile CPU and memory allocations. 3. Inspect database slow query logs and index usage. 4. Apply optimization and measure diff.`
-    },
-    {
-      id: 3,
-      type: 'behavioral',
-      question: `Describe a situation where you had to learn a completely new framework or tool under tight deadlines.`,
-      evaluationCriteria: 'Candidate shows agility, resourceful learning, reading documentation, and delivering MVP.',
-      suggestedAnswer: `Use STAR format: Describe the project timeline, your learning roadmap (official docs, spike prototypes), how you handled roadblocks, and the delivered outcome.`
-    }
-  ];
+  const parsed = await callGeminiJSON(prompt);
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    throw createAiError('Gemini API did not return a valid list of interview questions.', 502);
+  }
+  return parsed;
 }
 
 /**
- * 2. AI Interview Answer Evaluator (STAR Framework)
+ * 3. Unified Fresh Question Generator (Aptitude MCQs / Interview / Coding)
+ */
+async function generateQuestions({
+  type = 'aptitude',
+  topic = 'General',
+  difficulty = 'medium',
+  count = 5
+} = {}) {
+  const normalizedType = String(type || 'aptitude').toLowerCase();
+  const safeCount = Math.max(1, Math.min(10, Number(count) || 5));
+  const safeDifficulty = ['easy', 'medium', 'hard'].includes(String(difficulty).toLowerCase())
+    ? String(difficulty).toLowerCase()
+    : 'medium';
+
+  if (normalizedType === 'interview') {
+    return generateInterviewQuestions(topic, 'Software Developer', safeDifficulty, safeCount);
+  }
+
+  if (normalizedType === 'coding') {
+    const prompt = `You are a senior competitive programming mentor designing campus placement coding problems.
+Generate ${safeCount} fresh, original ${safeDifficulty}-difficulty coding problems on the topic "${topic}".
+
+Return ONLY a valid JSON array of objects matching this exact structure:
+[
+  {
+    "id": 1,
+    "title": "Problem Title",
+    "difficulty": "${safeDifficulty}",
+    "topic": "${topic}",
+    "description": "Clear problem statement with input/output format",
+    "constraints": "Input size and value constraints",
+    "examples": [
+      {
+        "input": "Example input",
+        "output": "Example output",
+        "explanation": "Why this output is correct"
+      }
+    ],
+    "solutionApproach": "Step-by-step optimal algorithm explanation",
+    "timeComplexity": "e.g., O(n)",
+    "spaceComplexity": "e.g., O(1)",
+    "answer": "Clean reference solution in JavaScript"
+  }
+]`;
+
+    const parsed = await callGeminiJSON(prompt);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      throw createAiError('Gemini API did not return a valid list of coding questions.', 502);
+    }
+    return parsed;
+  }
+
+  // Default: aptitude / mcq
+  const prompt = `You are a campus placement aptitude exam author.
+Generate ${safeCount} fresh, accurate ${safeDifficulty}-difficulty multiple-choice questions (MCQs) on the topic "${topic}".
+
+Return ONLY a valid JSON array of objects matching this exact structure:
+[
+  {
+    "id": 1,
+    "topic": "${topic}",
+    "difficulty": "${safeDifficulty}",
+    "question": "Clear question text",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctAnswer": "Exact text matching one of the 4 options",
+    "explanation": "Clear step-by-step explanation of how to arrive at the answer"
+  }
+]
+
+Rules:
+- Each question must have exactly 4 distinct options.
+- "correctAnswer" must match one of the strings in "options" verbatim.
+- Double-check all math and logic before returning.`;
+
+  const parsed = await callGeminiJSON(prompt);
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    throw createAiError('Gemini API did not return a valid list of MCQ questions.', 502);
+  }
+  return parsed;
+}
+
+/**
+ * 4. AI Interview Answer Evaluator (STAR Framework)
  */
 async function evaluateInterviewAnswer(question, answer, category = 'General') {
   if (!answer || answer.trim().length < 10) {
-    return {
-      score: 3,
-      feedback: 'Answer is too brief. Provide more specific examples, methodologies, and context.',
-      strengths: ['Addressed the topic'],
-      improvements: ['Elaborate with concrete examples', 'Use the STAR method (Situation, Task, Action, Result)'],
-      modelAnswer: 'A strong answer clearly details your technical role, actions taken, and measurable results achieved.'
-    };
+    throw createAiError('Answer is too brief. Please write at least a full sentence before evaluating.', 400);
   }
 
-  const model = getGeminiModel();
-  if (model) {
-    try {
-      const prompt = `You are an expert HR and Engineering Manager. Evaluate this candidate's interview answer:
+  const prompt = `You are an expert HR and Engineering Manager. Evaluate this candidate's interview answer:
 Question: "${question}"
 Category: "${category}"
 Candidate's Answer:
@@ -100,7 +239,7 @@ ${answer}
 """
 
 Evaluate based on clarity, technical correctness, and the STAR framework (Situation, Task, Action, Result).
-Return ONLY a valid JSON object without markdown formatting:
+Return ONLY a valid JSON object matching this exact structure:
 {
   "score": 8,
   "feedback": "Two-sentence constructive assessment.",
@@ -108,53 +247,23 @@ Return ONLY a valid JSON object without markdown formatting:
   "improvements": ["Actionable improvement 1", "Actionable improvement 2"],
   "modelAnswer": "Polished, professional version of this answer"
 }`;
-      const result = await model.generateContent(prompt);
-      let text = result.response.text().trim();
-      text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-      return JSON.parse(text);
-    } catch (e) {
-      console.warn('Gemini answer evaluation fallback:', e.message);
-    }
-  }
 
-  // Local structured rubric evaluator
-  const words = answer.trim().split(/\s+/).length;
-  let score = 5;
-  const strengths = [];
-  const improvements = [];
-
-  if (words > 40) {
-    score += 2;
-    strengths.push('Good level of detail and elaboration');
-  } else {
-    improvements.push('Expand your answer to at least 3-4 sentences');
-  }
-
-  const hasKeywords = answer.toLowerCase().includes('result') || answer.toLowerCase().includes('project') || answer.toLowerCase().includes('learned') || answer.toLowerCase().includes('implemented');
-  if (hasKeywords) {
-    score += 2;
-    strengths.push('Mentions concrete implementation details and outcomes');
-  } else {
-    improvements.push('Incorporate measurable results or lessons learned');
-  }
-
+  const parsed = await callGeminiJSON(prompt);
+  const numericScore = Number(parsed.score);
   return {
-    score: Math.min(10, score),
-    feedback: `Your response shows good technical awareness. To reach top-tier interview standards, structure with clear actions and quantifiable results.`,
-    strengths: strengths.length ? strengths : ['Clear communication'],
-    improvements: improvements.length ? improvements : ['Maintain structured delivery'],
-    modelAnswer: `Start by framing the business/technical context, explain your exact contribution using action verbs, and finish with the quantifiable outcome (e.g. improved speed by 25%).`
+    score: Number.isFinite(numericScore) ? Math.max(0, Math.min(10, Math.round(numericScore))) : 0,
+    feedback: parsed.feedback || 'Evaluation completed.',
+    strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
+    improvements: Array.isArray(parsed.improvements) ? parsed.improvements : [],
+    modelAnswer: parsed.modelAnswer || ''
   };
 }
 
 /**
- * 3. AI Coding Explainer & Socratic Hint Generator
+ * 5. AI Coding Explainer & Socratic Hint Generator
  */
 async function generateCodingHint(title, description, code, errorLog = '') {
-  const model = getGeminiModel();
-  if (model) {
-    try {
-      const prompt = `You are a programming mentor. The student is solving: "${title}".
+  const prompt = `You are a programming mentor. The student is solving: "${title}".
 Description: ${description}
 Student Code:
 \`\`\`
@@ -163,67 +272,41 @@ ${code}
 Error / Failed Output: ${errorLog || 'Code did not produce expected output.'}
 
 Provide a helpful, Socratic hint that guides the student to fix their logic without revealing the complete solution.
-Return ONLY raw JSON without markdown:
+Return ONLY a valid JSON object matching this exact structure:
 {
   "hint": "Key hint guiding their thinking",
   "edgeCase": "An edge case they might have missed",
   "timeComplexityTarget": "e.g., O(n) using Hash Map"
 }`;
-      const result = await model.generateContent(prompt);
-      let text = result.response.text().trim();
-      text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-      return JSON.parse(text);
-    } catch (e) {
-      console.warn('Gemini coding hint fallback:', e.message);
-    }
-  }
 
-  return {
-    hint: `Double-check boundary conditions (empty inputs, single elements, negative values) and verify that your function returns the value instead of just printing it.`,
-    edgeCase: `Watch for duplicate values and array bounds.`,
-    timeComplexityTarget: `Aim for linear O(n) time using an auxiliary Map or two pointers where applicable.`
-  };
+  return callGeminiJSON(prompt);
 }
 
 /**
- * 4. AI Aptitude Step-by-Step Solver & Speed Shortcuts
+ * 6. AI Aptitude Step-by-Step Solver & Speed Shortcuts
  */
 async function explainAptitudeQuestion(question, options, studentAnswer, correctAnswer) {
-  const model = getGeminiModel();
-  if (model) {
-    try {
-      const prompt = `You are a competitive exam tutor for campus placements (Quantitative & Logical Aptitude).
+  const prompt = `You are a competitive exam tutor for campus placements (Quantitative & Logical Aptitude).
 Question: "${question}"
 Options: ${JSON.stringify(options)}
 Correct Answer: "${correctAnswer}"
 Student Answer: "${studentAnswer}"
 
 Provide a step-by-step mathematical explanation and a 30-second speed-math shortcut trick.
-Return ONLY raw JSON:
+Return ONLY a valid JSON object matching this exact structure:
 {
   "stepByStep": "Detailed algebraic solution",
   "shortcutTrick": "Speed math shortcut formula or elimination trick",
   "keyFormula": "The core formula used"
 }`;
-      const result = await model.generateContent(prompt);
-      let text = result.response.text().trim();
-      text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-      return JSON.parse(text);
-    } catch (e) {
-      console.warn('Gemini aptitude explanation fallback:', e.message);
-    }
-  }
 
-  return {
-    stepByStep: `Identify the known variables and express the target quantity using the standard formula. Substitute the given values to solve step-by-step.`,
-    shortcutTrick: `Use option elimination: test extreme values or check divisibility rules to quickly eliminate incorrect choices.`,
-    keyFormula: `Speed = Distance / Time | Work = Rate × Time | CI = P(1 + r/100)^n - P`
-  };
+  return callGeminiJSON(prompt);
 }
 
 module.exports = {
-  getGeminiModel,
+  analyzeResumeWithAI,
   generateInterviewQuestions,
+  generateQuestions,
   evaluateInterviewAnswer,
   generateCodingHint,
   explainAptitudeQuestion

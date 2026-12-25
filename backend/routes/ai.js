@@ -3,22 +3,65 @@ const router = express.Router();
 const { protect } = require('../middleware/auth');
 const {
   generateInterviewQuestions,
+  generateQuestions,
   evaluateInterviewAnswer,
   generateCodingHint,
   explainAptitudeQuestion
 } = require('../services/aiService');
 
+function handleAiError(res, error, fallbackMessage) {
+  console.error(fallbackMessage, error.message);
+  const status = error.status || 500;
+  return res.status(status).json({
+    success: false,
+    message: error.status ? error.message : fallbackMessage
+  });
+}
+
+// @route   POST /api/ai/questions/generate
+// @desc    Generate fresh aptitude/mcq, interview, or coding questions with answers & explanations
+// @access  Private
+router.post('/questions/generate', protect, async (req, res) => {
+  const { type = 'aptitude', topic = 'General', difficulty = 'medium', count = 5 } = req.body || {};
+  const allowedTypes = ['aptitude', 'mcq', 'interview', 'coding'];
+  const normalizedType = String(type).toLowerCase();
+
+  if (!allowedTypes.includes(normalizedType)) {
+    return res.status(400).json({
+      success: false,
+      message: `Invalid question type "${type}". Allowed types: ${allowedTypes.join(', ')}.`
+    });
+  }
+
+  try {
+    const questions = await generateQuestions({
+      type: normalizedType,
+      topic,
+      difficulty,
+      count
+    });
+    res.json({
+      success: true,
+      type: normalizedType,
+      topic,
+      difficulty,
+      questions
+    });
+  } catch (error) {
+    return handleAiError(res, error, 'Failed to generate AI questions');
+  }
+});
+
 // @route   POST /api/ai/interview/generate
-// @desc    Generate personalized interview questions based on category & role
+// @desc    Generate personalized interview questions based on category, role & difficulty
 // @access  Private
 router.post('/interview/generate', protect, async (req, res) => {
-  const { category, role } = req.body;
+  const { category, role, difficulty, count } = req.body || {};
   try {
-    const questions = await generateInterviewQuestions(category, role);
+    const questions = await generateInterviewQuestions(category, role, difficulty, count);
     res.json({ success: true, questions });
   } catch (error) {
-    console.error('AI Interview Generate Error:', error);
-    res.status(500).json({ success: false, message: 'Failed to generate interview questions' });
+    return handleAiError(res, error, 'Failed to generate interview questions');
   }
 });
 
@@ -26,13 +69,12 @@ router.post('/interview/generate', protect, async (req, res) => {
 // @desc    Evaluate student answer using STAR framework
 // @access  Private
 router.post('/interview/evaluate', protect, async (req, res) => {
-  const { question, answer, category } = req.body;
+  const { question, answer, category } = req.body || {};
   try {
     const evaluation = await evaluateInterviewAnswer(question, answer, category);
     res.json({ success: true, evaluation });
   } catch (error) {
-    console.error('AI Interview Evaluate Error:', error);
-    res.status(500).json({ success: false, message: 'Failed to evaluate answer' });
+    return handleAiError(res, error, 'Failed to evaluate answer');
   }
 });
 
@@ -40,13 +82,12 @@ router.post('/interview/evaluate', protect, async (req, res) => {
 // @desc    Get Socratic hint and complexity analysis for coding problem
 // @access  Private
 router.post('/coding/hint', protect, async (req, res) => {
-  const { title, description, code, errorLog } = req.body;
+  const { title, description, code, errorLog } = req.body || {};
   try {
     const hintData = await generateCodingHint(title, description, code, errorLog);
     res.json({ success: true, hintData });
   } catch (error) {
-    console.error('AI Coding Hint Error:', error);
-    res.status(500).json({ success: false, message: 'Failed to generate hint' });
+    return handleAiError(res, error, 'Failed to generate hint');
   }
 });
 
@@ -54,13 +95,12 @@ router.post('/coding/hint', protect, async (req, res) => {
 // @desc    Get step-by-step math solver and 30s shortcut trick
 // @access  Private
 router.post('/aptitude/explain', protect, async (req, res) => {
-  const { question, options, studentAnswer, correctAnswer } = req.body;
+  const { question, options, studentAnswer, correctAnswer } = req.body || {};
   try {
     const explanation = await explainAptitudeQuestion(question, options, studentAnswer, correctAnswer);
     res.json({ success: true, explanation });
   } catch (error) {
-    console.error('AI Aptitude Explain Error:', error);
-    res.status(500).json({ success: false, message: 'Failed to generate explanation' });
+    return handleAiError(res, error, 'Failed to generate explanation');
   }
 });
 
