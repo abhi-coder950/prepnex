@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 function createAiError(message, status = 502) {
   const err = new Error(message);
