@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
+import BackButton from './components/BackButton';
 import { useAuth } from './context/AuthContext';
 import { Link } from 'react-router-dom';
 import {
@@ -525,6 +526,7 @@ const Profile = () => {
       <div className="flex-1 pl-64 pt-16">
         <Navbar title="My Profile" />
         <main className="p-8 max-w-4xl mx-auto text-left space-y-8">
+          <BackButton fallbackTo="/dashboard" label="Back" />
 
           {/* Profile Header */}
           <div className="glass-card p-8 rounded-3xl border border-white/5 relative overflow-hidden">

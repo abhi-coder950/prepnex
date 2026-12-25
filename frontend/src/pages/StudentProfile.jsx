@@ -7,6 +7,7 @@ import {
   CheckCircle, Brain, Code, FileText, MessageSquare, Trophy, Flame, Calendar, Loader2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BackButton from '../components/BackButton';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: User },
@@ -110,6 +111,9 @@ const StudentProfile = () => {
       <div className="relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/5" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-8">
+          <div className="mb-4">
+            <BackButton fallbackTo="/dashboard" label="Back" />
+          </div>
           <div className="flex flex-col sm:flex-row items-start gap-6">
             {/* Avatar */}
             <div className="relative group">

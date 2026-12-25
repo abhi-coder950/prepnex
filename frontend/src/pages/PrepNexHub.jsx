@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, BookOpen, Clock, Users, ArrowRight, Filter, Sparkles } from 'lucide-react';
 import { COURSES } from '../data/courseData';
+import BackButton from '../components/BackButton';
 
 const colorMap = {
   indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', text: 'text-indigo-400', hover: 'hover:border-indigo-500/40' },
@@ -60,6 +61,9 @@ const PrepNexHub = () => {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/5" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+          <div className="mb-4">
+            <BackButton fallbackTo="/dashboard" label="Back" />
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

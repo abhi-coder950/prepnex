@@ -37,14 +37,23 @@ const Landing = () => {
             PrepNex
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-6">
-          <Link to="/hub" className="text-slate-400 hover:text-slate-200 text-sm font-medium transition-colors">
+        <div className="hidden sm:flex items-center gap-3">
+          <Link
+            to="/hub"
+            className="bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-500/40 text-slate-200 hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all"
+          >
             Course Library
           </Link>
-          <a href="#features" className="text-slate-400 hover:text-slate-200 text-sm font-medium transition-colors">
+          <a
+            href="#features"
+            className="bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-500/40 text-slate-200 hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all"
+          >
             Features
           </a>
-          <a href="#how-it-works" className="text-slate-400 hover:text-slate-200 text-sm font-medium transition-colors">
+          <a
+            href="#how-it-works"
+            className="bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-500/40 text-slate-200 hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all"
+          >
             How It Works
           </a>
         </div>

@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Search, BookOpen, Clock, ChevronRight, Filter } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import courseRoadmaps from '../data/courseRoadmaps';
 
 const categories = ['All', 'Engineering', 'Computer', 'Commerce', 'Management', 'Science', 'Arts', 'ITI', 'Other'];
@@ -55,6 +56,9 @@ export default function PlacementPrep() {
       <div className="flex-1 pl-64 pt-16">
         <Navbar title="Placement Preparation" />
         <main className="p-8 max-w-7xl mx-auto">
+          <div className="mb-4">
+            <BackButton fallbackTo="/dashboard" label="Back" />
+          </div>
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-white mb-2">Placement Preparation</h1>
             <p className="text-slate-400 text-lg">

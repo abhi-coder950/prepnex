@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLocation } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import localCodingQuestions from '../data/localCodingQuestions';
 import {
   Code, Terminal, Play, Send, ChevronLeft, CheckCircle2, XCircle,
@@ -353,6 +354,7 @@ const CodingArena = () => {
         <div className="flex-1 overflow-hidden flex">
           {!activeQuestion ? (
             <main className="flex-1 p-8 overflow-y-auto max-w-6xl mx-auto text-left space-y-6">
+          <BackButton fallbackTo="/dashboard" label="Back" />
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-white tracking-tight">Coding Question Library</h2>

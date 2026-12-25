@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { categoryMeta } from '../data/aptitudeQuestions';
 import {
   BookOpen,
@@ -185,6 +186,9 @@ const AptitudeArena = () => {
         <Navbar title="Aptitude Assessment Arena" />
 
         <main className="p-8 max-w-5xl mx-auto text-left">
+          <div className="mb-4">
+            <BackButton fallbackTo="/dashboard" label="Back" />
+          </div>
 
           {/* 1. Category Selection View */}
           {!activeTest && !result && (
