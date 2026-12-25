@@ -19,11 +19,17 @@ function handleAiError(res, error, fallbackMessage) {
 }
 
 // @route   POST /api/ai/questions/generate
-// @desc    Generate fresh aptitude/mcq, interview, or coding questions with answers & explanations
+// @desc    Generate fresh practice, important, aptitude/mcq, interview, coding, or mock questions
 // @access  Private
 router.post('/questions/generate', protect, async (req, res) => {
-  const { type = 'aptitude', topic = 'General', difficulty = 'medium', count = 5 } = req.body || {};
-  const allowedTypes = ['aptitude', 'mcq', 'interview', 'coding'];
+  const {
+    type = 'aptitude',
+    topic = 'General',
+    difficulty = 'medium',
+    count = 5,
+    excludeQuestions = []
+  } = req.body || {};
+  const allowedTypes = ['aptitude', 'mcq', 'practice', 'important', 'interview', 'coding', 'mock'];
   const normalizedType = String(type).toLowerCase();
 
   if (!allowedTypes.includes(normalizedType)) {
@@ -38,7 +44,8 @@ router.post('/questions/generate', protect, async (req, res) => {
       type: normalizedType,
       topic,
       difficulty,
-      count
+      count,
+      excludeQuestions
     });
     res.json({
       success: true,

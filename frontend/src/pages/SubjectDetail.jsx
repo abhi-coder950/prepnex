@@ -1,14 +1,20 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronRight, BookOpen, FileText, Lightbulb, MessageSquare,
-  CheckCircle, XCircle, Clock, Target, ArrowRight, Play, Award, Code
+  CheckCircle, XCircle, Clock, Target, ArrowRight, Play, Award, Code,
+  Sparkles, Loader2
 } from 'lucide-react';
 import { COURSES } from '../data/courseData';
-import { PRACTICE_QUESTIONS_BY_COURSE } from '../data/practiceQuestions';
-import { MCQS_BY_COURSE } from '../data/mcqQuestions';
-import { INTERVIEW_QUESTIONS_BY_COURSE } from '../data/interviewQuestions';
+import { useAuth } from '../context/AuthContext';
+import {
+  getSubjectQuestions,
+  getImportantQuestions,
+  shuffleMcqOptions,
+  normalizeDifficulty,
+  isCodingSubject
+} from '../utils/courseQuestionHelper';
 
 const CODING_COURSES = ['bca', 'bca-ai', 'bca-cyber', 'mca', 'btech-cse', 'btech-it', 'diploma', 'polytechnic'];
 
@@ -49,47 +55,210 @@ const CODING_QUESTIONS = [
 const SubjectDetail = () => {
   const { courseId, semester, subject } = useParams();
   const navigate = useNavigate();
+  const { apiUrl } = useAuth();
   const [activeTab, setActiveTab] = useState('practice');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [expandedQuestion, setExpandedQuestion] = useState(null);
   const [mcqSelected, setMcqSelected] = useState({});
   const [mcqSubmitted, setMcqSubmitted] = useState({});
+  const [aiQuestions, setAiQuestions] = useState({ practice: [], important: [], mcqs: [], interview: [], coding: [], mock: [] });
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState('');
 
   const course = COURSES.find(c => c.id === courseId);
   const subjectName = decodeURIComponent(subject);
-  const isCodingCourse = CODING_COURSES.includes(courseId);
+  const isCodingCourse = CODING_COURSES.includes(courseId) && isCodingSubject(subjectName);
   const TABS = isCodingCourse ? [...TABS_BASE, CODING_TAB] : TABS_BASE;
 
-  const practiceQuestions = useMemo(() => {
-    let qs = PRACTICE_QUESTIONS_BY_COURSE[courseId] || [];
-    if (selectedDifficulty !== 'all') {
-      qs = qs.filter(q => q.difficulty === selectedDifficulty);
+  useEffect(() => {
+    setSelectedDifficulty('all');
+    setExpandedQuestion(null);
+    setMcqSelected({});
+    setMcqSubmitted({});
+    setAiQuestions({ practice: [], important: [], mcqs: [], interview: [], coding: [], mock: [] });
+    setAiError('');
+    if (!isCodingCourse) {
+      setActiveTab(prev => (prev === 'coding' ? 'practice' : prev));
     }
-    return qs;
-  }, [courseId, selectedDifficulty]);
+  }, [courseId, subjectName, isCodingCourse]);
+
+  const basePractice = useMemo(
+    () => getSubjectQuestions({ courseId, subjectName, type: 'practice' }).questions,
+    [courseId, subjectName]
+  );
+
+  const baseMcqs = useMemo(
+    () => getSubjectQuestions({ courseId, subjectName, type: 'mcqs' }).questions,
+    [courseId, subjectName]
+  );
+
+  const baseInterview = useMemo(
+    () => getSubjectQuestions({ courseId, subjectName, type: 'interview' }).questions,
+    [courseId, subjectName]
+  );
+
+  const allSubjectPractice = useMemo(
+    () => [...aiQuestions.practice, ...basePractice],
+    [aiQuestions.practice, basePractice]
+  );
+
+  const practiceQuestions = useMemo(() => {
+    if (selectedDifficulty === 'all') return allSubjectPractice;
+    return allSubjectPractice.filter(q => q.difficulty === selectedDifficulty);
+  }, [allSubjectPractice, selectedDifficulty]);
 
   const importantQuestions = useMemo(() => {
-    let qs = (PRACTICE_QUESTIONS_BY_COURSE[courseId] || []).filter(q => q.difficulty === 'hard');
-    if (selectedDifficulty !== 'all') {
-      qs = qs.filter(q => q.difficulty === selectedDifficulty);
-    }
-    return qs;
-  }, [courseId, selectedDifficulty]);
+    const baseImp = getImportantQuestions(basePractice, selectedDifficulty);
+    const aiImp = selectedDifficulty === 'all'
+      ? aiQuestions.important
+      : aiQuestions.important.filter(q => q.difficulty === selectedDifficulty);
+    return [...aiImp, ...baseImp];
+  }, [aiQuestions.important, basePractice, selectedDifficulty]);
 
   const mcqs = useMemo(() => {
-    let qs = MCQS_BY_COURSE[courseId] || [];
-    if (selectedDifficulty !== 'all') {
-      qs = qs.filter(q => q.difficulty === selectedDifficulty);
-    }
-    return qs;
-  }, [courseId, selectedDifficulty]);
+    const combined = [...aiQuestions.mcqs, ...baseMcqs];
+    if (selectedDifficulty === 'all') return combined;
+    return combined.filter(q => q.difficulty === selectedDifficulty);
+  }, [aiQuestions.mcqs, baseMcqs, selectedDifficulty]);
 
-  const interviewQuestions = INTERVIEW_QUESTIONS_BY_COURSE[courseId] || [];
+  const interviewQuestions = useMemo(
+    () => [...aiQuestions.interview, ...baseInterview],
+    [aiQuestions.interview, baseInterview]
+  );
+
+  const codingProblems = useMemo(
+    () => [...aiQuestions.coding, ...CODING_QUESTIONS],
+    [aiQuestions.coding]
+  );
+
+  const handleGenerateWithAI = async (targetTab = activeTab) => {
+    const apiType = targetTab === 'mcqs' ? 'aptitude'
+      : targetTab === 'interview' ? 'interview'
+      : targetTab === 'coding' ? 'coding'
+      : targetTab === 'important' ? 'important'
+      : targetTab === 'mock' ? 'mock'
+      : 'practice';
+    const diffParam = selectedDifficulty === 'all'
+      ? (targetTab === 'important' ? 'hard' : 'medium')
+      : selectedDifficulty;
+    const token = localStorage.getItem('token');
+
+    // Pass already-shown questions so Gemini always returns fresh, unique items
+    const existingList = targetTab === 'mcqs' ? mcqs
+      : targetTab === 'interview' ? interviewQuestions
+      : targetTab === 'important' ? importantQuestions
+      : targetTab === 'coding' ? codingProblems
+      : targetTab === 'mock' ? aiQuestions.mock
+      : practiceQuestions;
+    const excludeQuestions = existingList
+      .slice(0, 20)
+      .map(item => item.question || item.title)
+      .filter(Boolean);
+
+    setAiLoading(true);
+    setAiError('');
+    try {
+      const res = await fetch(`${apiUrl}/ai/questions/generate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          type: apiType,
+          topic: `${subjectName} (${course?.shortName || courseId})`,
+          difficulty: diffParam,
+          count: targetTab === 'mock' ? 3 : 5,
+          excludeQuestions
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.questions)) {
+        throw new Error(data.message || 'Could not generate AI questions right now.');
+      }
+
+      const stamp = Date.now();
+      if (targetTab === 'mcqs') {
+        const formatted = data.questions.map((q, idx) => {
+          const opts = Array.isArray(q.options) && q.options.length > 0 ? q.options : ['Option A', 'Option B', 'Option C', 'Option D'];
+          const answerIdx = Math.max(0, opts.indexOf(q.correctAnswer));
+          return shuffleMcqOptions({
+            id: `ai-mcq-${stamp}-${idx}`,
+            question: q.question,
+            options: opts,
+            answer: answerIdx,
+            explanation: q.explanation || 'AI-generated explanation.',
+            difficulty: normalizeDifficulty(q.difficulty || diffParam)
+          });
+        });
+        setAiQuestions(prev => ({ ...prev, mcqs: [...formatted, ...prev.mcqs] }));
+      } else if (targetTab === 'interview') {
+        const formatted = data.questions.map((q, idx) => ({
+          id: `ai-int-${stamp}-${idx}`,
+          question: q.question,
+          answer: q.suggestedAnswer || q.evaluationCriteria || '',
+          difficulty: normalizeDifficulty(q.difficulty || diffParam)
+        }));
+        setAiQuestions(prev => ({ ...prev, interview: [...formatted, ...prev.interview] }));
+      } else if (targetTab === 'important') {
+        const formatted = data.questions.map((q, idx) => ({
+          id: `ai-imp-${stamp}-${idx}`,
+          question: q.question,
+          answer: q.answer || q.explanation || '',
+          difficulty: normalizeDifficulty(q.difficulty || diffParam)
+        }));
+        setAiQuestions(prev => ({ ...prev, important: [...formatted, ...prev.important] }));
+      } else if (targetTab === 'coding') {
+        const formatted = data.questions.map((q, idx) => ({
+          id: `ai-code-${stamp}-${idx}`,
+          title: q.title || `Coding Problem ${idx + 1}`,
+          difficulty: normalizeDifficulty(q.difficulty || diffParam),
+          description: q.description || '',
+          inputFormat: q.inputFormat || '',
+          outputFormat: q.outputFormat || '',
+          constraints: q.constraints || '',
+          sampleInput: q.sampleInput || '',
+          sampleOutput: q.sampleOutput || '',
+          explanation: q.explanation || '',
+          testCases: Array.isArray(q.testCases) && q.testCases.length > 0
+            ? q.testCases
+            : [{ input: String(q.sampleInput || ''), expectedOutput: String(q.sampleOutput || ''), isHidden: false }],
+          starterCode: Array.isArray(q.starterCode) && q.starterCode.length > 0
+            ? q.starterCode
+            : [{ language: 'javascript', template: 'function solution() {\n  // Write your solution here\n}' }]
+        }));
+        setAiQuestions(prev => ({ ...prev, coding: [...formatted, ...prev.coding] }));
+      } else if (targetTab === 'mock') {
+        const formatted = data.questions.map((t, idx) => ({
+          id: `ai-mock-${stamp}-${idx}`,
+          title: t.title || `${subjectName} AI Mock Test ${idx + 1}`,
+          totalQuestions: t.totalQuestions || 25,
+          duration: t.duration || '45 min',
+          difficulty: normalizeDifficulty(t.difficulty || diffParam),
+          topics: Array.isArray(t.topics) && t.topics.length > 0 ? t.topics : [subjectName]
+        }));
+        setAiQuestions(prev => ({ ...prev, mock: [...formatted, ...prev.mock] }));
+      } else {
+        const formatted = data.questions.map((q, idx) => ({
+          id: `ai-prac-${stamp}-${idx}`,
+          question: q.question,
+          answer: q.answer || (q.correctAnswer ? `${q.correctAnswer} — ${q.explanation || ''}` : (q.explanation || '')),
+          difficulty: normalizeDifficulty(q.difficulty || diffParam)
+        }));
+        setAiQuestions(prev => ({ ...prev, practice: [...formatted, ...prev.practice] }));
+      }
+    } catch (err) {
+      setAiError(err.message || 'AI generation failed. Please try again.');
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const MOCK_TESTS = [
-    { id: 'mock-1', title: `${course?.shortName || 'Course'} Fundamentals Test`, totalQuestions: 25, duration: '45 min', difficulty: 'easy', topics: ['Core Concepts', 'Fundamentals', 'Basic Theory'] },
-    { id: 'mock-2', title: `${course?.shortName || 'Course'} Intermediate Test`, totalQuestions: 30, duration: '60 min', difficulty: 'medium', topics: ['Applied Concepts', 'Problem Solving', 'Analysis'] },
-    { id: 'mock-3', title: `${course?.shortName || 'Course'} Advanced Test`, totalQuestions: 35, duration: '75 min', difficulty: 'hard', topics: ['Advanced Topics', 'Complex Problems', 'Critical Thinking'] },
+    ...aiQuestions.mock,
+    { id: 'mock-1', title: `${subjectName} Fundamentals Test`, totalQuestions: 25, duration: '45 min', difficulty: 'easy', topics: [`${subjectName} Basics`, 'Core Concepts', 'Definitions'] },
+    { id: 'mock-2', title: `${subjectName} Intermediate Test`, totalQuestions: 30, duration: '60 min', difficulty: 'medium', topics: [`${subjectName} Applications`, 'Problem Solving', 'Analysis'] },
+    { id: 'mock-3', title: `${subjectName} Advanced Test`, totalQuestions: 35, duration: '75 min', difficulty: 'hard', topics: [`Advanced ${subjectName}`, 'Edge Cases', 'Placement Level'] },
   ];
 
   if (!course) {
@@ -441,7 +610,7 @@ const SubjectDetail = () => {
       case 'coding':
         return (
           <div className="space-y-3">
-            {CODING_QUESTIONS.map((q, i) => (
+            {codingProblems.map((q, i) => (
               <motion.div
                 key={q.id}
                 initial={{ opacity: 0, y: 10 }}
@@ -510,7 +679,7 @@ const SubjectDetail = () => {
                   : tab.id === 'interview' ? interviewQuestions.length
                   : tab.id === 'mcqs' ? mcqs.length
                   : tab.id === 'mock' ? MOCK_TESTS.length
-                  : tab.id === 'coding' ? CODING_QUESTIONS.length
+                  : tab.id === 'coding' ? codingProblems.length
                   : 0;
 
                 return (
@@ -534,11 +703,26 @@ const SubjectDetail = () => {
 
           {/* Main Content */}
           <div className="flex-1 min-w-0">
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex items-center justify-between gap-3 flex-wrap">
               <h2 className="text-sm font-semibold text-slate-300">
                 {TABS.find(t => t.id === activeTab)?.label}
               </h2>
+              {['practice', 'important', 'interview', 'mcqs', 'mock', 'coding'].includes(activeTab) && (
+                <button
+                  onClick={() => handleGenerateWithAI(activeTab)}
+                  disabled={aiLoading}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  {aiLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                  {aiLoading ? 'Generating...' : 'Generate Fresh with AI'}
+                </button>
+              )}
             </div>
+            {aiError && (
+              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+                {aiError}
+              </div>
+            )}
             {renderTabContent()}
           </div>
         </div>

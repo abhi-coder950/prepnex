@@ -141,27 +141,81 @@ Return ONLY a valid JSON array of objects matching this exact structure:
 }
 
 /**
- * 3. Unified Fresh Question Generator (Aptitude MCQs / Interview / Coding)
+ * 3. Unified Fresh Question Generator (Practice / Important / MCQs / Interview / Coding / Mock)
  */
 async function generateQuestions({
   type = 'aptitude',
   topic = 'General',
   difficulty = 'medium',
-  count = 5
+  count = 5,
+  excludeQuestions = []
 } = {}) {
   const normalizedType = String(type || 'aptitude').toLowerCase();
   const safeCount = Math.max(1, Math.min(10, Number(count) || 5));
   const safeDifficulty = ['easy', 'medium', 'hard'].includes(String(difficulty).toLowerCase())
     ? String(difficulty).toLowerCase()
     : 'medium';
+  const excludeList = Array.isArray(excludeQuestions)
+    ? excludeQuestions.filter(Boolean).slice(0, 25).map(q => String(q).substring(0, 140))
+    : [];
+  const avoidClause = excludeList.length > 0
+    ? `\nDo NOT repeat or closely paraphrase any of these already-shown questions:\n${excludeList.map(q => `- ${q}`).join('\n')}\n`
+    : '';
 
   if (normalizedType === 'interview') {
-    return generateInterviewQuestions(topic, 'Software Developer', safeDifficulty, safeCount);
+    const prompt = `You are a Senior Technical Recruiter.
+Generate ${safeCount} fresh, unique, ${safeDifficulty}-difficulty interview questions STRICTLY about "${topic}".
+Do NOT include unrelated topics.${avoidClause}
+
+Return ONLY a valid JSON array of objects matching this exact structure:
+[
+  {
+    "id": 1,
+    "type": "technical",
+    "difficulty": "${safeDifficulty}",
+    "question": "Question strictly about ${topic}",
+    "evaluationCriteria": "What to look for in a great answer",
+    "suggestedAnswer": "A strong, clear, technically accurate model answer"
+  }
+]`;
+
+    const parsed = await callGeminiJSON(prompt);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      throw createAiError('Gemini API did not return a valid list of interview questions.', 502);
+    }
+    return parsed;
+  }
+
+  if (normalizedType === 'practice' || normalizedType === 'important') {
+    const label = normalizedType === 'important'
+      ? 'high-priority exam and placement (most important)'
+      : 'conceptual and applied practice';
+    const prompt = `You are a university professor and placement coach.
+Generate ${safeCount} fresh, unique, ${safeDifficulty}-difficulty ${label} questions STRICTLY about "${topic}".
+Every single question must be directly relevant to "${topic}" — do NOT include unrelated subjects.${avoidClause}
+
+Return ONLY a valid JSON array of objects matching this exact structure:
+[
+  {
+    "id": 1,
+    "topic": "${topic}",
+    "difficulty": "${safeDifficulty}",
+    "question": "Clear question strictly about ${topic}",
+    "answer": "Detailed, well-structured, technically accurate answer"
+  }
+]`;
+
+    const parsed = await callGeminiJSON(prompt);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      throw createAiError(`Gemini API did not return a valid list of ${normalizedType} questions.`, 502);
+    }
+    return parsed;
   }
 
   if (normalizedType === 'coding') {
-    const prompt = `You are a senior competitive programming mentor designing campus placement coding problems.
-Generate ${safeCount} fresh, original ${safeDifficulty}-difficulty coding problems on the topic "${topic}".
+    const prompt = `You are a senior programming instructor designing coding practice problems.
+Generate ${safeCount} fresh, original, ${safeDifficulty}-difficulty coding problems STRICTLY tailored to "${topic}".
+For example, if the topic is "Programming in C", create C language problems (pointers, strings, loops, structs, recursion, memory). Do NOT return generic unrelated problems like Two Sum unless directly requested.${avoidClause}
 
 Return ONLY a valid JSON array of objects matching this exact structure:
 [
@@ -170,19 +224,21 @@ Return ONLY a valid JSON array of objects matching this exact structure:
     "title": "Problem Title",
     "difficulty": "${safeDifficulty}",
     "topic": "${topic}",
-    "description": "Clear problem statement with input/output format",
+    "description": "Clear problem statement",
+    "inputFormat": "Describe input format",
+    "outputFormat": "Describe output format",
     "constraints": "Input size and value constraints",
-    "examples": [
-      {
-        "input": "Example input",
-        "output": "Example output",
-        "explanation": "Why this output is correct"
-      }
+    "sampleInput": "Example input",
+    "sampleOutput": "Example output",
+    "explanation": "Step-by-step optimal approach explanation",
+    "testCases": [
+      { "input": "Example input", "expectedOutput": "Example output", "isHidden": false }
     ],
-    "solutionApproach": "Step-by-step optimal algorithm explanation",
-    "timeComplexity": "e.g., O(n)",
-    "spaceComplexity": "e.g., O(1)",
-    "answer": "Clean reference solution in JavaScript"
+    "starterCode": [
+      { "language": "javascript", "template": "function solution() {\n  // Write your solution here\n}" },
+      { "language": "python", "template": "def solution():\n    pass" },
+      { "language": "c", "template": "#include <stdio.h>\nint main() {\n    return 0;\n}" }
+    ]
   }
 ]`;
 
@@ -193,9 +249,33 @@ Return ONLY a valid JSON array of objects matching this exact structure:
     return parsed;
   }
 
+  if (normalizedType === 'mock') {
+    const prompt = `You are a campus placement exam designer.
+Create 1 fresh, subject-specific mock test metadata object for "${topic}" at "${safeDifficulty}" difficulty.
+
+Return ONLY a valid JSON array containing 3 distinct mock test definitions (easy, medium, hard) strictly for "${topic}":
+[
+  {
+    "id": "ai-mock-1",
+    "title": "Specific mock test title for ${topic}",
+    "totalQuestions": 25,
+    "duration": "45 min",
+    "difficulty": "easy",
+    "topics": ["Specific subtopic 1", "Specific subtopic 2", "Specific subtopic 3"]
+  }
+]`;
+
+    const parsed = await callGeminiJSON(prompt);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      throw createAiError('Gemini API did not return valid mock tests.', 502);
+    }
+    return parsed;
+  }
+
   // Default: aptitude / mcq
-  const prompt = `You are a campus placement aptitude exam author.
-Generate ${safeCount} fresh, accurate ${safeDifficulty}-difficulty multiple-choice questions (MCQs) on the topic "${topic}".
+  const prompt = `You are a campus placement exam author.
+Generate ${safeCount} fresh, unique, accurate ${safeDifficulty}-difficulty multiple-choice questions (MCQs) STRICTLY on the topic "${topic}".
+Do NOT include unrelated topics.${avoidClause}
 
 Return ONLY a valid JSON array of objects matching this exact structure:
 [
@@ -203,7 +283,7 @@ Return ONLY a valid JSON array of objects matching this exact structure:
     "id": 1,
     "topic": "${topic}",
     "difficulty": "${safeDifficulty}",
-    "question": "Clear question text",
+    "question": "Clear question text strictly about ${topic}",
     "options": ["Option A", "Option B", "Option C", "Option D"],
     "correctAnswer": "Exact text matching one of the 4 options",
     "explanation": "Clear step-by-step explanation of how to arrive at the answer"
@@ -213,7 +293,7 @@ Return ONLY a valid JSON array of objects matching this exact structure:
 Rules:
 - Each question must have exactly 4 distinct options.
 - "correctAnswer" must match one of the strings in "options" verbatim.
-- Double-check all math and logic before returning.`;
+- Vary which option is correct; double-check accuracy before returning.`;
 
   const parsed = await callGeminiJSON(prompt);
   if (!Array.isArray(parsed) || parsed.length === 0) {
