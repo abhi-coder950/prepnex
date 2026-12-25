@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import aptitudeQuestions, { categoryMeta } from '../data/aptitudeQuestions';
 import {
   Clock,
@@ -31,6 +32,9 @@ const AptitudeQuiz = () => {
   const [result, setResult] = useState(null);
   const [showExplanation, setShowExplanation] = useState({});
 
+  const [loadingQuiz, setLoadingQuiz] = useState(true);
+  const [quizError, setQuizError] = useState('');
+
   useEffect(() => {
     if (!meta) {
       navigate('/aptitude');
@@ -38,32 +42,49 @@ const AptitudeQuiz = () => {
     }
     let cancelled = false;
     const loadQuestions = async () => {
+      setLoadingQuiz(true);
+      setQuizError('');
       const token = localStorage.getItem('token');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
       try {
         const res = await fetch(`${apiUrl}/aptitude/questions?category=${category}&limit=10`, {
-          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         const data = await res.json();
-        if (!cancelled && data.success && data.questions && data.questions.length > 0) {
-          const mapped = data.questions.map(q => ({
-            id: q._id,
-            category: q.category,
+        if (!cancelled && data.success && Array.isArray(data.questions) && data.questions.length > 0) {
+          const mapped = data.questions.map((q, idx) => ({
+            id: q._id || `api-q-${idx}`,
+            category: q.category || category,
             question: q.question,
-            options: q.options,
-            correctOption: q.correctOption,
+            options: Array.isArray(q.options) ? q.options : [],
+            correctOption: typeof q.correctOption === 'number' ? q.correctOption : 0,
+            correctAnswer: q.correctAnswer || (Array.isArray(q.options) ? q.options[q.correctOption] : ''),
+            explanation: q.explanation || '',
             difficulty: q.difficulty || 'medium'
-          }));
-          setQuestions(mapped);
-          return;
+          })).filter(q => q.question && q.options.length > 0);
+          if (mapped.length > 0) {
+            setQuestions(mapped);
+            setLoadingQuiz(false);
+            return;
+          }
         }
       } catch (err) {
-        // Fallback to local
+        clearTimeout(timeoutId);
+        // Fallback to local question bank immediately
       }
 
       if (!cancelled) {
         const localList = aptitudeQuestions[category] || [];
-        const qs = [...localList].sort(() => Math.random() - 0.5).slice(0, 10);
-        setQuestions(qs);
+        if (localList.length > 0) {
+          const qs = [...localList].sort(() => Math.random() - 0.5).slice(0, 10);
+          setQuestions(qs);
+        } else {
+          setQuizError('No questions available for this mock test category.');
+        }
+        setLoadingQuiz(false);
       }
     };
     loadQuestions();
@@ -158,7 +179,38 @@ const AptitudeQuiz = () => {
     return 'text-red-400 bg-red-500/10 border-red-500/20';
   };
 
-  if (!meta || questions.length === 0) return null;
+  if (!meta) {
+    return (
+      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+        <div className="text-center space-y-4">
+          <p className="text-sm text-slate-300">Mock test category not found.</p>
+          <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
+        </div>
+      </div>
+    );
+  }
+
+  if (loadingQuiz) {
+    return (
+      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 animate-pulse mx-auto" />
+          <p className="text-xs text-slate-400">Loading {meta.title} Mock Test...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (quizError || questions.length === 0) {
+    return (
+      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+        <div className="text-center space-y-4">
+          <p className="text-sm text-slate-300">{quizError || 'Unable to load quiz questions.'}</p>
+          <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
+        </div>
+      </div>
+    );
+  }
 
   const answeredCount = Object.keys(selectedAnswers).length;
   const currentQuestion = questions[currentIdx];
@@ -174,6 +226,9 @@ const AptitudeQuiz = () => {
           {/* ===== ACTIVE QUIZ ===== */}
           {quizState === 'active' && (
             <div className="space-y-6">
+              <div className="mb-2">
+                <BackButton fallbackTo="/aptitude" label="Back" />
+              </div>
               {/* Quiz Header Bar */}
               <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-indigo-500/20">
                 <div className="flex items-center gap-4">
@@ -418,7 +473,7 @@ const AptitudeQuiz = () => {
                               </div>
                               <div className="flex items-center gap-2">
                                 <span className="text-slate-500">Correct:</span>
-                                <span className="text-emerald-400 font-medium">{item.correctAnswer}</span>
+                                <span className="text-emerald-400 font-medium">{item.correctAnswer || item.options?.[item.correctOption]}</span>
                               </div>
                             </div>
                           </div>

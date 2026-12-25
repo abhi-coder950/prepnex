@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import {
   FileText,
   Upload,
@@ -102,6 +103,7 @@ const ResumeAnalyzer = () => {
         <Navbar title="AI Resume Reviewer" />
 
         <main className="p-8 max-w-5xl mx-auto text-left space-y-8">
+          <BackButton fallbackTo="/dashboard" label="Back" />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left: Drop zone upload container */}

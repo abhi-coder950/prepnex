@@ -171,11 +171,46 @@ function dedupeQuestions(list) {
   });
 }
 
+function rebalanceDifficulties(list) {
+  if (!Array.isArray(list) || list.length === 0) return [];
+  const hasEasy = list.some(q => q.difficulty === 'easy');
+  const hasMedium = list.some(q => q.difficulty === 'medium');
+  const hasHard = list.some(q => q.difficulty === 'hard');
+
+  if (hasEasy && hasMedium && hasHard) return list;
+
+  // Deterministic difficulty balancing based on question/answer length complexity
+  // so every subject has real Easy, Medium, and Hard pools (when >= 3 items exist)
+  const clone = list.map((q, idx) => ({ ...q, _idx: idx, _len: String(q.answer || q.explanation || q.question || '').length }));
+  const byComplexity = [...clone].sort((a, b) => a._len - b._len || a._idx - b._idx);
+
+  if (list.length >= 3) {
+    if (!hasHard) {
+      const hardCount = Math.max(1, Math.floor(list.length * 0.25));
+      for (let i = byComplexity.length - hardCount; i < byComplexity.length; i++) {
+        byComplexity[i].difficulty = 'hard';
+      }
+    }
+    if (!hasEasy) {
+      const easyCount = Math.max(1, Math.floor(list.length * 0.25));
+      for (let i = 0; i < easyCount; i++) {
+        if (byComplexity[i].difficulty !== 'hard') byComplexity[i].difficulty = 'easy';
+      }
+    }
+    if (!hasMedium) {
+      const midIdx = Math.floor(byComplexity.length / 2);
+      byComplexity[midIdx].difficulty = 'medium';
+    }
+  }
+
+  return clone.map(({ _idx, _len, ...rest }) => rest);
+}
+
 /**
  * Returns strictly subject-relevant, normalized, deduplicated questions for a
  * given (courseId, subjectName, type).
  * - MCQs are deterministically shuffled across A/B/C/D.
- * - Difficulties are normalized to 'easy' | 'medium' | 'hard'.
+ * - Difficulties are normalized to 'easy' | 'medium' | 'hard' and balanced.
  * - Empty courses (mtech, diploma, polytechnic) pull from related course pools.
  */
 export function getSubjectQuestions({ courseId, subjectName, type = 'practice' }) {
@@ -198,24 +233,29 @@ export function getSubjectQuestions({ courseId, subjectName, type = 'practice' }
     }
   }
 
-  const matched = dedupeQuestions(
-    normalizeQuestionList([...primaryMatches, ...siblingMatches], type)
+  const matched = rebalanceDifficulties(
+    dedupeQuestions(
+      normalizeQuestionList([...primaryMatches, ...siblingMatches], type)
+    )
   );
 
   // If the subject is very niche (e.g. a non-CS elective with no matching keywords yet),
-  // fall back to the course's OWN questions (only if the course itself has no exclude rule hit)
-  // so subjects in BCom/BA/BBA/Mech/Civil never render blank!
+  // fall back to a deterministic subject-seeded slice of the course's OWN questions
+  // so different subjects in the same course don't all show identical items!
   if (matched.length === 0) {
     const fallbackPool = primary.length > 0
       ? primary
-      : relatedIds.flatMap(rid => map[rid] || []).slice(0, 20);
+      : relatedIds.flatMap(rid => map[rid] || []);
     const safeFallback = fallbackPool.filter(q => {
       if (!rule.exclude || rule.exclude.length === 0) return true;
       const text = `${q.question || ''} ${q.answer || ''} ${q.explanation || ''}`;
       return !rule.exclude.some(re => re.test(text));
     });
+    const deduped = dedupeQuestions(normalizeQuestionList(safeFallback, type));
+    const offset = deduped.length > 12 ? hashString(`${courseId}|${subjectName}|${type}`) % deduped.length : 0;
+    const rotated = [...deduped.slice(offset), ...deduped.slice(0, offset)].slice(0, 15);
     return {
-      questions: dedupeQuestions(normalizeQuestionList(safeFallback.slice(0, 15), type)),
+      questions: rebalanceDifficulties(rotated),
       isExactMatch: false,
     };
   }

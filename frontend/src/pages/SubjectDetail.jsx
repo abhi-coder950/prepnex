@@ -7,6 +7,7 @@ import {
   Sparkles, Loader2
 } from 'lucide-react';
 import { COURSES } from '../data/courseData';
+import BackButton from '../components/BackButton';
 import { useAuth } from '../context/AuthContext';
 import {
   getSubjectQuestions,
@@ -652,12 +653,15 @@ const SubjectDetail = () => {
       <div className="relative overflow-hidden border-b border-white/5">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
-            <Link to="/hub" className="hover:text-slate-300 transition-colors">Course Library</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to={`/hub/course/${courseId}`} className="hover:text-slate-300 transition-colors">{course.shortName}</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-slate-300">{subjectName}</span>
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
+            <BackButton fallbackTo={`/hub/course/${courseId}`} label="Back" />
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <Link to="/hub" className="hover:text-slate-300 transition-colors">Course Library</Link>
+              <ChevronRight className="h-3 w-3" />
+              <Link to={`/hub/course/${courseId}`} className="hover:text-slate-300 transition-colors">{course.shortName}</Link>
+              <ChevronRight className="h-3 w-3" />
+              <span className="text-slate-300">{subjectName}</span>
+            </div>
           </div>
 
           <h1 className="text-xl sm:text-2xl font-bold mb-1">{subjectName}</h1>

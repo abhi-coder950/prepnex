@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { useAuth } from '../context/AuthContext';
 import {
   MessageSquare,
@@ -182,6 +183,7 @@ const InterviewPrep = () => {
         <Navbar title="Interview Preparation" />
 
         <main className="p-8 max-w-5xl mx-auto text-left space-y-10">
+          <BackButton fallbackTo="/dashboard" label="Back" />
 
           {/* Welcome Banner */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-950/30 via-slate-900/60 to-[#070A13] border border-white/5 p-8">

@@ -48,15 +48,6 @@ const Landing = () => {
             How It Works
           </a>
         </div>
-        <div className="flex items-center gap-4">
-          <Link to="/login" className="text-slate-400 hover:text-slate-200 text-sm font-medium transition-colors">
-            Login
-          </Link>
-          <Link to="/register" className="btn-gradient px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 group">
-            Get Started Free
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
       </nav>
 
       {/* ============================================ */}

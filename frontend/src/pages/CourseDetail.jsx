@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BookOpen, Clock, Users, ArrowRight, ChevronRight, Search } from 'lucide-react';
 import { COURSES } from '../data/courseData';
+import BackButton from '../components/BackButton';
 
 const colorMap = {
   indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', text: 'text-indigo-400' },
@@ -63,10 +64,13 @@ const CourseDetail = () => {
         <div className={`absolute inset-0 bg-gradient-to-br ${colors.bg} via-transparent to-transparent opacity-50`} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
-            <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Course Library</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-slate-300">{course.shortName}</span>
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
+            <BackButton fallbackTo="/hub" label="Back" />
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Course Library</Link>
+              <ChevronRight className="h-3 w-3" />
+              <span className="text-slate-300">{course.shortName}</span>
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-start gap-4">
