@@ -1,15 +1,18 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useLocation } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import localCodingQuestions from '../data/localCodingQuestions';
 import {
   Code, Terminal, Play, Send, ChevronLeft, CheckCircle2, XCircle,
-  Loader2, AlertCircle, Search, Filter, SkipForward
+  Loader2, AlertCircle, Search, Filter, SkipForward, RotateCcw, Sparkles
 } from 'lucide-react';
 
 const CodingArena = () => {
   const { apiUrl } = useAuth();
+  const location = useLocation();
+  const initialQuestionId = location.state?.questionId;
 
   const [questions, setQuestions] = useState([]);
   const [activeQuestion, setActiveQuestion] = useState(null);
@@ -25,6 +28,38 @@ const CodingArena = () => {
   const [runResult, setRunResult] = useState(null);
   const [submitResult, setSubmitResult] = useState(null);
   const [loadingList, setLoadingList] = useState(false);
+  const [aiHint, setAiHint] = useState(null);
+  const [isLoadingHint, setIsLoadingHint] = useState(false);
+
+  const handleGetAiHint = async () => {
+    if (!activeQuestion) return;
+    setIsLoadingHint(true);
+    setConsoleTab('hint');
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`${apiUrl}/ai/coding/hint`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          title: activeQuestion.title,
+          description: activeQuestion.description,
+          code,
+          errorLog: runResult?.compileLog || ''
+        })
+      });
+      const data = await res.json();
+      if (data.success && data.hintData) {
+        setAiHint(data.hintData);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setIsLoadingHint(false);
+    }
+  };
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -50,15 +85,20 @@ const CodingArena = () => {
   }, [questions, searchQuery, filterCategory, filterDifficulty]);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchQuestions = async () => {
       setLoadingList(true);
       const token = localStorage.getItem('token');
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
         const res = await fetch(`${apiUrl}/coding/questions`, {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { 'Authorization': `Bearer ${token}` },
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         const data = await res.json();
-        if (data.success && data.questions && data.questions.length > 0) {
+        if (!cancelled && data.success && data.questions && data.questions.length > 0) {
           setQuestions(data.questions);
           setDataSource('api');
         } else {
@@ -66,14 +106,17 @@ const CodingArena = () => {
           setDataSource('local');
         }
       } catch (err) {
-        console.error('API unavailable, using local coding questions:', err);
-        setQuestions(localCodingQuestions);
-        setDataSource('local');
+        if (!cancelled) {
+          console.error('API unavailable, using local coding questions:', err);
+          setQuestions(localCodingQuestions);
+          setDataSource('local');
+        }
       } finally {
-        setLoadingList(false);
+        if (!cancelled) setLoadingList(false);
       }
     };
     fetchQuestions();
+    return () => { cancelled = true; };
   }, [apiUrl]);
 
   const selectQuestion = async (id) => {
@@ -137,11 +180,42 @@ const CodingArena = () => {
       const match = templates.find(t => t.language === lang);
       if (match) {
         setCode(match.template);
+      } else if (templates.length > 0) {
+        setCode(templates[0].template);
       } else {
-        setCode(`// Code for ${lang}`);
+        setCode('// Write your solution here');
       }
     }
   };
+
+  const handleResetCode = () => {
+    if (activeQuestion) {
+      const templates = activeQuestion.starterCode || [];
+      const match = templates.find(t => t.language === language);
+      if (match) {
+        setCode(match.template);
+      } else if (templates.length > 0) {
+        setCode(templates[0].template);
+        setLanguage(templates[0].language);
+      } else {
+        setCode('// Write your solution here');
+      }
+    }
+    setRunResult(null);
+    setSubmitResult(null);
+    setCustomInput(activeQuestion?.sampleInput || '');
+    setConsoleTab('input');
+  };
+
+  // Auto-select question from navigation state
+  useEffect(() => {
+    if (initialQuestionId && questions.length > 0 && !activeQuestion) {
+      const q = questions.find(item => item._id === initialQuestionId);
+      if (q) {
+        selectQuestion(q._id);
+      }
+    }
+  }, [initialQuestionId, questions]);
 
   const handleRun = async () => {
     if (!activeQuestion) return;
@@ -439,6 +513,15 @@ const CodingArena = () => {
                       </pre>
                     </div>
                   </div>
+
+                  {activeQuestion.explanation && (
+                    <div className="space-y-1.5">
+                      <h4 className="font-bold text-white">Explanation</h4>
+                      <div className="bg-indigo-500/5 border border-indigo-500/20 p-4 rounded-xl text-slate-300 text-xs leading-relaxed">
+                        {activeQuestion.explanation}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -452,14 +535,25 @@ const CodingArena = () => {
                       onChange={(e) => handleLanguageChange(e.target.value)}
                       className="bg-slate-900 border border-white/10 px-2.5 py-1 rounded text-xs text-slate-300 outline-none"
                     >
-                      <option value="javascript">JavaScript</option>
-                      <option value="python">Python</option>
+                      <option value="c">C</option>
                       <option value="cpp">C++</option>
                       <option value="java">Java</option>
+                      <option value="python">Python</option>
+                      <option value="javascript">JavaScript</option>
                     </select>
                   </div>
 
                   <div className="flex gap-2">
+                    <button onClick={handleResetCode}
+                      className="bg-slate-900 hover:bg-slate-800/80 border border-white/5 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Reset
+                    </button>
+                    <button onClick={handleGetAiHint} disabled={isLoadingHint}
+                      className="bg-purple-950/40 hover:bg-purple-900/40 border border-purple-500/20 text-purple-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      {isLoadingHint ? <Loader2 className="h-3.5 w-3.5 animate-spin text-purple-400" /> : <Sparkles className="h-3.5 w-3.5 text-purple-400" />}
+                      AI Hint
+                    </button>
                     <button onClick={handleRun} disabled={isRunning || isSubmitting}
                       className="bg-slate-900 hover:bg-slate-800/80 border border-white/5 text-slate-300 px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                       {isRunning ? <Loader2 className="h-3 w-3 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
@@ -497,6 +591,10 @@ const CodingArena = () => {
                     <button onClick={() => setConsoleTab('submit')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'submit' ? 'bg-slate-800/80 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
                       Submission Results
+                    </button>
+                    <button onClick={() => setConsoleTab('hint')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'hint' ? 'bg-purple-900/60 text-purple-200' : 'text-slate-400 hover:text-slate-200'}`}>
+                      <Sparkles className="h-3.5 w-3.5 text-purple-400" /> AI Hint
                     </button>
                   </div>
 
@@ -596,6 +694,43 @@ const CodingArena = () => {
                           </div>
                         ) : (
                           <div className="text-slate-500 italic">No solution submitted yet. Click "Submit" to evaluate.</div>
+                        )}
+                      </div>
+                    )}
+
+                    {consoleTab === 'hint' && (
+                      <div className="space-y-3">
+                        {isLoadingHint ? (
+                          <div className="flex items-center gap-2 text-purple-300">
+                            <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+                            Analyzing code logic with AI...
+                          </div>
+                        ) : aiHint ? (
+                          <div className="space-y-3 bg-purple-950/20 border border-purple-500/20 p-4 rounded-xl">
+                            <div className="flex items-center gap-2 text-purple-300 font-bold text-xs">
+                              <Sparkles className="h-4 w-4 text-purple-400" />
+                              AI Socratic Hint
+                            </div>
+                            <p className="text-xs text-slate-200 leading-relaxed bg-slate-950/60 p-3 rounded-lg border border-white/5">
+                              {aiHint.hint}
+                            </p>
+
+                            {aiHint.edgeCase && (
+                              <div className="text-[11px] text-amber-300/90 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
+                                <span className="font-bold">Watch for Edge Cases: </span>
+                                {aiHint.edgeCase}
+                              </div>
+                            )}
+
+                            {aiHint.timeComplexityTarget && (
+                              <div className="text-[11px] text-cyan-300/90 bg-cyan-500/10 p-2.5 rounded-lg border border-cyan-500/20">
+                                <span className="font-bold">Target Complexity: </span>
+                                {aiHint.timeComplexityTarget}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="text-slate-500 italic">Click the "AI Hint" button above to get guided assistance for this problem.</div>
                         )}
                       </div>
                     )}

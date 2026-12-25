@@ -44,7 +44,7 @@ const PrepNexHub = () => {
     }
 
     if (selectedFilter === 'ug') {
-      filtered = filtered.filter(c => ['bca', 'bsc', 'bcom', 'ba', 'bba', 'btech-cse', 'btech-it', 'btech-ece', 'btech-mech', 'btech-civil', 'btech-ee'].includes(c.id));
+      filtered = filtered.filter(c => ['bca', 'bca-ai', 'bca-cyber', 'bsc', 'bcom', 'ba', 'bba', 'btech-cse', 'btech-it', 'btech-ece', 'btech-mech', 'btech-civil', 'btech-ee'].includes(c.id));
     } else if (selectedFilter === 'pg') {
       filtered = filtered.filter(c => ['mca', 'mba', 'mtech'].includes(c.id));
     } else if (selectedFilter === 'diploma') {
@@ -67,10 +67,10 @@ const PrepNexHub = () => {
           >
             <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4">
               <Sparkles className="h-4 w-4 text-indigo-400" />
-              <span className="text-indigo-300 text-xs font-semibold">Central Learning Hub</span>
+              <span className="text-indigo-300 text-xs font-semibold">Course Library</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold mb-3">
-              PrepNex <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">Hub</span>
+              <h1 className="text-3xl sm:text-4xl font-bold mb-3">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">Course Library</span>
             </h1>
             <p className="text-slate-400 text-sm max-w-lg mx-auto">
               Explore courses across all disciplines. Practice questions, access notes, and prepare for placements.

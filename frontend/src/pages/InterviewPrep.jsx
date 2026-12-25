@@ -10,7 +10,12 @@ import {
   Code,
   Database,
   Monitor,
-  CheckCircle
+  CheckCircle,
+  Sparkles,
+  Loader2,
+  Award,
+  ThumbsUp,
+  AlertCircle
 } from 'lucide-react';
 
 const hrQuestions = [
@@ -98,6 +103,37 @@ const InterviewPrep = () => {
   const [expandedConcept, setExpandedConcept] = useState(null);
   const [reviewedHr, setReviewedHr] = useState([]);
   const [exploredTopics, setExploredTopics] = useState([]);
+  const [userAnswers, setUserAnswers] = useState({});
+  const [evaluations, setEvaluations] = useState({});
+  const [evaluating, setEvaluating] = useState({});
+
+  const handleEvaluate = async (idx, questionText) => {
+    const answer = userAnswers[idx];
+    if (!answer || answer.trim().length < 10) {
+      alert("Please write a detailed response (at least a full sentence) before submitting for AI review.");
+      return;
+    }
+    setEvaluating(prev => ({ ...prev, [idx]: true }));
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/ai/interview/evaluate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({ question: questionText, answer, category: 'HR Behavioral' })
+      });
+      const data = await res.json();
+      if (data.success && data.evaluation) {
+        setEvaluations(prev => ({ ...prev, [idx]: data.evaluation }));
+      }
+    } catch (err) {
+      console.error('AI evaluation failed:', err);
+    } finally {
+      setEvaluating(prev => ({ ...prev, [idx]: false }));
+    }
+  };
 
   // Load tracked progress from localStorage on mount
   useEffect(() => {
@@ -188,12 +224,108 @@ const InterviewPrep = () => {
                   </button>
 
                   {expandedHr === idx && (
-                    <div className="mt-4 pt-4 border-t border-white/5 text-xs text-slate-400 leading-relaxed bg-slate-950/20 p-3.5 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="font-bold text-emerald-300 text-[10px] uppercase tracking-wider">Suggestion</span>
+                    <div className="mt-4 pt-4 border-t border-white/5 space-y-4">
+                      {/* Suggestion Box */}
+                      <div className="text-xs text-slate-400 leading-relaxed bg-slate-950/20 p-3.5 rounded-xl border border-white/5">
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
+                          <span className="font-bold text-emerald-300 text-[10px] uppercase tracking-wider">Preparation Tip</span>
+                        </div>
+                        <p className="leading-relaxed">{item.suggestion}</p>
                       </div>
-                      <p className="leading-relaxed">{item.suggestion}</p>
+
+                      {/* Interactive Student Answer Area */}
+                      <div className="space-y-2 bg-indigo-950/10 border border-indigo-500/10 p-4 rounded-xl">
+                        <label className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                          <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+                          Practice Your Answer (AI Evaluation)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={userAnswers[idx] || ''}
+                          onChange={(e) => setUserAnswers({ ...userAnswers, [idx]: e.target.value })}
+                          placeholder="Type how you would answer this in an interview... e.g., 'In my final-year project, I noticed...'"
+                          className="w-full bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
+                        />
+                        <button
+                          onClick={() => handleEvaluate(idx, item.question)}
+                          disabled={evaluating[idx]}
+                          className="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
+                        >
+                          {evaluating[idx] ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              Evaluating with AI...
+                            </>
+                          ) : (
+                            <>
+                              <Sparkles className="h-3.5 w-3.5" />
+                              Evaluate Answer (STAR Method)
+                            </>
+                          )}
+                        </button>
+
+                        {/* AI Evaluation Result Card */}
+                        {evaluations[idx] && (
+                          <div className="mt-3 bg-slate-950/80 border border-indigo-500/20 p-4 rounded-xl space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+                                <Award className="h-4 w-4 text-indigo-400" /> AI Rating
+                              </span>
+                              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                                evaluations[idx].score >= 8
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                  : evaluations[idx].score >= 5
+                                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                  : 'bg-red-500/20 text-red-300 border border-red-500/30'
+                              }`}>
+                                {evaluations[idx].score} / 10
+                              </span>
+                            </div>
+
+                            <p className="text-xs text-slate-300 leading-relaxed">
+                              {evaluations[idx].feedback}
+                            </p>
+
+                            {evaluations[idx].strengths?.length > 0 && (
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1 flex items-center gap-1">
+                                  <ThumbsUp className="h-3 w-3" /> Strengths:
+                                </p>
+                                <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                                  {evaluations[idx].strengths.map((s, sI) => (
+                                    <li key={sI}>{s}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {evaluations[idx].improvements?.length > 0 && (
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
+                                  <AlertCircle className="h-3 w-3" /> Areas to Improve:
+                                </p>
+                                <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                                  {evaluations[idx].improvements.map((imp, impI) => (
+                                    <li key={impI}>{imp}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {evaluations[idx].modelAnswer && (
+                              <div className="pt-2 border-t border-white/5">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-1">
+                                  Recommended STAR Model Answer:
+                                </p>
+                                <p className="text-[11px] text-slate-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
+                                  "{evaluations[idx].modelAnswer}"
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

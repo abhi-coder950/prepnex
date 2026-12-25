@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -17,10 +17,10 @@ const NAV_SECTIONS = [
     ]
   },
   {
-    label: 'PrepNex Hub',
+    label: 'Course Library',
     items: [
-      { name: 'Hub', path: '/hub', icon: Globe, color: 'cyan' },
-      { name: 'My Profile', path: '/profile/student', icon: User, color: 'violet' },
+      { name: 'Course Library', path: '/hub', icon: Globe, color: 'cyan' },
+      { name: 'My Profile', path: '/profile', icon: User, color: 'violet' },
     ]
   },
   {
@@ -166,15 +166,15 @@ const Sidebar = () => {
       {/* User footer */}
       <div className={`border-t border-slate-800/80 p-3 shrink-0 ${collapsed ? 'flex justify-center' : ''}`}>
         {!collapsed && (
-          <div className="flex items-center gap-2.5 mb-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-xs shrink-0">
+          <Link to="/profile" className="flex items-center gap-2.5 mb-2.5 p-1 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
               {user?.name?.charAt(0).toUpperCase() || 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-slate-200 truncate">{user?.name}</p>
+              <p className="text-xs font-semibold text-slate-200 truncate group-hover:text-indigo-400 transition-colors">{user?.name}</p>
               <p className="text-[10px] text-slate-500 truncate">{user?.email}</p>
             </div>
-          </div>
+          </Link>
         )}
         <button
           onClick={handleLogout}

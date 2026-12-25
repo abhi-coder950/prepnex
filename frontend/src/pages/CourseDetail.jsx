@@ -29,7 +29,7 @@ const CourseDetail = () => {
       <div className="min-h-screen bg-[#070A13] flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-xl font-semibold text-slate-300 mb-2">Course not found</h2>
-          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Hub</Link>
+          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Course Library</Link>
         </div>
       </div>
     );
@@ -64,7 +64,7 @@ const CourseDetail = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
-            <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Hub</Link>
+            <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Course Library</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-slate-300">{course.shortName}</span>
           </div>

@@ -10,9 +10,9 @@ import PrivateRoute from "./components/PrivateRoute";
 
 // Lazy-loaded pages for code splitting
 const Dashboard = lazy(() => import("./pages/Dashboard"));
-const Profile = lazy(() => import("./Profile"));
+const Profile = lazy(() => import("./profile"));
 
-// PrepNex Hub
+// Course Library
 const PrepNexHub = lazy(() => import("./pages/PrepNexHub"));
 const CourseDetail = lazy(() => import("./pages/CourseDetail"));
 const SubjectDetail = lazy(() => import("./pages/SubjectDetail"));
@@ -27,6 +27,7 @@ const InterviewPrep = lazy(() => import("./pages/InterviewPrep"));
 const PlacementPrep = lazy(() => import("./pages/PlacementPrep"));
 const CoursePrep = lazy(() => import("./pages/CoursePrep"));
 const TopicPage = lazy(() => import("./pages/TopicPage"));
+const SubjectCoding = lazy(() => import("./pages/SubjectCoding"));
 
 // Loading fallback
 const PageLoader = () => (
@@ -54,7 +55,7 @@ const AnimatedRoutes = () => {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
 
-            {/* PrepNex Hub */}
+            {/* Course Library */}
             <Route path="/hub" element={<PrepNexHub />} />
             <Route path="/hub/course/:courseId" element={<CourseDetail />} />
             <Route path="/hub/course/:courseId/semester/:semester/subject/:subject" element={<SubjectDetail />} />
@@ -62,6 +63,7 @@ const AnimatedRoutes = () => {
 
             {/* Legacy PrepNex Tools */}
             <Route path="/coding" element={<CodingArena />} />
+            <Route path="/coding/subject" element={<SubjectCoding />} />
             <Route path="/aptitude" element={<AptitudeArena />} />
             <Route path="/aptitude/quiz/:category" element={<AptitudeQuiz />} />
             <Route path="/resume" element={<ResumeAnalyzer />} />

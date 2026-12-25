@@ -1,16 +1,16 @@
 import React, { useState, useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronRight, BookOpen, FileText, Lightbulb, MessageSquare,
-  CheckCircle, Clock, Target, ArrowRight, Play, Award, Code
+  CheckCircle, XCircle, Clock, Target, ArrowRight, Play, Award, Code
 } from 'lucide-react';
 import { COURSES } from '../data/courseData';
 import { PRACTICE_QUESTIONS_BY_COURSE } from '../data/practiceQuestions';
 import { MCQS_BY_COURSE } from '../data/mcqQuestions';
 import { INTERVIEW_QUESTIONS_BY_COURSE } from '../data/interviewQuestions';
 
-const CODING_COURSES = ['bca', 'mca', 'btech-cse', 'btech-it', 'diploma', 'polytechnic'];
+const CODING_COURSES = ['bca', 'bca-ai', 'bca-cyber', 'mca', 'btech-cse', 'btech-it', 'diploma', 'polytechnic'];
 
 const TABS_BASE = [
   { id: 'practice', label: 'Practice Questions', icon: Target },
@@ -29,28 +29,31 @@ const difficultyColors = {
 };
 
 const CODING_QUESTIONS = [
-  { id: 'code1', title: 'Two Sum', difficulty: 'easy', description: 'Given an array of integers and a target, return indices of two numbers that add up to the target.', language: 'Multiple' },
-  { id: 'code2', title: 'Reverse a Linked List', difficulty: 'easy', description: 'Reverse a singly linked list iteratively and recursively.', language: 'Multiple' },
-  { id: 'code3', title: 'Valid Parentheses', difficulty: 'easy', description: 'Given a string containing only parentheses, determine if the input is valid.', language: 'Multiple' },
-  { id: 'code4', title: 'Merge Two Sorted Arrays', difficulty: 'easy', description: 'Merge two sorted arrays into a single sorted array.', language: 'Multiple' },
-  { id: 'code5', title: 'Binary Search', difficulty: 'easy', description: 'Implement binary search to find a target in a sorted array.', language: 'Multiple' },
-  { id: 'code6', title: 'Maximum Subarray', difficulty: 'medium', description: 'Find the contiguous subarray with the largest sum (Kadane\'s Algorithm).', language: 'Multiple' },
-  { id: 'code7', title: 'Level Order Traversal', difficulty: 'medium', description: 'Perform level order traversal of a binary tree.', language: 'Multiple' },
-  { id: 'code8', title: 'Detect Cycle in Linked List', difficulty: 'medium', description: 'Detect if a linked list has a cycle using Floyd\'s algorithm.', language: 'Multiple' },
-  { id: 'code9', title: 'Longest Common Subsequence', difficulty: 'medium', description: 'Find the longest common subsequence of two strings using dynamic programming.', language: 'Multiple' },
-  { id: 'code10', title: 'Validate BST', difficulty: 'medium', description: 'Check if a binary tree is a valid binary search tree.', language: 'Multiple' },
-  { id: 'code11', title: 'Serialize and Deserialize Binary Tree', difficulty: 'hard', description: 'Design an algorithm to serialize and deserialize a binary tree.', language: 'Multiple' },
-  { id: 'code12', title: 'Word Ladder', difficulty: 'hard', description: 'Find the shortest transformation sequence from beginWord to endWord.', language: 'Multiple' },
-  { id: 'code13', title: 'Median of Two Sorted Arrays', difficulty: 'hard', description: 'Find the median of two sorted arrays in O(log(m+n)) time.', language: 'Multiple' },
-  { id: 'code14', title: 'Trapping Rain Water', difficulty: 'hard', description: 'Compute how much water can be trapped after raining.', language: 'Multiple' },
-  { id: 'code15', title: 'N-Queens', difficulty: 'hard', description: 'Place N queens on an N×N chessboard so that no two queens threaten each other.', language: 'Multiple' },
+  { id: 'code1', title: 'Two Sum', difficulty: 'easy', description: 'Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.', inputFormat: 'First line: array of integers separated by space\nSecond line: target integer', outputFormat: 'Return indices of the two numbers as space-separated integers.', constraints: '2 <= nums.length <= 10^4\n-10^9 <= nums[i] <= 10^9\n-10^9 <= target <= 10^9\nExactly one valid answer exists.', sampleInput: '2 7 11 15\n9', sampleOutput: '0 1', explanation: 'Use a hash map to store each number\'s index. For each number, check if target - num exists in the hash map. This gives O(n) time complexity.', testCases: [{ input: '2 7 11 15\n9', expectedOutput: '0 1', isHidden: false }, { input: '3 2 4\n6', expectedOutput: '1 2', isHidden: false }, { input: '3 3\n6', expectedOutput: '0 1', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function twoSum(nums, target) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def twoSum(nums, target):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code2', title: 'Reverse a Linked List', difficulty: 'easy', description: 'Given the `head` of a singly linked list, reverse the list, and return the reversed list.\n\nImplement both iterative and recursive approaches.', inputFormat: 'A linked list of n nodes.\nFirst line: n (number of nodes)\nSecond line: n space-separated integers', outputFormat: 'The reversed linked list as space-separated integers.', constraints: '1 <= n <= 5 * 10^4\n-5000 <= Node.val <= 5000', sampleInput: '5\n1 2 3 4 5', sampleOutput: '5 4 3 2 1', explanation: 'Iterative approach: Use three pointers (prev, curr, next) to reverse links. Time O(n), Space O(1). Recursive approach: Recurse to end, then reverse links on way back.', testCases: [{ input: '5\n1 2 3 4 5', expectedOutput: '5 4 3 2 1', isHidden: false }, { input: '2\n1 2', expectedOutput: '2 1', isHidden: false }, { input: '1\n1', expectedOutput: '1', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function reverseList(head) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def reverseList(head):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: 'struct ListNode {\n    int val;\n    ListNode *next;\n    ListNode(int x) : val(x), next(nullptr) {}\n};\n\nclass Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class ListNode {\n    int val;\n    ListNode next;\n    ListNode(int val) { this.val = val; }\n}\n\nclass Solution {\n    public ListNode reverseList(ListNode head) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code3', title: 'Valid Parentheses', difficulty: 'easy', description: 'Given a string `s` containing just the characters \'(\', \')\', \'{\', \'}\', \'[\' and \']\', determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.', inputFormat: 'A string s consisting of parentheses characters.', outputFormat: 'Return "true" if valid, "false" otherwise.', constraints: '1 <= s.length <= 10^4\ns consists of parentheses only.', sampleInput: '([])', sampleOutput: 'true', explanation: 'Use a stack. Push opening brackets. When encountering a closing bracket, check if the top of the stack is the matching opening bracket. The string is valid if the stack is empty at the end.', testCases: [{ input: '([])', expectedOutput: 'true', isHidden: false }, { input: '(]', expectedOutput: 'false', isHidden: false }, { input: '{[]}', expectedOutput: 'true', isHidden: false }, { input: '([)]', expectedOutput: 'false', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function isValid(s) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def isValid(s):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <stack>\n#include <string>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValid(string s) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public boolean isValid(String s) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code4', title: 'Merge Two Sorted Arrays', difficulty: 'easy', description: 'Given two sorted integer arrays `nums1` and `nums2`, merge them into a single sorted array and return it.\n\nDo not modify the original arrays. Create a new array.', inputFormat: 'First line: space-separated integers of nums1\nSecond line: space-separated integers of nums2', outputFormat: 'Return merged sorted array as space-separated integers.', constraints: '0 <= nums1.length, nums2.length <= 10^4\n1 <= nums1.length + nums2.length <= 10^4\n-10^9 <= nums1[i], nums2[i] <= 10^9', sampleInput: '1 3 5\n2 4 6', sampleOutput: '1 2 3 4 5 6', explanation: 'Use two pointers, one for each array. Compare elements and append the smaller one to the result. Time O(n+m), Space O(n+m).', testCases: [{ input: '1 3 5\n2 4 6', expectedOutput: '1 2 3 4 5 6', isHidden: false }, { input: '\n1 2 3', expectedOutput: '1 2 3', isHidden: false }, { input: '1\n', expectedOutput: '1', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function merge(nums1, nums2) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def merge(nums1, nums2):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> merge(vector<int>& nums1, vector<int>& nums2) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int[] merge(int[] nums1, int[] nums2) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code5', title: 'Binary Search', difficulty: 'easy', description: 'Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return -1.\n\nYou must write an algorithm with O(log n) runtime complexity.', inputFormat: 'First line: space-separated sorted integers\nSecond line: target integer', outputFormat: 'Return index of target, or -1 if not found.', constraints: '1 <= nums.length <= 10^4\n-10^4 < nums[i], target < 10^4\nAll integers in nums are unique.\nnums is sorted in ascending order.', sampleInput: '2 5 8 12 16 23 38 56 72 91\n23', sampleOutput: '5', explanation: 'Compare target with middle element. If target is smaller, search left half. If larger, search right half. Repeat until found or search space is empty. Time O(log n).', testCases: [{ input: '2 5 8 12 16 23 38 56 72 91\n23', expectedOutput: '5', isHidden: false }, { input: '1 3 5 7\n4', expectedOutput: '-1', isHidden: false }, { input: '10\n10', expectedOutput: '0', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function binarySearch(nums, target) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def binarySearch(nums, target):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    int binarySearch(vector<int>& nums, int target) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int binarySearch(int[] nums, int target) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code6', title: 'Maximum Subarray (Kadane\'s Algorithm)', difficulty: 'medium', description: 'Given an integer array `nums`, find the subarray with the largest sum, and return its sum.\n\nA subarray is a contiguous non-empty sequence of elements within an array.', inputFormat: 'First line: integer n (size of array)\nSecond line: n space-separated integers', outputFormat: 'Return the maximum subarray sum.', constraints: '1 <= nums.length <= 10^5\n-10^4 <= nums[i] <= 10^4', sampleInput: '9\n-2 1 -3 4 -1 2 1 -5 4', sampleOutput: '6', explanation: 'Kadane\'s algorithm: Track current sum. If current sum becomes negative, reset to 0. At each step, update maximum. The maximum subarray is [4, -1, 2, 1] with sum 6.', testCases: [{ input: '9\n-2 1 -3 4 -1 2 1 -5 4', expectedOutput: '6', isHidden: false }, { input: '1\n1', expectedOutput: '1', isHidden: false }, { input: '5\n5 4 -1 7 8', expectedOutput: '23', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function maxSubArray(nums) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def maxSubArray(nums):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int maxSubArray(int[] nums) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code7', title: 'Level Order Traversal of Binary Tree', difficulty: 'medium', description: 'Given the `root` of a binary tree, return the level order traversal of its nodes\' values (i.e., from left to right, level by level).', inputFormat: 'Level order input of binary tree. Use -1 for null nodes.', outputFormat: 'Return 2D array where each inner array contains values at that level.', constraints: '0 <= number of nodes <= 2000\n-1000 <= Node.val <= 1000', sampleInput: '3 9 20 -1 -1 15 7', sampleOutput: '[[3],[9,20],[15,7]]', explanation: 'Use a queue for BFS. Enqueue root, then process level by level. For each level, record the number of nodes, dequeue that many, and enqueue their children.', testCases: [{ input: '3 9 20 -1 -1 15 7', expectedOutput: '[[3],[9,20],[15,7]]', isHidden: false }, { input: '1', expectedOutput: '[[1]]', isHidden: false }, { input: '', expectedOutput: '[]', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function levelOrder(root) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def levelOrder(root):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <queue>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left, *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'import java.util.*;\n\nclass TreeNode {\n    int val;\n    TreeNode left, right;\n    TreeNode(int x) { val = x; }\n}\n\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code8', title: 'Detect Cycle in Linked List', difficulty: 'medium', description: 'Given `head`, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer.', inputFormat: 'First line: n (number of nodes)\nSecond line: n space-separated integers\nThird line: position of node (0-indexed) where tail connects, -1 if no cycle', outputFormat: 'Return "true" if cycle exists, "false" otherwise.', constraints: '0 <= n <= 10^4\n-10^5 <= Node.val <= 10^5\npos is -1 or a valid index.', sampleInput: '3\n3 2 0\n-1', sampleOutput: 'false', explanation: 'Floyd\'s Tortoise and Hare: Use two pointers moving at different speeds. If they meet, there\'s a cycle. Time O(n), Space O(1).', testCases: [{ input: '3\n3 2 0\n-1', expectedOutput: 'false', isHidden: false }, { input: '3\n1 2 3\n1', expectedOutput: 'true', isHidden: false }, { input: '1\n1\n-1', expectedOutput: 'false', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function hasCycle(head) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def hasCycle(head):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: 'struct ListNode {\n    int val;\n    ListNode *next;\n    ListNode(int x) : val(x), next(nullptr) {}\n};\n\nclass Solution {\npublic:\n    bool hasCycle(ListNode *head) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class ListNode {\n    int val;\n    ListNode next;\n    ListNode(int x) { val = x; }\n}\n\nclass Solution {\n    public boolean hasCycle(ListNode head) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code9', title: 'Longest Common Subsequence', difficulty: 'medium', description: 'Given two strings `text1` and `text2`, return the length of their longest common subsequence. If there is no common subsequence, return 0.\n\nA subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.', inputFormat: 'First line: string text1\nSecond line: string text2', outputFormat: 'Return the length of the longest common subsequence.', constraints: '1 <= text1.length, text2.length <= 1000\ntext1 and text2 consist of only lowercase English characters.', sampleInput: 'abcde\nace', sampleOutput: '3', explanation: 'Use dynamic programming. Create a 2D table dp where dp[i][j] is the LCS length of text1[0..i-1] and text2[0..j-1]. If characters match, dp[i][j] = dp[i-1][j-1] + 1, else max of left and top.', testCases: [{ input: 'abcde\nace', expectedOutput: '3', isHidden: false }, { input: 'abc\nabc', expectedOutput: '3', isHidden: false }, { input: 'abc\ndef', expectedOutput: '0', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function longestCommonSubsequence(text1, text2) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def longestCommonSubsequence(text1, text2):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code10', title: 'Validate Binary Search Tree', difficulty: 'medium', description: 'Given the `root` of a binary tree, determine if it is a valid binary search tree (BST).\n\nA valid BST is defined as follows:\n- The left subtree of a node contains only nodes with keys less than the node\'s key.\n- The right subtree of a node contains only nodes with keys greater than the node\'s key.\n- Both the left and right subtrees must also be binary search trees.', inputFormat: 'Level order input of binary tree. Use -1 for null nodes.', outputFormat: 'Return "true" if valid BST, "false" otherwise.', constraints: '1 <= number of nodes <= 10^4\n-2^31 <= Node.val <= 2^31 - 1', sampleInput: '2 1 3', sampleOutput: 'true', explanation: 'Use recursion with valid range. For each node, check if its value falls within (min, max). Initially the range is (-infinity, infinity). Update range as you go left (max = node.val) or right (min = node.val).', testCases: [{ input: '2 1 3', expectedOutput: 'true', isHidden: false }, { input: '5 1 4 -1 -1 3 6', expectedOutput: 'false', isHidden: false }, { input: '1', expectedOutput: 'true', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function isValidBST(root) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def isValidBST(root):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: 'struct TreeNode {\n    int val;\n    TreeNode *left, *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class TreeNode {\n    int val;\n    TreeNode left, right;\n    TreeNode(int x) { val = x; }\n}\n\nclass Solution {\n    public boolean isValidBST(TreeNode root) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code11', title: 'Serialize and Deserialize Binary Tree', difficulty: 'hard', description: 'Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work.\n\nYou need to ensure a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.', inputFormat: 'Level order input of binary tree. Use -1 for null nodes.', outputFormat: 'Return serialized string, then deserialize and output level order.', constraints: '0 <= number of nodes <= 10^4\n-1000 <= Node.val <= 1000', sampleInput: '1 2 3 -1 -1 4 5', sampleOutput: '1,2,3,null,null,4,5', explanation: 'Serialize using preorder traversal with null markers. Deserialize by reading tokens sequentially and reconstructing the tree using the same preorder logic.', testCases: [{ input: '1 2 3 -1 -1 4 5', expectedOutput: '1,2,3,null,null,4,5', isHidden: false }, { input: '', expectedOutput: '', isHidden: false }, { input: '1', expectedOutput: '1', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function serialize(root) {\n  // Encodes a tree to a single string.\n  \n}\n\nfunction deserialize(data) {\n  // Decodes your encoded data to tree.\n  \n}' }, { language: 'python', template: 'def serialize(root):\n    """Encodes a tree to a single string."""\n    pass\n\ndef deserialize(data):\n    """Decodes your encoded data to tree."""\n    pass' }, { language: 'cpp', template: 'struct TreeNode {\n    int val;\n    TreeNode *left, *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Codec {\npublic:\n    string serialize(TreeNode* root) {\n        // Encode tree to string\n        \n    }\n\n    TreeNode* deserialize(string data) {\n        // Decode string to tree\n        \n    }\n};' }, { language: 'java', template: 'class TreeNode {\n    int val;\n    TreeNode left, right;\n    TreeNode(int x) { val = x; }\n}\n\npublic class Codec {\n    public String serialize(TreeNode root) {\n        // Encode tree to string\n        \n    }\n\n    public TreeNode deserialize(String data) {\n        // Decode string to tree\n        \n    }\n}' }] },
+  { id: 'code12', title: 'Word Ladder', difficulty: 'hard', description: 'A transformation sequence from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence beginWord -> s1 -> s2 -> ... -> sk such that:\n\n- Every adjacent pair of words differs by a single letter.\n- Every si is in wordList. Note that beginWord does not need to be in wordList.\n- sk == endWord\n\nGiven two words, beginWord and endWord, and a dictionary wordList, return the number of words in the shortest transformation sequence.', inputFormat: 'First line: beginWord\nSecond line: endWord\nThird line: space-separated wordList', outputFormat: 'Return the length of the shortest transformation sequence, or 0 if no such sequence.', constraints: '1 <= beginWord.length <= 10\n1 <= wordList.length <= 5000\nbeginWord.length == endWord.length', sampleInput: 'hit\ncog\nhot dot dog lot log cog', sampleOutput: '5', explanation: 'Use BFS. From each word, try changing each character to all 26 letters. If the new word is in the dictionary, add it to the queue. The first time we reach endWord gives the shortest path.', testCases: [{ input: 'hit\ncog\nhot dot dog lot log cog', expectedOutput: '5', isHidden: false }, { input: 'hit\ncog\nhot dog lot', expectedOutput: '0', isHidden: false }, { input: 'a\nc\na b c', expectedOutput: '2', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function ladderLength(beginWord, endWord, wordList) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def ladderLength(beginWord, endWord, wordList):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <string>\n#include <vector>\n#include <queue>\n#include <unordered_set>\nusing namespace std;\n\nclass Solution {\npublic:\n    int ladderLength(string beginWord, string endWord, vector<string>& wordList) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'import java.util.*;\n\nclass Solution {\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code13', title: 'Median of Two Sorted Arrays', difficulty: 'hard', description: 'Given two sorted arrays `nums1` and `nums2` of size m and n respectively, return the median of the two sorted arrays.\n\nThe overall run time complexity should be O(log (m+n)).', inputFormat: 'First line: space-separated integers of nums1\nSecond line: space-separated integers of nums2', outputFormat: 'Return the median as a floating-point number.', constraints: 'nums1.length == m\nnums2.length == n\n0 <= m <= 1000\n0 <= n <= 1000\n1 <= m + n <= 2000\n-10^6 <= nums1[i], nums2[i] <= 10^6', sampleInput: '1 3\n2', sampleOutput: '2.0', explanation: 'Binary search on the smaller array. Partition both arrays such that left half has (m+n+1)/2 elements. Ensure maxLeft1 <= minRight2 and maxLeft2 <= minRight1. O(log(min(m,n))) time.', testCases: [{ input: '1 3\n2', expectedOutput: '2.0', isHidden: false }, { input: '1 2\n3 4', expectedOutput: '2.5', isHidden: false }, { input: '\n1', expectedOutput: '1.0', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function findMedianSortedArrays(nums1, nums2) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def findMedianSortedArrays(nums1, nums2):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code14', title: 'Trapping Rain Water', difficulty: 'hard', description: 'Given `n` non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.', inputFormat: 'First line: integer n\nSecond line: n space-separated integers (heights)', outputFormat: 'Return the total units of water trapped.', constraints: 'n == height.length\n1 <= n <= 2 * 10^4\n0 <= height[i] <= 10^5', sampleInput: '12\n0 1 0 2 1 0 1 3 2 1 2 1', sampleOutput: '6', explanation: 'For each bar, water trapped = min(maxLeft, maxRight) - height. Use two arrays to precompute maxLeft and maxRight for each position, or optimize with two pointers.', testCases: [{ input: '12\n0 1 0 2 1 0 1 3 2 1 2 1', expectedOutput: '6', isHidden: false }, { input: '6\n4 2 0 3 2 5', expectedOutput: '9', isHidden: false }, { input: '1\n1', expectedOutput: '0', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function trap(height) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def trap(height):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int trap(vector<int>& height) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int trap(int[] height) {\n        // Write your solution here\n        \n    }\n}' }] },
+  { id: 'code15', title: 'N-Queens', difficulty: 'hard', description: 'The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other.\n\nGiven an integer n, return the number of distinct solutions to the n-queens puzzle.', inputFormat: 'A single integer n.', outputFormat: 'Return the number of distinct solutions.', constraints: '1 <= n <= 9', sampleInput: '4', sampleOutput: '2', explanation: 'Use backtracking. Place queens row by row. For each row, try each column. Check if placing a queen is safe (no conflicts in column, diagonal, anti-diagonal). If safe, recurse to next row.', testCases: [{ input: '4', expectedOutput: '2', isHidden: false }, { input: '1', expectedOutput: '1', isHidden: false }, { input: '8', expectedOutput: '92', isHidden: true }], starterCode: [{ language: 'javascript', template: 'function totalNQueens(n) {\n  // Write your solution here\n  \n}' }, { language: 'python', template: 'def totalNQueens(n):\n    # Write your solution here\n    pass' }, { language: 'cpp', template: '#include <vector>\n#include <set>\nusing namespace std;\n\nclass Solution {\npublic:\n    int totalNQueens(int n) {\n        // Write your solution here\n        \n    }\n};' }, { language: 'java', template: 'class Solution {\n    public int totalNQueens(int n) {\n        // Write your solution here\n        \n    }\n}' }] },
 ];
 
 const SubjectDetail = () => {
   const { courseId, semester, subject } = useParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('practice');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [expandedQuestion, setExpandedQuestion] = useState(null);
+  const [mcqSelected, setMcqSelected] = useState({});
+  const [mcqSubmitted, setMcqSubmitted] = useState({});
 
   const course = COURSES.find(c => c.id === courseId);
   const subjectName = decodeURIComponent(subject);
@@ -94,7 +97,7 @@ const SubjectDetail = () => {
       <div className="min-h-screen bg-[#070A13] flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-xl font-semibold text-slate-300 mb-2">Subject not found</h2>
-          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Hub</Link>
+          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Course Library</Link>
         </div>
       </div>
     );
@@ -105,6 +108,10 @@ const SubjectDetail = () => {
     const isExpanded = expandedQuestion === q.id;
 
     if (isMcq) {
+      const selectedOpt = mcqSelected[q.id];
+      const isSubmitted = mcqSubmitted[q.id];
+      const isCorrect = isSubmitted && selectedOpt === q.answer;
+
       return (
         <motion.div
           key={q.id}
@@ -121,27 +128,71 @@ const SubjectDetail = () => {
           </div>
 
           <div className="space-y-2 mb-3">
-            {(q.options || []).map((opt, i) => (
-              <div key={i} className={`flex items-center gap-2 text-xs px-3 py-2 rounded-lg border ${
-                isExpanded && i === q.answer
-                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
-                  : 'bg-slate-900/30 border-white/5 text-slate-400'
-              }`}>
-                <span className="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center text-[10px] font-medium text-slate-500 shrink-0">
-                  {String.fromCharCode(65 + i)}
-                </span>
-                {opt}
-                {isExpanded && i === q.answer && <CheckCircle className="h-3.5 w-3.5 text-emerald-400 ml-auto" />}
-              </div>
-            ))}
+            {(q.options || []).map((opt, i) => {
+              let optionStyle = 'bg-slate-900/30 border-white/5 text-slate-400';
+              if (isSubmitted) {
+                if (i === q.answer) {
+                  optionStyle = 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300';
+                } else if (i === selectedOpt && !isCorrect) {
+                  optionStyle = 'bg-red-500/10 border-red-500/20 text-red-300';
+                }
+              } else if (selectedOpt === i) {
+                optionStyle = 'bg-indigo-600/10 border-indigo-500 text-indigo-200';
+              }
+              return (
+                <button
+                  key={i}
+                  onClick={() => !isSubmitted && setMcqSelected(prev => ({ ...prev, [q.id]: i }))}
+                  disabled={isSubmitted}
+                  className={`w-full flex items-center gap-2 text-xs px-3 py-2 rounded-lg border transition-all ${optionStyle} ${!isSubmitted ? 'cursor-pointer hover:bg-slate-800/40' : 'cursor-default'}`}
+                >
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium shrink-0 ${
+                    isSubmitted && i === q.answer
+                      ? 'bg-emerald-500/20 text-emerald-400'
+                      : isSubmitted && i === selectedOpt && !isCorrect
+                        ? 'bg-red-500/20 text-red-400'
+                        : selectedOpt === i && !isSubmitted
+                          ? 'bg-indigo-500 text-white'
+                          : 'bg-slate-800 text-slate-500'
+                  }`}>
+                    {isSubmitted && i === q.answer ? <CheckCircle className="h-3 w-3" /> : String.fromCharCode(65 + i)}
+                  </span>
+                  {opt}
+                </button>
+              );
+            })}
           </div>
 
-          <button
-            onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
-            className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
-          >
-            {isExpanded ? 'Hide Explanation' : 'Show Explanation'}
-          </button>
+          {!isSubmitted ? (
+            <button
+              onClick={() => {
+                if (selectedOpt !== undefined) {
+                  setMcqSubmitted(prev => ({ ...prev, [q.id]: true }));
+                }
+              }}
+              disabled={selectedOpt === undefined}
+              className={`text-xs font-semibold px-4 py-2 rounded-lg transition-all ${
+                selectedOpt !== undefined
+                  ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              Submit Answer
+            </button>
+          ) : (
+            <div className="space-y-2">
+              <div className={`flex items-center gap-2 text-xs font-semibold ${isCorrect ? 'text-emerald-400' : 'text-red-400'}`}>
+                {isCorrect ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                {isCorrect ? 'Correct!' : `Incorrect — Correct Answer: ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`}
+              </div>
+              <button
+                onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
+                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+              >
+                {isExpanded ? 'Hide Explanation' : 'Show Explanation'}
+              </button>
+            </div>
+          )}
 
           <AnimatePresence>
             {isExpanded && (
@@ -375,7 +426,10 @@ const SubjectDetail = () => {
                       ))}
                     </div>
                   </div>
-                  <button className="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all">
+                  <button
+                    onClick={() => navigate('/aptitude/quiz/quantitative')}
+                    className="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all"
+                  >
                     Start Test
                   </button>
                 </div>
@@ -401,12 +455,15 @@ const SubjectDetail = () => {
                     {q.difficulty}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mb-3">{q.description}</p>
+                <p className="text-xs text-slate-400 mb-3">{q.description.substring(0, 120)}...</p>
                 <div className="flex items-center gap-3">
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-slate-400">
-                    {q.language}
+                    Multiple Languages
                   </span>
-                  <button className="ml-auto px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all flex items-center gap-1.5">
+                  <button
+                    onClick={() => navigate('/coding/subject', { state: { question: q } })}
+                    className="ml-auto px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all flex items-center gap-1.5"
+                  >
                     <Code className="h-3.5 w-3.5" /> Solve Now
                   </button>
                 </div>
@@ -427,7 +484,7 @@ const SubjectDetail = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
-            <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Hub</Link>
+            <Link to="/hub" className="hover:text-slate-300 transition-colors">Course Library</Link>
             <ChevronRight className="h-3 w-3" />
             <Link to={`/hub/course/${courseId}`} className="hover:text-slate-300 transition-colors">{course.shortName}</Link>
             <ChevronRight className="h-3 w-3" />

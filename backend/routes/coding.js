@@ -5,6 +5,7 @@ const CodingQuestion = require('../models/CodingQuestion');
 const Result = require('../models/Result');
 const mockDb = require('../config/mockDb');
 const { protect } = require('../middleware/auth');
+const { evaluateSolution } = require('../services/codeRunner');
 
 const isDbOffline = () => mongoose.connection.readyState !== 1;
 
@@ -63,14 +64,18 @@ router.post('/run', protect, async (req, res) => {
   const { questionId, code, language, customInput } = req.body;
 
   try {
-    let question;
-    if (isDbOffline()) {
-      question = mockDb.codingQuestions.find(q => q._id === questionId);
-    } else {
-      question = await CodingQuestion.findById(questionId);
+    let question = null;
+    if (questionId) {
+      if (isDbOffline()) {
+        question = mockDb.codingQuestions.find(q => q._id === questionId);
+      } else if (mongoose.Types.ObjectId.isValid(questionId)) {
+        question = await CodingQuestion.findById(questionId);
+      } else {
+        question = await CodingQuestion.findOne({ title: new RegExp(`^${questionId}$`, 'i') });
+      }
     }
 
-    if (!question) {
+    if (!question && customInput === undefined) {
       return res.status(404).json({ success: false, message: 'Question not found' });
     }
 
@@ -83,35 +88,16 @@ router.post('/run', protect, async (req, res) => {
       });
     }
 
-    const runInput = customInput !== undefined ? customInput : question.sampleInput;
-    let output = '';
-    let status = 'Successfully Run';
-    let compileLog = 'Compilation successful. Running code...';
-
-    if (runInput.trim() === question.sampleInput.trim()) {
-      output = question.sampleOutput;
-    } else {
-      const nums = runInput.match(/\d+/g);
-      if (nums) {
-        const numbers = nums.map(Number);
-        if (code.toLowerCase().includes('sum') || code.toLowerCase().includes('add') || code.includes('+')) {
-          output = String(numbers.reduce((a, b) => a + b, 0));
-        } else if (code.toLowerCase().includes('max')) {
-          output = String(Math.max(...numbers));
-        } else {
-          output = `Processed values: ${numbers.join(', ')}`;
-        }
-      } else {
-        output = `Executed output for: ${runInput.substring(0, 30)}`;
-      }
-    }
+    const runInput = customInput !== undefined ? customInput : (question ? question.sampleInput : '');
+    const expectedOut = question ? (question.sampleOutput || '').trim() : '';
+    const runnerResult = evaluateSolution(code, language, runInput, expectedOut);
 
     res.json({
       success: true,
-      status,
-      compileLog,
-      output: output.trim(),
-      expectedOutput: question.sampleOutput.trim()
+      status: runnerResult.status,
+      compileLog: runnerResult.compileLog,
+      output: runnerResult.output,
+      expectedOutput: expectedOut
     });
 
   } catch (error) {
@@ -131,7 +117,12 @@ router.post('/submit', protect, async (req, res) => {
     if (isDbOffline()) {
       question = mockDb.codingQuestions.find(q => q._id === questionId);
     } else {
-      question = await CodingQuestion.findById(questionId);
+      if (mongoose.Types.ObjectId.isValid(questionId)) {
+        question = await CodingQuestion.findById(questionId);
+      }
+      if (!question) {
+        question = await CodingQuestion.findOne({ title: new RegExp(`^${questionId}$`, 'i') });
+      }
     }
 
     if (!question) {
@@ -147,22 +138,20 @@ router.post('/submit', protect, async (req, res) => {
     const results = [];
 
     testCases.forEach((tc, idx) => {
-      const hasFunctionDef = code.includes('function') || code.includes('def ') || code.includes('int ') || code.includes('void ') || code.includes('class ');
-      const hasReturnOrPrint = code.includes('return') || code.includes('print') || code.includes('console.log') || code.includes('cout');
-      
-      const isCorrect = hasFunctionDef && hasReturnOrPrint;
+      const runnerResult = evaluateSolution(code, language, tc.input, tc.expectedOutput);
+      const isPassed = runnerResult.passed;
 
-      if (isCorrect) {
+      if (isPassed) {
         passedCount++;
       }
 
       results.push({
         testCaseIndex: idx,
         isHidden: tc.isHidden,
-        passed: isCorrect,
+        passed: isPassed,
         input: tc.isHidden ? 'Hidden Test Case' : tc.input,
         expectedOutput: tc.isHidden ? 'Hidden Output' : tc.expectedOutput,
-        actualOutput: isCorrect ? tc.expectedOutput : 'Null / Timeout'
+        actualOutput: tc.isHidden && !isPassed ? 'Hidden Output (Failed)' : runnerResult.output
       });
     });
 

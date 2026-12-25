@@ -125,30 +125,41 @@ router.post('/submit', protect, async (req, res) => {
     }
 
     const questionIds = Object.keys(answers);
-    const questions = await AptitudeQuestion.find({ _id: { $in: questionIds } });
+    const validObjectIds = questionIds.filter(id => mongoose.Types.ObjectId.isValid(id));
 
     let correctCount = 0;
     const details = [];
+    let totalQuestions = 0;
+    let score = 0;
 
-    questions.forEach(q => {
-      const selectedOption = answers[q._id];
-      const isCorrect = q.correctOption === selectedOption;
-      if (isCorrect) {
-        correctCount++;
-      }
-      details.push({
-        questionId: q._id,
-        question: q.question,
-        options: q.options,
-        selectedOption,
-        correctOption: q.correctOption,
-        explanation: q.explanation,
-        isCorrect
+    if (validObjectIds.length > 0) {
+      const questions = await AptitudeQuestion.find({ _id: { $in: validObjectIds } });
+
+      questions.forEach(q => {
+        const selectedOption = answers[q._id.toString()];
+        const isCorrect = q.correctOption === selectedOption;
+        if (isCorrect) {
+          correctCount++;
+        }
+        details.push({
+          questionId: q._id,
+          question: q.question,
+          options: q.options,
+          selectedOption,
+          correctOption: q.correctOption,
+          explanation: q.explanation,
+          isCorrect
+        });
       });
-    });
 
-    const totalQuestions = questions.length;
-    const score = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+      totalQuestions = questions.length;
+      score = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+    } else if (req.body.score !== undefined) {
+      // Fallback for client-side graded quizzes with custom IDs
+      score = Math.min(100, Math.max(0, Math.round(Number(req.body.score))));
+      totalQuestions = Number(req.body.totalQuestions) || questionIds.length || 10;
+      correctCount = Number(req.body.correctAnswers) || Math.round((score / 100) * totalQuestions);
+    }
 
     const result = await Result.create({
       user: req.user.id,

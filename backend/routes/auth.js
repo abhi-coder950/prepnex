@@ -14,7 +14,7 @@ const isDbOffline = () => mongoose.connection.readyState !== 1;
 
 // Generate JWT Token
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'supersecretjwtkeyforplacementportal123', {
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '30d'
   });
 };
@@ -95,7 +95,10 @@ router.post('/register', async (req, res) => {
         email: user.email,
         role: user.role,
         academicDetails: user.academicDetails,
-        skills: user.skills
+        skills: user.skills,
+        avatar: user.avatar || '',
+        profilePhoto: user.profilePhoto || '',
+        authProvider: user.authProvider || 'local'
       }
     });
   } catch (error) {
@@ -155,7 +158,10 @@ router.post('/login', async (req, res) => {
         email: user.email,
         role: user.role,
         academicDetails: user.academicDetails,
-        skills: user.skills
+        skills: user.skills,
+        avatar: user.avatar || '',
+        profilePhoto: user.profilePhoto || '',
+        authProvider: user.authProvider || 'local'
       }
     });
   } catch (error) {
@@ -440,7 +446,8 @@ router.put('/profile', protect, async (req, res) => {
 
     const user = await User.findById(req.user.id);
     if (user) {
-      user.name = req.body.name || user.name;
+      // Only update fields that are explicitly provided and not empty
+      if (req.body.name !== undefined && req.body.name !== '') user.name = req.body.name;
       if (req.body.email !== undefined) user.email = req.body.email;
       if (req.body.password) {
         user.password = req.body.password;
@@ -462,7 +469,7 @@ router.put('/profile', protect, async (req, res) => {
           branch: req.body.academicDetails.branch !== undefined ? req.body.academicDetails.branch : user.academicDetails.branch,
           cgpa: req.body.academicDetails.cgpa !== undefined ? Number(req.body.academicDetails.cgpa) : user.academicDetails.cgpa,
           graduationYear: req.body.academicDetails.graduationYear !== undefined ? Number(req.body.academicDetails.graduationYear) : user.academicDetails.graduationYear,
-          currentSemester: req.body.academicDetails.currentSemester !== undefined ? req.body.academicDetails.currentSemester : user.academicDetails.currentSemester
+          currentSemester: req.body.academicDetails.currentSemester !== undefined ? req.body.academicDetails.currentSemester : (user.academicDetails.currentSemester || '')
         };
       }
       if (req.body.skills) {
@@ -470,12 +477,12 @@ router.put('/profile', protect, async (req, res) => {
       }
       if (req.body.placementGoals) {
         user.placementGoals = {
-          targetRole: req.body.placementGoals.targetRole !== undefined ? req.body.placementGoals.targetRole : user.placementGoals.targetRole,
-          preferredDomain: req.body.placementGoals.preferredDomain !== undefined ? req.body.placementGoals.preferredDomain : user.placementGoals.preferredDomain,
-          dreamCompany: req.body.placementGoals.dreamCompany !== undefined ? req.body.placementGoals.dreamCompany : user.placementGoals.dreamCompany,
-          expectedPackage: req.body.placementGoals.expectedPackage !== undefined ? req.body.placementGoals.expectedPackage : user.placementGoals.expectedPackage,
-          preferredLocation: req.body.placementGoals.preferredLocation !== undefined ? req.body.placementGoals.preferredLocation : user.placementGoals.preferredLocation,
-          targetPlacementYear: req.body.placementGoals.targetPlacementYear !== undefined ? req.body.placementGoals.targetPlacementYear : user.placementGoals.targetPlacementYear
+          targetRole: req.body.placementGoals.targetRole !== undefined ? req.body.placementGoals.targetRole : (user.placementGoals?.targetRole || ''),
+          preferredDomain: req.body.placementGoals.preferredDomain !== undefined ? req.body.placementGoals.preferredDomain : (user.placementGoals?.preferredDomain || ''),
+          dreamCompany: req.body.placementGoals.dreamCompany !== undefined ? req.body.placementGoals.dreamCompany : (user.placementGoals?.dreamCompany || ''),
+          expectedPackage: req.body.placementGoals.expectedPackage !== undefined ? req.body.placementGoals.expectedPackage : (user.placementGoals?.expectedPackage || ''),
+          preferredLocation: req.body.placementGoals.preferredLocation !== undefined ? req.body.placementGoals.preferredLocation : (user.placementGoals?.preferredLocation || ''),
+          targetPlacementYear: req.body.placementGoals.targetPlacementYear !== undefined ? req.body.placementGoals.targetPlacementYear : (user.placementGoals?.targetPlacementYear || '')
         };
       }
 

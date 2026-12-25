@@ -32,13 +32,43 @@ const AptitudeQuiz = () => {
   const [showExplanation, setShowExplanation] = useState({});
 
   useEffect(() => {
-    if (!meta || !aptitudeQuestions[category]) {
+    if (!meta) {
       navigate('/aptitude');
       return;
     }
-    const qs = [...aptitudeQuestions[category]].sort(() => Math.random() - 0.5);
-    setQuestions(qs);
-  }, [category, meta, navigate]);
+    let cancelled = false;
+    const loadQuestions = async () => {
+      const token = localStorage.getItem('token');
+      try {
+        const res = await fetch(`${apiUrl}/aptitude/questions?category=${category}&limit=10`, {
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+        });
+        const data = await res.json();
+        if (!cancelled && data.success && data.questions && data.questions.length > 0) {
+          const mapped = data.questions.map(q => ({
+            id: q._id,
+            category: q.category,
+            question: q.question,
+            options: q.options,
+            correctOption: q.correctOption,
+            difficulty: q.difficulty || 'medium'
+          }));
+          setQuestions(mapped);
+          return;
+        }
+      } catch (err) {
+        // Fallback to local
+      }
+
+      if (!cancelled) {
+        const localList = aptitudeQuestions[category] || [];
+        const qs = [...localList].sort(() => Math.random() - 0.5).slice(0, 10);
+        setQuestions(qs);
+      }
+    };
+    loadQuestions();
+    return () => { cancelled = true; };
+  }, [category, meta, navigate, apiUrl]);
 
   useEffect(() => {
     if (quizState !== 'active' || questions.length === 0) return;
@@ -65,7 +95,7 @@ const AptitudeQuiz = () => {
     let correct = 0;
     const details = questions.map(q => {
       const selectedIdx = selectedAnswers[q.id];
-      const correctIdx = q.options.indexOf(q.correctAnswer);
+      const correctIdx = q.correctOption !== undefined ? q.correctOption : q.options.indexOf(q.correctAnswer);
       const isCorrect = selectedIdx === correctIdx;
       if (isCorrect) correct++;
       return {
@@ -98,6 +128,9 @@ const AptitudeQuiz = () => {
         },
         body: JSON.stringify({
           answers: answersPayload,
+          score,
+          totalQuestions: questions.length,
+          correctAnswers: correct,
           category: category.toUpperCase() + ' APTITUDE'
         })
       }).catch(() => {});

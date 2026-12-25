@@ -18,7 +18,9 @@ import {
   XCircle,
   RotateCcw,
   ArrowRight,
-  Hash
+  Hash,
+  Sparkles,
+  Loader2
 } from 'lucide-react';
 
 const AptitudeArena = () => {
@@ -40,6 +42,36 @@ const AptitudeArena = () => {
   const [result, setResult] = useState(null);
   const [details, setDetails] = useState([]);
   const [expandedExplanations, setExpandedExplanations] = useState({});
+  const [aiExplanations, setAiExplanations] = useState({});
+  const [loadingAiExpl, setLoadingAiExpl] = useState({});
+
+  const handleGetAiExplanation = async (item) => {
+    setLoadingAiExpl(prev => ({ ...prev, [item.questionId]: true }));
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`${apiUrl}/ai/aptitude/explain`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          question: item.question,
+          options: item.options,
+          studentAnswer: item.selectedOption !== undefined ? item.options[item.selectedOption] : 'None',
+          correctAnswer: item.options[item.correctOption]
+        })
+      });
+      const data = await res.json();
+      if (data.success && data.explanation) {
+        setAiExplanations(prev => ({ ...prev, [item.questionId]: data.explanation }));
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoadingAiExpl(prev => ({ ...prev, [item.questionId]: false }));
+    }
+  };
   const [loading, setLoading] = useState(false);
 
   const iconMap = { BookOpen, HelpCircle, Award };
@@ -409,10 +441,57 @@ const AptitudeArena = () => {
                             {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                           </button>
                         </div>
-                        {isExpanded && item.explanation && (
-                          <div className="mt-4 pt-4 border-t border-white/5 text-xs text-slate-400 leading-relaxed text-left bg-slate-950/20 p-3.5 rounded-xl">
-                            <p className="font-bold text-slate-300 mb-1">Explanation:</p>
-                            {item.explanation}
+                        {isExpanded && (
+                          <div className="mt-4 pt-4 border-t border-white/5 space-y-3 text-xs leading-relaxed text-left">
+                            {item.explanation && (
+                              <div className="bg-slate-950/20 p-3.5 rounded-xl text-slate-400">
+                                <p className="font-bold text-slate-300 mb-1">Standard Explanation:</p>
+                                {item.explanation}
+                              </div>
+                            )}
+
+                            <div>
+                              <button
+                                onClick={() => handleGetAiExplanation(item)}
+                                disabled={loadingAiExpl[item.questionId]}
+                                className="bg-purple-950/40 hover:bg-purple-900/40 border border-purple-500/20 text-purple-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+                              >
+                                {loadingAiExpl[item.questionId] ? (
+                                  <>
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-purple-400" />
+                                    Analyzing with AI...
+                                  </>
+                                ) : (
+                                  <>
+                                    <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+                                    AI Speed Math Shortcut & Formulas
+                                  </>
+                                )}
+                              </button>
+
+                              {aiExplanations[item.questionId] && (
+                                <div className="mt-2.5 bg-slate-950/80 border border-purple-500/20 p-3.5 rounded-xl space-y-2 text-slate-300">
+                                  {aiExplanations[item.questionId].keyFormula && (
+                                    <div className="text-[11px] bg-purple-500/10 border border-purple-500/20 p-2 rounded-lg text-purple-300 font-mono">
+                                      <span className="font-bold">Key Formula: </span>
+                                      {aiExplanations[item.questionId].keyFormula}
+                                    </div>
+                                  )}
+
+                                  <div>
+                                    <p className="font-bold text-slate-200 text-[11px] mb-0.5">Step-by-Step Breakdown:</p>
+                                    <p className="text-slate-400">{aiExplanations[item.questionId].stepByStep}</p>
+                                  </div>
+
+                                  {aiExplanations[item.questionId].shortcutTrick && (
+                                    <div className="text-[11px] bg-emerald-500/10 border border-emerald-500/20 p-2 rounded-lg text-emerald-300">
+                                      <span className="font-bold">30s Shortcut Trick: </span>
+                                      {aiExplanations[item.questionId].shortcutTrick}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>

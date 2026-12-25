@@ -9632,6 +9632,1608 @@ Print "Prime" if the number is prime, "Not Prime" otherwise.`,
     testCases: [{ input: 'Route pattern', expectedOutput: 'Type-safe params', isHidden: false }],
     starterCode: [{ language: 'typescript', template: 'type ExtractParams<T extends string> =\n  T extends `${string}:${infer Param}/${infer Rest}`\n    ? { [K in Param | keyof ExtractParams<Rest>]: string }\n    : T extends `${string}:${infer Param}`\n    ? { [K in Param]: string }\n    : {};' }]
   },
+  {
+    _id: 'local-sql-16',
+    title: 'Find Duplicate Emails',
+    description: 'Write a SQL query to find all duplicate email addresses in a Users table.',
+    difficulty: 'easy',
+    category: 'SQL',
+    constraints: 'Table users(id INT, email VARCHAR)',
+    inputFormat: 'Users table',
+    outputFormat: 'List of duplicate emails with count',
+    sampleInput: 'id: 1, email: a@test.com; id: 2, email: b@test.com; id: 3, email: a@test.com',
+    sampleOutput: 'a@test.com (2)',
+    testCases: [{ input: 'Users with duplicates', expectedOutput: 'a@test.com', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'SELECT email, COUNT(*) as cnt\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;' }]
+  },
+  {
+    _id: 'local-sql-17',
+    title: 'Second Highest Salary',
+    description: 'Write a SQL query to find the second highest salary from an Employee table. Handle cases where there is no second highest.',
+    difficulty: 'medium',
+    category: 'SQL',
+    constraints: 'Table employee(id INT, salary INT)',
+    inputFormat: 'Employee table',
+    outputFormat: 'Second highest salary or NULL',
+    sampleInput: 'id: 1, salary: 100; id: 2, salary: 200; id: 3, salary: 300',
+    sampleOutput: '200',
+    testCases: [{ input: 'Employees with multiple salaries', expectedOutput: 'Second highest', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'SELECT MAX(salary) as second_highest\nFROM employee\nWHERE salary < (SELECT MAX(salary) FROM employee);' }]
+  },
+  {
+    _id: 'local-sql-18',
+    title: 'Rank Scores Using DENSE_RANK',
+    description: 'Write a SQL query to rank scores using DENSE_RANK() so that equal scores get the same rank and next rank is consecutive.',
+    difficulty: 'medium',
+    category: 'SQL',
+    constraints: 'Table scores(id INT, score DECIMAL)',
+    inputFormat: 'Scores table',
+    outputFormat: 'Score with its dense rank',
+    sampleInput: 'id: 1, score: 100; id: 2, score: 90; id: 3, score: 90; id: 4, score: 80',
+    sampleOutput: '100(1), 90(2), 90(2), 80(3)',
+    testCases: [{ input: 'Scores table', expectedOutput: 'Ranked scores', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'SELECT score, DENSE_RANK() OVER (ORDER BY score DESC) as rank\nFROM scores;' }]
+  },
+  {
+    _id: 'local-sql-19',
+    title: 'Delete Duplicate Rows',
+    description: 'Write a SQL query to delete duplicate rows from a table, keeping only one copy of each duplicate.',
+    difficulty: 'medium',
+    category: 'SQL',
+    constraints: 'Table employees(id INT, name VARCHAR, email VARCHAR)',
+    inputFormat: 'Employees table with duplicates',
+    outputFormat: 'Table with unique rows only',
+    sampleInput: 'id: 1, name: A; id: 2, name: A; id: 3, name: B',
+    sampleOutput: 'id: 1, name: A; id: 3, name: B',
+    testCases: [{ input: 'Table with duplicates', expectedOutput: 'Unique rows', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'DELETE FROM employees\nWHERE id NOT IN (\n  SELECT MIN(id)\n  FROM employees\n  GROUP BY name, email\n);' }]
+  },
+  {
+    _id: 'local-sql-20',
+    title: 'Calculate Running Total',
+    description: 'Write a SQL query to calculate the running total of sales ordered by date.',
+    difficulty: 'hard',
+    category: 'SQL',
+    constraints: 'Table sales(id INT, sale_date DATE, amount DECIMAL)',
+    inputFormat: 'Sales table',
+    outputFormat: 'Date, amount, and running total',
+    sampleInput: '2024-01-01: 100; 2024-01-02: 200; 2024-01-03: 150',
+    sampleOutput: '100(100), 200(300), 150(450)',
+    testCases: [{ input: 'Sales data', expectedOutput: 'Running totals', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'SELECT sale_date, amount,\n  SUM(amount) OVER (ORDER BY sale_date) as running_total\nFROM sales;' }]
+  },
+  {
+    _id: 'local-sql-21',
+    title: 'Find Employees Without Departments',
+    description: 'Write a SQL query to find all employees who are not assigned to any department using LEFT JOIN and NULL check.',
+    difficulty: 'easy',
+    category: 'SQL',
+    constraints: 'Tables employees(id, name, dept_id), departments(id, name)',
+    inputFormat: 'Employees and departments tables',
+    outputFormat: 'List of employees without departments',
+    sampleInput: 'Employees with NULL dept_id',
+    sampleOutput: 'Employee names',
+    testCases: [{ input: 'Employees with missing departments', expectedOutput: 'Unassigned employees', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'SELECT e.name\nFROM employees e\nLEFT JOIN departments d ON e.dept_id = d.id\nWHERE d.id IS NULL;' }]
+  },
+  {
+    _id: 'local-dbms-14',
+    title: 'Normalize to 3NF',
+    description: 'Given a denormalized student-course-instructor table, decompose it into Third Normal Form (3NF) showing the schema.',
+    difficulty: 'medium',
+    category: 'DBMS',
+    constraints: 'Understand 1NF, 2NF, 3NF normalization',
+    inputFormat: 'Denormalized table with student, course, instructor, dept',
+    outputFormat: 'Normalized tables in 3NF',
+    sampleInput: 'StudentCourse(StudentID, StudentName, CourseID, CourseName, InstructorID, InstructorName, Dept)',
+    sampleOutput: 'Students(StudentID, StudentName), Courses(CourseID, CourseName, InstructorID), Instructors(InstructorID, InstructorName, Dept)',
+    testCases: [{ input: 'Denormalized table', expectedOutput: '3NF schema', isHidden: false }],
+    starterCode: [{ language: 'sql', template: '-- 3NF Decomposition:\n-- Students(StudentID PRIMARY KEY, StudentName)\n-- Courses(CourseID PRIMARY KEY, CourseName, InstructorID FK)\n-- Instructors(InstructorID PRIMARY KEY, InstructorName, Dept)' }]
+  },
+  {
+    _id: 'local-dbms-15',
+    title: 'Write a Transaction with Rollback',
+    description: 'Write a SQL transaction that transfers money between two accounts. If the balance is insufficient, rollback.',
+    difficulty: 'hard',
+    category: 'DBMS',
+    constraints: 'Table accounts(id INT PRIMARY KEY, balance DECIMAL)',
+    inputFormat: 'Transfer amount and account IDs',
+    outputFormat: 'Transaction with commit or rollback',
+    sampleInput: 'Transfer 500 from account 1 to account 2',
+    sampleOutput: 'Success or rollback message',
+    testCases: [{ input: 'Sufficient balance', expectedOutput: 'Transfer successful', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'BEGIN TRANSACTION;\n\nUPDATE accounts SET balance = balance - 500 WHERE id = 1;\n\nIF (SELECT balance FROM accounts WHERE id = 1) < 0\n  ROLLBACK;\nELSE\n  UPDATE accounts SET balance = balance + 500 WHERE id = 2;\n  COMMIT;' }]
+  },
+  {
+    _id: 'local-dbms-16',
+    title: 'Create Index and Analyze Query Plan',
+    description: 'Write SQL to create an index on a frequently queried column and explain how it improves performance.',
+    difficulty: 'medium',
+    category: 'DBMS',
+    constraints: 'Table orders(id, customer_id, order_date, total)',
+    inputFormat: 'Table with columns frequently used in WHERE clauses',
+    outputOutput: 'Index creation and EXPLAIN output',
+    sampleInput: 'Frequent query: SELECT * FROM orders WHERE customer_id = 100',
+    sampleOutput: 'Index created, query uses index scan instead of full table scan',
+    testCases: [{ input: 'Query pattern', expectedOutput: 'Performance improvement explanation', isHidden: false }],
+    starterCode: [{ language: 'sql', template: 'CREATE INDEX idx_customer_id ON orders(customer_id);\n\nEXPLAIN SELECT * FROM orders WHERE customer_id = 100;' }]
+  },
+  {
+    _id: 'local-os-10',
+    title: 'Simulate Process Scheduling',
+    description: 'Implement First-Come-First-Served (FCFS) CPU scheduling algorithm. Given burst times, calculate average waiting time.',
+    difficulty: 'easy',
+    category: 'Operating System',
+    constraints: 'Array of burst times',
+    inputFormat: 'Array of process burst times',
+    outputFormat: 'Average waiting time',
+    sampleInput: '[4, 8, 1, 9]',
+    sampleOutput: '5.25',
+    testCases: [{ input: '[4, 8, 1, 9]', expectedOutput: '5.25', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def fcfs_scheduling(burst_times):\n    waiting_time = [0]\n    for i in range(1, len(burst_times)):\n        waiting_time.append(waiting_time[-1] + burst_times[i-1])\n    return sum(waiting_time) / len(waiting_time)' }]
+  },
+  {
+    _id: 'local-os-11',
+    title: 'Round Robin Scheduling',
+    description: 'Implement Round Robin CPU scheduling with a given time quantum. Calculate average waiting time.',
+    difficulty: 'medium',
+    category: 'Operating System',
+    constraints: 'Array of burst times and time quantum',
+    inputFormat: 'Burst times array and time quantum integer',
+    outputFormat: 'Average waiting time',
+    sampleInput: '[4, 8, 1, 9], quantum=2',
+    sampleOutput: '6.0',
+    testCases: [{ input: '[4, 8, 1, 9], quantum=2', expectedOutput: '6.0', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def round_robin(burst_times, quantum):\n    n = len(burst_times)\n    remaining = burst_times[:]\n    time = 0\n    waiting = [0] * n\n    while True:\n        done = True\n        for i in range(n):\n            if remaining[i] > 0:\n                done = False\n                if remaining[i] > quantum:\n                    time += quantum\n                    remaining[i] -= quantum\n                else:\n                    time += remaining[i]\n                    waiting[i] = time - burst_times[i]\n                    remaining[i] = 0\n        if done:\n            break\n    return sum(waiting) / n' }]
+  },
+  {
+    _id: 'local-os-12',
+    title: 'Detect Deadlock Condition',
+    description: 'Given resource allocation and request matrices, implement the Banker\'s Algorithm to determine if the system is in a safe state.',
+    difficulty: 'hard',
+    category: 'Operating System',
+    constraints: 'Allocation matrix, Max matrix, Available vector',
+    inputFormat: 'Resource matrices',
+    outputFormat: 'Safe or unsafe state with safe sequence',
+    sampleInput: 'Processes P0-P2 with resources A and B',
+    sampleOutput: 'Safe state: P0->P1->P2',
+    testCases: [{ input: 'Safe state example', expectedOutput: 'Safe sequence', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def bankers_algorithm(allocation, max_need, available):\n    n = len(allocation)\n    work = available[:]\n    finish = [False] * n\n    safe_sequence = []\n    while len(safe_sequence) < n:\n        found = False\n        for i in range(n):\n            if not finish[i]:\n                need = [max_need[i][j] - allocation[i][j] for j in range(len(work))]\n                if all(need[j] <= work[j] for j in range(len(work))):\n                    work = [work[j] + allocation[i][j] for j in range(len(work))]\n                    finish[i] = True\n                    safe_sequence.append(i)\n                    found = True\n        if not found:\n            return False, []\n    return True, safe_sequence' }]
+  },
+  {
+    _id: 'local-cn-10',
+    title: 'Calculate Subnet Range',
+    description: 'Given an IP address and subnet mask, calculate the network address, broadcast address, and number of usable hosts.',
+    difficulty: 'medium',
+    category: 'Computer Networks',
+    constraints: 'Valid IPv4 address and subnet mask',
+    inputFormat: 'IP address and subnet mask in dotted decimal',
+    outputFormat: 'Network address, broadcast address, host range',
+    sampleInput: '192.168.1.100, 255.255.255.192 (/26)',
+    sampleOutput: 'Network: 192.168.1.64, Broadcast: 192.168.1.127, Hosts: 62',
+    testCases: [{ input: '192.168.1.100/26', expectedOutput: '192.168.1.64-127', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def calculate_subnet(ip, cidr):\n    ip_int = sum(int(octet) << (24 - 8*i) for i, octet in enumerate(ip.split(".")))\n    mask = (0xFFFFFFFF << (32 - cidr)) & 0xFFFFFFFF\n    network = ip_int & mask\n    broadcast = network | (~mask & 0xFFFFFFFF)\n    usable = (1 << (32 - cidr)) - 2\n    return f"Network: {format_ip(network)}, Broadcast: {format_ip(broadcast)}, Usable: {usable}"' }]
+  },
+  {
+    _id: 'local-cn-11',
+    title: 'Implement CRC Checksum',
+    description: 'Implement Cyclic Redundancy Check (CRC) error detection algorithm for a given data and generator polynomial.',
+    difficulty: 'hard',
+    category: 'Computer Networks',
+    constraints: 'Binary data string and generator polynomial',
+    inputFormat: 'Data bits and generator polynomial',
+    outputFormat: 'CRC checksum and transmitted message',
+    sampleInput: 'Data: 1101011011, Generator: 10011',
+    sampleOutput: 'CRC: 1010, Transmitted: 11010110111010',
+    testCases: [{ input: 'Data and generator', expectedOutput: 'CRC bits', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def crc_encode(data, generator):\n    data = list(data)\n    gen = list(generator)\n    for i in range(len(data) - len(gen) + 1):\n        if data[i] == "1":\n            for j in range(len(gen)):\n                data[i+j] = str(int(data[i+j]) ^ int(gen[j]))\n    return "".join(data[-(len(gen)-1):])' }]
+  },
+  {
+    _id: 'local-cn-12',
+    title: 'TCP Three-Way Handshake Simulation',
+    description: 'Simulate the TCP three-way handshake process (SYN, SYN-ACK, ACK) showing sequence and acknowledgment numbers.',
+    difficulty: 'medium',
+    category: 'Computer Networks',
+    constraints: 'Initial sequence number',
+    inputFormat: 'Starting sequence number',
+    outputFormat: 'Steps with SYN, SYN-ACK, ACK and seq/ack numbers',
+    sampleInput: 'ISN = 1000',
+    sampleOutput: 'Client->Server: SYN(1000), Server->Client: SYN-ACK(3000, 1001), Client->Server: ACK(1001, 3001)',
+    testCases: [{ input: 'ISN = 1000', expectedOutput: 'Handshake sequence', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def tcp_handshake(isn):\n    client_isn = isn\n    server_isn = 3000\n    steps = [\n        f"Step 1: Client -> Server: SYN, Seq={client_isn}",\n        f"Step 2: Server -> Client: SYN-ACK, Seq={server_isn}, Ack={client_isn + 1}",\n        f"Step 3: Client -> Server: ACK, Seq={client_isn + 1}, Ack={server_isn + 1}"\n    ]\n    return "\\n".join(steps)' }]
+  },
+  {
+    _id: 'local-fsd-01',
+    title: 'Build a REST API with Express',
+    description: 'Create a RESTful API for a todo application with GET, POST, PUT, DELETE endpoints using Express.js and in-memory storage.',
+    difficulty: 'easy',
+    category: 'Full Stack Development',
+    constraints: 'Use Express.js, handle JSON body',
+    inputFormat: 'HTTP requests for CRUD operations',
+    outputFormat: 'JSON responses for each endpoint',
+    sampleInput: 'GET /api/todos, POST /api/todos, PUT /api/todos/:id, DELETE /api/todos/:id',
+    sampleOutput: 'JSON array of todos or status messages',
+    testCases: [{ input: 'CRUD operations', expectedOutput: 'Proper responses', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "const express = require('express');\nconst app = express();\napp.use(express.json());\n\nlet todos = [];\nlet nextId = 1;\n\napp.get('/api/todos', (req, res) => res.json(todos));\n\napp.post('/api/todos', (req, res) => {\n  const todo = { id: nextId++, text: req.body.text, done: false };\n  todos.push(todo);\n  res.status(201).json(todo);\n});\n\napp.put('/api/todos/:id', (req, res) => {\n  const todo = todos.find(t => t.id === parseInt(req.params.id));\n  if (!todo) return res.status(404).json({ error: 'Not found' });\n  todo.done = req.body.done ?? todo.done;\n  res.json(todo);\n});\n\napp.delete('/api/todos/:id', (req, res) => {\n  todos = todos.filter(t => t.id !== parseInt(req.params.id));\n  res.status(204).send();\n});\n\napp.listen(3000);" }]
+  },
+  {
+    _id: 'local-fsd-02',
+    title: 'JWT Authentication Middleware',
+    description: 'Implement JWT-based authentication middleware that verifies tokens and attaches user info to the request object.',
+    difficulty: 'medium',
+    category: 'Full Stack Development',
+    constraints: 'Use jsonwebtoken package',
+    inputFormat: 'Authorization header with Bearer token',
+    outputFormat: 'Decoded user info or 401 error',
+    sampleInput: 'Authorization: Bearer <token>',
+    sampleOutput: 'req.user = { id, username, role } or 401 Unauthorized',
+    testCases: [{ input: 'Valid token', expectedOutput: 'User attached to request', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "const jwt = require('jsonwebtoken');\nconst SECRET = process.env.JWT_SECRET || 'secret';\n\nfunction authMiddleware(req, res, next) {\n  const header = req.headers.authorization;\n  if (!header || !header.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'No token provided' });\n  }\n  try {\n    const token = header.split(' ')[1];\n    const decoded = jwt.verify(token, SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n}\n\nmodule.exports = authMiddleware;" }]
+  },
+  {
+    _id: 'local-fsd-03',
+    title: 'MongoDB Aggregation Pipeline',
+    description: 'Create a MongoDB aggregation pipeline to calculate total sales per product category with average order value.',
+    difficulty: 'medium',
+    category: 'Full Stack Development',
+    constraints: 'Collection: orders(product, category, amount)',
+    inputFormat: 'Orders collection',
+    outputFormat: 'Aggregated results by category',
+    sampleInput: 'Orders with various categories and amounts',
+    sampleOutput: '[{ category: "Electronics", totalSales: 5000, avgOrder: 250 }]',
+    testCases: [{ input: 'Orders collection', expectedOutput: 'Category aggregates', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "db.orders.aggregate([\n  { $group: {\n      _id: '$category',\n      totalSales: { $sum: '$amount' },\n      avgOrder: { $avg: '$amount' },\n      count: { $sum: 1 }\n  }},\n  { $sort: { totalSales: -1 } },\n  { $project: {\n      _id: 0,\n      category: '$_id',\n      totalSales: 1,\n      avgOrder: { $round: ['$avgOrder', 2] },\n      count: 1\n  }}\n]);" }]
+  },
+  {
+    _id: 'local-fsd-04',
+    title: 'React Custom Hook - useLocalStorage',
+    description: 'Create a custom React hook that synchronizes state with localStorage, persisting values across page reloads.',
+    difficulty: 'easy',
+    category: 'Full Stack Development',
+    constraints: 'Use useState and useEffect',
+    inputFormat: 'Key and initial value',
+    outputFormat: 'State value and setter that syncs with localStorage',
+    sampleInput: 'useLocalStorage("theme", "light")',
+    sampleOutput: '["light", setterFunction]',
+    testCases: [{ input: 'Key and initial value', expectedOutput: 'Persisted state', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "import { useState, useEffect } from 'react';\n\nfunction useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => {\n    const stored = localStorage.getItem(key);\n    return stored !== null ? JSON.parse(stored) : initialValue;\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}\n\nexport default useLocalStorage;" }]
+  },
+  {
+    _id: 'local-fsd-05',
+    title: 'Next.js API Route with Middleware',
+    description: 'Create a Next.js API route with rate limiting middleware that limits requests to 10 per minute per IP.',
+    difficulty: 'hard',
+    category: 'Full Stack Development',
+    constraints: 'Use Next.js API routes and in-memory store',
+    inputFormat: 'API requests',
+    outputFormat: 'Response or 429 Too Many Requests',
+    sampleInput: 'Multiple rapid requests from same IP',
+    sampleOutput: 'Data response or rate limit exceeded error',
+    testCases: [{ input: 'Request within limit', expectedOutput: 'Data response', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "// pages/api/data.js or app/api/data/route.js\nconst rateLimit = new Map();\n\nexport default function handler(req, res) {\n  const ip = req.headers['x-forwarded-for'] || 'unknown';\n  const now = Date.now();\n  const windowMs = 60 * 1000;\n  const maxRequests = 10;\n\n  const requests = rateLimit.get(ip) || [];\n  const recent = requests.filter(t => now - t < windowMs);\n  recent.push(now);\n  rateLimit.set(ip, recent);\n\n  if (recent.length > maxRequests) {\n    return res.status(429).json({ error: 'Rate limit exceeded' });\n  }\n\n  res.status(200).json({ data: 'Success' });\n}" }]
+  },
+  {
+    _id: 'local-fsd-06',
+    title: 'Tailwind CSS Responsive Card Component',
+    description: 'Create a responsive card component using Tailwind CSS that changes layout from column on mobile to row on desktop.',
+    difficulty: 'easy',
+    category: 'Full Stack Development',
+    constraints: 'Use Tailwind CSS utility classes',
+    inputFormat: 'Card data (title, description, image)',
+    outputFormat: 'Responsive HTML with Tailwind classes',
+    sampleInput: 'Card with image and text content',
+    sampleOutput: 'Flexbox column on mobile, row on md breakpoint',
+    testCases: [{ input: 'Card data', expectedOutput: 'Responsive layout', isHidden: false }],
+    starterCode: [{ language: 'html', template: '<div class="flex flex-col md:flex-row border rounded-lg overflow-hidden shadow-lg">\n  <img src="image.jpg" class="w-full md:w-1/3 object-cover" />\n  <div class="p-4 flex flex-col justify-center">\n    <h3 class="text-xl font-bold mb-2">Card Title</h3>\n    <p class="text-gray-600">Description goes here.</p>\n    <button class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Learn More</button>\n  </div>\n</div>' }]
+  },
+  {
+    _id: 'local-fsd-07',
+    title: 'Docker Compose for Full Stack App',
+    description: 'Write a docker-compose.yml to run a React frontend, Node.js backend, and MongoDB with proper networking.',
+    difficulty: 'medium',
+    category: 'Full Stack Development',
+    constraints: 'Define services, volumes, networks',
+    inputFormat: 'Service definitions',
+    outputFormat: 'docker-compose.yml content',
+    sampleInput: 'Three services: frontend, backend, database',
+    sampleOutput: 'Complete docker-compose.yml',
+    testCases: [{ input: 'Service requirements', expectedOutput: 'Valid compose file', isHidden: false }],
+    starterCode: [{ language: 'yaml', template: "version: '3.8'\nservices:\n  frontend:\n    build: ./frontend\n    ports:\n      - '3000:3000'\n    depends_on:\n      - backend\n  backend:\n    build: ./backend\n    ports:\n      - '5000:5000'\n    environment:\n      - MONGO_URI=mongodb://mongo:27017/myapp\n    depends_on:\n      - mongo\n  mongo:\n    image: mongo:6\n    ports:\n      - '27017:27017'\n    volumes:\n      - mongo-data:/data/db\nvolumes:\n  mongo-data:" }]
+  },
+  {
+    _id: 'local-web-01',
+    title: 'CSS Grid Dashboard Layout',
+    description: 'Create a responsive dashboard layout using CSS Grid with sidebar, header, main content, and widgets area.',
+    difficulty: 'medium',
+    category: 'Web Development',
+    constraints: 'Use CSS Grid with responsive breakpoints',
+    inputFormat: 'Layout sections',
+    outputFormat: 'Grid-based dashboard layout',
+    sampleInput: 'Sidebar (200px), header, main, 3 widget columns',
+    sampleOutput: 'Responsive grid layout',
+    testCases: [{ input: 'Layout requirements', expectedOutput: 'Grid CSS', isHidden: false }],
+    starterCode: [{ language: 'css', template: ".dashboard {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-rows: 60px 1fr;\n  grid-template-areas:\n    'sidebar header'\n    'sidebar main';\n  min-height: 100vh;\n}\n\n.header { grid-area: header; }\n.sidebar { grid-area: sidebar; }\n.main { grid-area: main; padding: 20px; }\n\n.widgets {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n  margin-top: 20px;\n}\n\n@media (max-width: 768px) {\n  .dashboard {\n    grid-template-columns: 1fr;\n    grid-template-areas: 'header' 'main';\n  }\n  .sidebar { display: none; }\n}" }]
+  },
+  {
+    _id: 'local-web-02',
+    title: 'JavaScript Event Delegation',
+    description: 'Implement event delegation to handle click events on dynamically added list items without re-binding listeners.',
+    difficulty: 'easy',
+    category: 'Web Development',
+    constraints: 'Use a single event listener on parent element',
+    inputFormat: 'Parent container and dynamic list items',
+    outputFormat: 'Click handler that works for all current and future items',
+    sampleInput: 'UL with LI items added dynamically',
+    sampleOutput: 'Handler fires for any LI click',
+    testCases: [{ input: 'Dynamic list items', expectedOutput: 'Event delegation works', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "document.querySelector('#list').addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log('Clicked:', e.target.textContent);\n    e.target.classList.toggle('active');\n  }\n});\n\n// Dynamically added items will also work:\n// const li = document.createElement('li');\n// li.textContent = 'New Item';\n// document.querySelector('#list').appendChild(li);" }]
+  },
+  {
+    _id: 'local-web-03',
+    title: 'Fetch API with Error Handling',
+    description: 'Write a reusable fetch wrapper with timeout, retry logic, and proper error handling for API calls.',
+    difficulty: 'medium',
+    category: 'Web Development',
+    constraints: 'Use native fetch API',
+    inputFormat: 'URL and options',
+    outputFormat: 'Response data or error with retry attempts',
+    sampleInput: 'GET /api/data with 30s timeout and 3 retries',
+    sampleOutput: 'JSON data or error after retries',
+    testCases: [{ input: 'API call with failure', expectedOutput: 'Retry and error handling', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "async function fetchWithRetry(url, options = {}) {\n  const { retries = 3, timeout = 30000, ...fetchOptions } = options;\n  \n  for (let i = 0; i < retries; i++) {\n    try {\n      const controller = new AbortController();\n      const timer = setTimeout(() => controller.abort(), timeout);\n      \n      const response = await fetch(url, { ...fetchOptions, signal: controller.signal });\n      clearTimeout(timer);\n      \n      if (!response.ok) throw new Error(`HTTP ${response.status}`);\n      return await response.json();\n    } catch (error) {\n      if (i === retries - 1) throw error;\n      await new Promise(r => setTimeout(r, 1000 * (i + 1)));\n    }\n  }\n}" }]
+  },
+  {
+    _id: 'local-web-04',
+    title: 'Progressive Web App Service Worker',
+    description: 'Create a basic service worker for caching static assets and enabling offline functionality.',
+    difficulty: 'hard',
+    category: 'Web Development',
+    constraints: 'Use Cache API and Service Worker API',
+    inputFormat: 'Static assets to cache',
+    outputFormat: 'Service worker with cache strategies',
+    sampleInput: 'HTML, CSS, JS, and image files',
+    sampleOutput: 'Cached assets available offline',
+    testCases: [{ input: 'Static assets', expectedOutput: 'Offline functionality', isHidden: false }],
+    starterCode: [{ language: 'javascript', template: "const CACHE_NAME = 'v1';\nconst ASSETS = ['/', '/index.html', '/styles.css', '/app.js', '/logo.png'];\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))\n  );\n});\n\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request).then(response => {\n      return response || fetch(event.request);\n    })\n  );\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil(\n    caches.keys().then(keys => {\n      return Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)));\n    })\n  );\n});" }]
+  },
+  {
+    _id: 'local-apt-01',
+    title: 'Two Sum Problem',
+    description: 'Given an array of integers and a target, find two numbers that add up to the target. Return their indices.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'Exactly one solution exists, cannot use same element twice',
+    inputFormat: 'Array of integers and target integer',
+    outputFormat: 'Array of two indices',
+    sampleInput: '[2, 7, 11, 15], target = 9',
+    sampleOutput: '[0, 1]',
+    testCases: [{ input: '[2, 7, 11, 15], 9', expectedOutput: '[0, 1]', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []' }]
+  },
+  {
+    _id: 'local-apt-02',
+    title: 'FizzBuzz',
+    description: 'Print numbers 1 to N, but replace multiples of 3 with "Fizz", multiples of 5 with "Buzz", and multiples of both with "FizzBuzz".',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: '1 <= N <= 10000',
+    inputFormat: 'Integer N',
+    outputFormat: 'Array of strings and numbers',
+    sampleInput: '15',
+    sampleOutput: '[1,2,"Fizz",4,"Buzz","Fizz",7,8,"Fizz","Buzz",11,"Fizz",13,14,"FizzBuzz"]',
+    testCases: [{ input: '15', expectedOutput: 'FizzBuzz at 15', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append("FizzBuzz")\n        elif i % 3 == 0:\n            result.append("Fizz")\n        elif i % 5 == 0:\n            result.append("Buzz")\n        else:\n            result.append(i)\n    return result' }]
+  },
+  {
+    _id: 'local-apt-03',
+    title: 'Valid Parentheses',
+    description: 'Given a string containing only parentheses, determine if the input is valid (all opened brackets closed in correct order).',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'String contains only (, ), {, }, [, ]',
+    inputFormat: 'String of brackets',
+    outputFormat: 'Boolean',
+    sampleInput: '()[]{}',
+    sampleOutput: 'true',
+    testCases: [{ input: '()[]{}', expectedOutput: 'true', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def is_valid(s):\n    stack = []\n    mapping = {")": "(", "]": "[", "}": "{"}\n    for char in s:\n        if char in mapping:\n            if not stack or stack[-1] != mapping[char]:\n                return False\n            stack.pop()\n        else:\n            stack.append(char)\n    return len(stack) == 0' }]
+  },
+  {
+    _id: 'local-apt-04',
+    title: 'Reverse a String Without Built-in',
+    description: 'Reverse a string character by character without using any built-in reverse functions.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'No built-in reverse functions',
+    inputFormat: 'String',
+    outputFormat: 'Reversed string',
+    sampleInput: 'hello',
+    sampleOutput: 'olleh',
+    testCases: [{ input: 'hello', expectedOutput: 'olleh', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def reverse_string(s):\n    result = ""\n    for char in s:\n        result = char + result\n    return result' }]
+  },
+  {
+    _id: 'local-apt-05',
+    title: 'Find Maximum Subarray Sum',
+    description: 'Find the contiguous subarray with the largest sum using Kadane\'s algorithm.',
+    difficulty: 'medium',
+    category: 'Aptitude Coding',
+    constraints: 'At least one positive number',
+    inputFormat: 'Array of integers',
+    outputFormat: 'Maximum sum',
+    sampleInput: '[-2, 1, -3, 4, -1, 2, 1, -5, 4]',
+    sampleOutput: '6',
+    testCases: [{ input: '[-2, 1, -3, 4, -1, 2, 1, -5, 4]', expectedOutput: '6', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def max_subarray_sum(nums):\n    max_sum = current_sum = nums[0]\n    for num in nums[1:]:\n        current_sum = max(num, current_sum + num)\n        max_sum = max(max_sum, current_sum)\n    return max_sum' }]
+  },
+  {
+    _id: 'local-apt-06',
+    title: 'Check Prime Number',
+    description: 'Write a function to check if a given number is prime.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: '0 <= n <= 10^9',
+    inputFormat: 'Integer n',
+    outputFormat: 'Boolean',
+    sampleInput: '7',
+    sampleOutput: 'true',
+    testCases: [{ input: '7', expectedOutput: 'true', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True' }]
+  },
+  {
+    _id: 'local-apt-07',
+    title: 'Fibonacci Nth Term',
+    description: 'Find the Nth Fibonacci number using dynamic programming (not recursion).',
+    difficulty: 'medium',
+    category: 'Aptitude Coding',
+    constraints: '0 <= n <= 50',
+    inputFormat: 'Integer n',
+    outputFormat: 'Nth Fibonacci number',
+    sampleInput: '10',
+    sampleOutput: '55',
+    testCases: [{ input: '10', expectedOutput: '55', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def fibonacci(n):\n    if n <= 1:\n        return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b' }]
+  },
+  {
+    _id: 'local-apt-08',
+    title: 'Check Palindrome',
+    description: 'Check if a given string is a palindrome ignoring spaces and case.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'Alphanumeric characters only',
+    inputFormat: 'String',
+    outputFormat: 'Boolean',
+    sampleInput: 'A man a plan a canal Panama',
+    sampleOutput: 'true',
+    testCases: [{ input: 'race a car', expectedOutput: 'false', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def is_palindrome(s):\n    cleaned = "".join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]' }]
+  },
+  {
+    _id: 'local-apt-09',
+    title: 'Merge Two Sorted Arrays',
+    description: 'Merge two sorted arrays into a single sorted array.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'Both arrays are sorted in ascending order',
+    inputFormat: 'Two sorted arrays',
+    outputFormat: 'Single merged sorted array',
+    sampleInput: '[1, 3, 5], [2, 4, 6]',
+    sampleOutput: '[1, 2, 3, 4, 5, 6]',
+    testCases: [{ input: '[1,3,5], [2,4,6]', expectedOutput: '[1,2,3,4,5,6]', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def merge_sorted(arr1, arr2):\n    result = []\n    i = j = 0\n    while i < len(arr1) and j < len(arr2):\n        if arr1[i] <= arr2[j]:\n            result.append(arr1[i])\n            i += 1\n        else:\n            result.append(arr2[j])\n            j += 1\n    result.extend(arr1[i:])\n    result.extend(arr2[j:])\n    return result' }]
+  },
+  {
+    _id: 'local-apt-10',
+    title: 'Count Vowels and Consonants',
+    description: 'Count the number of vowels and consonants in a given string.',
+    difficulty: 'easy',
+    category: 'Aptitude Coding',
+    constraints: 'String contains only alphabets',
+    inputFormat: 'String',
+    outputFormat: 'Count of vowels and consonants',
+    sampleInput: 'Hello World',
+    sampleOutput: 'Vowels: 3, Consonants: 7',
+    testCases: [{ input: 'Hello World', expectedOutput: 'Vowels: 3, Consonants: 7', isHidden: false }],
+    starterCode: [{ language: 'python', template: 'def count_vowels_consonants(s):\n    vowels = sum(1 for c in s.lower() if c in "aeiou")\n    consonants = sum(1 for c in s.lower() if c.isalpha() and c not in "aeiou")\n    return f"Vowels: {vowels}, Consonants: {consonants}"' }]
+  },
+  // ═══════════════════════════════════════════════════════════════════
+  // ADDITIONAL CODING QUESTIONS — 60+ new questions
+  // ═══════════════════════════════════════════════════════════════════
+
+  // ──── C — Intermediate / Advanced ────
+  {
+    _id: 'local-c-11',
+    title: 'Pointer Swap',
+    description: `Write a C function that swaps two integers using pointers.\n\nThe function swap(int *a, int *b) should exchange the values at the two memory addresses.`,
+    difficulty: 'easy',
+    category: 'C',
+    constraints: 'Use pointer dereferencing.',
+    inputFormat: 'Two integers.',
+    outputFormat: 'Two swapped integers.',
+    sampleInput: '5 10',
+    sampleOutput: '10 5',
+    testCases: [
+      { input: '5 10', expectedOutput: '10 5', isHidden: false },
+      { input: '0 0', expectedOutput: '0 0', isHidden: false },
+      { input: '-3 7', expectedOutput: '7 -3', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'c', template: '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // Swap values using pointers\n}\n\nint main() {\n    int x = 5, y = 10;\n    swap(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}' }
+    ]
+  },
+  {
+    _id: 'local-c-12',
+    title: 'Struct Array Sort',
+    description: `Write a C program that sorts an array of Student structs by GPA in descending order.\n\nStruct Student: { char name[50]; float gpa; }\n\nImplement a bubble sort comparator.`,
+    difficulty: 'medium',
+    category: 'C',
+    constraints: 'Use structs and array sorting.',
+    inputFormat: 'Number of students, then name-gpa pairs.',
+    outputFormat: 'Sorted students by GPA descending.',
+    sampleInput: '3\nAlice 3.8\nBob 3.5\nCharlie 3.9',
+    sampleOutput: 'Charlie 3.9\nAlice 3.8\nBob 3.5',
+    testCases: [
+      { input: '3\nAlice 3.8\nBob 3.5\nCharlie 3.9', expectedOutput: 'Charlie 3.9\nAlice 3.8\nBob 3.5', isHidden: false },
+      { input: '1\nDave 4.0', expectedOutput: 'Dave 4.0', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'c', template: '#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[50];\n    float gpa;\n};\n\nvoid sortStudents(struct Student arr[], int n) {\n    // Bubble sort by GPA descending\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    struct Student arr[n];\n    for (int i = 0; i < n; i++)\n        scanf("%s %f", arr[i].name, &arr[i].gpa);\n    sortStudents(arr, n);\n    for (int i = 0; i < n; i++)\n        printf("%s %.1f\\n", arr[i].name, arr[i].gpa);\n    return 0;\n}' }
+    ]
+  },
+  {
+    _id: 'local-c-13',
+    title: 'File Word Counter',
+    description: `Write a C program that reads a text file and counts the number of words, lines, and characters.\n\nAssume words are separated by whitespace. Each newline marks a new line.`,
+    difficulty: 'medium',
+    category: 'C',
+    constraints: 'Use fopen, fgets/fgetc, fclose.',
+    inputFormat: 'A filename.',
+    outputFormat: 'Print "words: X, lines: Y, chars: Z".',
+    sampleInput: 'test.txt (contains "Hello World\\nFoo Bar\\n")',
+    sampleOutput: 'words: 4, lines: 2, chars: 21',
+    testCases: [
+      { input: 'test.txt', expectedOutput: 'words: 4, lines: 2', isHidden: false },
+      { input: 'empty.txt', expectedOutput: 'words: 0, lines: 0', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'c', template: '#include <stdio.h>\n#include <ctype.h>\n\nint main() {\n    FILE *fp = fopen("input.txt", "r");\n    if (!fp) return 1;\n    int words = 0, lines = 0, chars = 0;\n    int inWord = 0;\n    char ch;\n    // Count words, lines, chars\n    fclose(fp);\n    printf("words: %d, lines: %d, chars: %d", words, lines, chars);\n    return 0;\n}' }
+    ]
+  },
+  {
+    _id: 'local-c-14',
+    title: 'Linked List Reverse',
+    description: `Write a C function to reverse a singly linked list in-place.\n\nGiven the head of a linked list, reverse it and return the new head.`,
+    difficulty: 'medium',
+    category: 'C',
+    constraints: 'Use pointer manipulation. Do not create a new list.',
+    inputFormat: 'Number of elements, then the elements.',
+    outputFormat: 'Reversed linked list.',
+    sampleInput: '5\n1 2 3 4 5',
+    sampleOutput: '5 4 3 2 1',
+    testCases: [
+      { input: '5\n1 2 3 4 5', expectedOutput: '5 4 3 2 1', isHidden: false },
+      { input: '1\n42', expectedOutput: '42', isHidden: false },
+      { input: '2\n1 2', expectedOutput: '2 1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'c', template: '#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\nstruct Node* reverseList(struct Node* head) {\n    // Reverse the linked list in-place\n    return head;\n}\n\nvoid printList(struct Node* head) {\n    while (head) {\n        printf("%d ", head->data);\n        head = head->next;\n    }\n}' }
+    ]
+  },
+  {
+    _id: 'local-c-15',
+    title: 'Dynamic Memory Matrix',
+    description: `Write a C program that dynamically allocates a 2D matrix using malloc, fills it with values 1 to n*n, and prints it.\n\nFree all allocated memory at the end.`,
+    difficulty: 'medium',
+    category: 'C',
+    constraints: 'Use malloc/free. No VLAs.',
+    inputFormat: 'A single integer n.',
+    outputFormat: 'Print the n×n matrix.',
+    sampleInput: '3',
+    sampleOutput: '1 2 3\n4 5 6\n7 8 9',
+    testCases: [
+      { input: '3', expectedOutput: '1 2 3\n4 5 6\n7 8 9', isHidden: false },
+      { input: '1', expectedOutput: '1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'c', template: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // Allocate n×n matrix dynamically\n    // Fill with 1 to n*n\n    // Print matrix\n    // Free memory\n    return 0;\n}' }
+    ]
+  },
+
+  // ──── C++ — STL & Templates ────
+  {
+    _id: 'local-cpp-40',
+    title: 'STL Map Frequency Counter',
+    description: `Write a C++ program that reads n integers and uses a std::map to count the frequency of each number.\n\nPrint each number and its frequency in ascending order of the number.`,
+    difficulty: 'easy',
+    category: 'C++',
+    constraints: 'Use std::map.',
+    inputFormat: 'n, then n integers.',
+    outputFormat: 'Number: frequency pairs.',
+    sampleInput: '6\n1 2 2 3 3 3',
+    sampleOutput: '1:1\n2:2\n3:3',
+    testCases: [
+      { input: '6\n1 2 2 3 3 3', expectedOutput: '1:1\n2:2\n3:3', isHidden: false },
+      { input: '1\n5', expectedOutput: '5:1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'cpp', template: '#include <iostream>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<int, int> freq;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        // Count frequency\n    }\n    // Print frequencies\n    return 0;\n}' }
+    ]
+  },
+  {
+    _id: 'local-cpp-41',
+    title: 'Template Max Function',
+    description: `Write a C++ template function that returns the maximum of two values.\n\nThe function should work with int, double, and string types.`,
+    difficulty: 'easy',
+    category: 'C++',
+    constraints: 'Use C++ templates.',
+    inputFormat: 'Two values of the same type.',
+    outputFormat: 'The maximum value.',
+    sampleInput: '3 7',
+    sampleOutput: '7',
+    testCases: [
+      { input: '3 7', expectedOutput: '7', isHidden: false },
+      { input: 'abc abd', expectedOutput: 'abd', isHidden: false },
+      { input: '2.5 2.4', expectedOutput: '2.5', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'cpp', template: '#include <iostream>\n#include <string>\nusing namespace std;\n\ntemplate <typename T>\nT findMax(T a, T b) {\n    // Return the larger value\n}\n\nint main() {\n    cout << findMax(3, 7) << endl;\n    cout << findMax(string("abc"), string("abd")) << endl;\n    return 0;\n}' }
+    ]
+  },
+  {
+    _id: 'local-cpp-42',
+    title: 'Virtual Function polymorphism',
+    description: `Implement a base class Animal with a virtual speak() method.\n\nCreate derived classes Dog and Cat that override speak() to return "Woof" and "Meow" respectively.\n\nWrite a function that takes an Animal pointer and calls speak().`,
+    difficulty: 'medium',
+    category: 'C++',
+    constraints: 'Use virtual functions and inheritance.',
+    inputFormat: 'Animal type string.',
+    outputFormat: 'The speak() result.',
+    sampleInput: 'Dog',
+    sampleOutput: 'Woof',
+    testCases: [
+      { input: 'Dog', expectedOutput: 'Woof', isHidden: false },
+      { input: 'Cat', expectedOutput: 'Meow', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'cpp', template: '#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Animal {\npublic:\n    virtual string speak() { return ""; }\n};\n\nclass Dog : public Animal {\npublic:\n    string speak() override { return "Woof"; }\n};\n\nclass Cat : public Animal {\npublic:\n    string speak() override { return "Meow"; }\n};\n\nstring makeAnimalSpeak(Animal* a) {\n    return a->speak();\n}' }
+    ]
+  },
+  {
+    _id: 'local-cpp-43',
+    title: 'Vector Remove Duplicates',
+    description: `Write a C++ function that removes duplicates from a sorted vector in-place and returns the new length.\n\nUse the two-pointer technique.`,
+    difficulty: 'medium',
+    category: 'C++',
+    constraints: 'Input vector is sorted. O(1) extra space.',
+    inputFormat: 'A sorted vector of integers.',
+    outputFormat: 'New length and the modified vector.',
+    sampleInput: '[1,1,2]',
+    sampleOutput: '2, [1,2]',
+    testCases: [
+      { input: '[1,1,2]', expectedOutput: '2', isHidden: false },
+      { input: '[0,0,1,1,1,2,3,3]', expectedOutput: '4', isHidden: false },
+      { input: '[1]', expectedOutput: '1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'cpp', template: '#include <vector>\nusing namespace std;\n\nint removeDuplicates(vector<int>& nums) {\n    // Two-pointer approach\n    return 0;\n}' },
+      { language: 'javascript', template: 'function removeDuplicates(nums) {\n  // Two-pointer approach\n  return 0;\n}' },
+      { language: 'python', template: 'def remove_duplicates(nums):\n    # Two-pointer approach\n    return 0' }
+    ]
+  },
+  {
+    _id: 'local-cpp-44',
+    title: 'Lambda Sort Comparator',
+    description: `Write a C++ program that sorts a vector of pairs by their second element using a lambda comparator.\n\nGiven pairs of (name, score), sort by score descending.`,
+    difficulty: 'medium',
+    category: 'C++',
+    constraints: 'Use std::sort with lambda.',
+    inputFormat: 'Number of pairs, then name-score pairs.',
+    outputFormat: 'Sorted pairs.',
+    sampleInput: '3\nAlice 85\nBob 92\nCharlie 78',
+    sampleOutput: 'Bob 92\nAlice 85\nCharlie 78',
+    testCases: [
+      { input: '3\nAlice 85\nBob 92\nCharlie 78', expectedOutput: 'Bob 92\nAlice 85\nCharlie 78', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'cpp', template: '#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<pair<string, int>> students(n);\n    for (int i = 0; i < n; i++)\n        cin >> students[i].first >> students[i].second;\n    // Sort using lambda by score descending\n    for (auto& s : students)\n        cout << s.first << " " << s.second << "\\n";\n    return 0;\n}' }
+    ]
+  },
+
+  // ──── Java — Collections & Threading ────
+  {
+    _id: 'local-java-40',
+    title: 'HashMap Word Frequency',
+    description: `Write a Java program that uses a HashMap to count word frequencies in a given sentence.\n\nPrint each word and its count.`,
+    difficulty: 'easy',
+    category: 'Java',
+    constraints: 'Use java.util.HashMap.',
+    inputFormat: 'A sentence string.',
+    outputFormat: 'Word: count pairs.',
+    sampleInput: 'the cat sat on the mat',
+    sampleOutput: 'the:2 cat:1 sat:1 on:1 mat:1',
+    testCases: [
+      { input: 'the cat sat on the mat', expectedOutput: 'the:2', isHidden: false },
+      { input: 'hello', expectedOutput: 'hello:1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function wordFrequency(sentence) {\n  const map = {};\n  sentence.split(" ").forEach(w => { map[w] = (map[w] || 0) + 1; });\n  return Object.entries(map).map(([k,v]) => `${k}:${v}`).join("\\n");\n}' },
+      { language: 'python', template: 'def word_frequency(sentence):\n    from collections import Counter\n    counts = Counter(sentence.split())\n    return "\\n".join(f"{k}:{v}" for k,v in counts.items())' }
+    ]
+  },
+  {
+    _id: 'local-java-41',
+    title: 'ArrayList Operations',
+    description: `Implement an ArrayList-like class in Java with:\n- add(element): Append to end\n- get(index): Return element at index\n- remove(index): Remove element at index and shift remaining\n- size(): Return current size\n\nUse a backing array with dynamic resizing.`,
+    difficulty: 'medium',
+    category: 'Java',
+    constraints: 'Implement dynamic array resizing (double capacity when full).',
+    inputFormat: 'A sequence of operations.',
+    outputFormat: 'Results of get operations.',
+    sampleInput: 'add(1), add(2), add(3), get(1), remove(1), get(1)',
+    sampleOutput: '2, 3',
+    testCases: [
+      { input: 'add(10), add(20), get(0)', expectedOutput: '10', isHidden: false },
+      { input: 'add(1), add(2), remove(0), get(0)', expectedOutput: '2', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'class MyArrayList {\n  constructor() {\n    this.data = [];\n  }\n  add(val) { this.data.push(val); }\n  get(i) { return this.data[i]; }\n  remove(i) { this.data.splice(i, 1); }\n  size() { return this.data.length; }\n}' },
+      { language: 'python', template: 'class MyArrayList:\n    def __init__(self):\n        self.data = []\n    def add(self, val):\n        self.data.append(val)\n    def get(self, i):\n        return self.data[i]\n    def remove(self, i):\n        self.data.pop(i)\n    def size(self):\n        return len(self.data)' }
+    ]
+  },
+  {
+    _id: 'local-java-42',
+    title: 'Thread-safe Counter',
+    description: `Implement a thread-safe counter class in Java using synchronization.\n\nThe counter should support:\n- increment()\n- decrement()\n- getCount()\n\nEnsure no race conditions when called from multiple threads.`,
+    difficulty: 'medium',
+    category: 'Java',
+    constraints: 'Use synchronized keyword or locks.',
+    inputFormat: 'No input.',
+    outputFormat: 'Return class implementation.',
+    sampleInput: '',
+    sampleOutput: 'ThreadSafeCounter class',
+    testCases: [
+      { input: '', expectedOutput: 'Counter is thread-safe', isHidden: false },
+      { input: '', expectedOutput: 'Concurrent increments work correctly', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: '// JavaScript is single-threaded, but demonstrate the pattern\nclass ThreadSafeCounter {\n  constructor() {\n    this.count = 0;\n  }\n  increment() { this.count++; }\n  decrement() { this.count--; }\n  getCount() { return this.count; }\n}' },
+      { language: 'python', template: 'import threading\n\nclass ThreadSafeCounter:\n    def __init__(self):\n        self.count = 0\n        self.lock = threading.Lock()\n    def increment(self):\n        with self.lock:\n            self.count += 1\n    def decrement(self):\n        with self.lock:\n            self.count -= 1\n    def get_count(self):\n        with self.lock:\n            return self.count' }
+    ]
+  },
+  {
+    _id: 'local-java-43',
+    title: 'Generics Pair Class',
+    description: `Create a generic Pair<A, B> class in Java that holds two values of potentially different types.\n\nImplement:\n- Constructor Pair(A first, B second)\n- getFirst()\n- getSecond()\n- toString() returning "(first, second)"`,
+    difficulty: 'easy',
+    category: 'Java',
+    constraints: 'Use Java generics.',
+    inputFormat: 'Two values.',
+    outputFormat: 'String representation.',
+    sampleInput: '1 hello',
+    sampleOutput: '(1, hello)',
+    testCases: [
+      { input: '1 hello', expectedOutput: '(1, hello)', isHidden: false },
+      { input: 'true 3.14', expectedOutput: '(true, 3.14)', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'class Pair {\n  constructor(first, second) {\n    this.first = first;\n    this.second = second;\n  }\n  getFirst() { return this.first; }\n  getSecond() { return this.second; }\n  toString() { return `(${this.first}, ${this.second})`; }\n}' },
+      { language: 'python', template: 'class Pair:\n    def __init__(self, first, second):\n        self.first = first\n        self.second = second\n    def get_first(self):\n        return self.first\n    def get_second(self):\n        return self.second\n    def __str__(self):\n        return f"({self.first}, {self.second})"' }
+    ]
+  },
+  {
+    _id: 'local-java-44',
+    title: 'Stream Filter Map Reduce',
+    description: `Given an array of integers, use stream operations (filter, map, reduce) to:\n1. Filter only even numbers\n2. Square each even number\n3. Sum all squares\n\nReturn the final sum.`,
+    difficulty: 'medium',
+    category: 'Java',
+    constraints: 'Use functional-style operations.',
+    inputFormat: 'An array of integers.',
+    outputFormat: 'Sum of squares of even numbers.',
+    sampleInput: '[1, 2, 3, 4, 5]',
+    sampleOutput: '20',
+    testCases: [
+      { input: '[1,2,3,4,5]', expectedOutput: '20', isHidden: false },
+      { input: '[2,4,6]', expectedOutput: '56', isHidden: false },
+      { input: '[1,3,5]', expectedOutput: '0', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function sumEvenSquares(nums) {\n  return nums\n    .filter(n => n % 2 === 0)\n    .map(n => n * n)\n    .reduce((sum, n) => sum + n, 0);\n}' },
+      { language: 'python', template: 'def sum_even_squares(nums):\n    return sum(n**2 for n in nums if n % 2 == 0)' }
+    ]
+  },
+
+  // ──── Python — Decorators & Generators ────
+  {
+    _id: 'local-py-11',
+    title: 'Timing Decorator',
+    description: `Write a Python decorator @timer that measures and prints the execution time of a function.\n\nIt should print: "Function {name} took {time:.4f} seconds"`,
+    difficulty: 'medium',
+    category: 'Python',
+    constraints: 'Use time module and functools.wraps.',
+    inputFormat: 'No input.',
+    outputFormat: 'Return decorated function.',
+    sampleInput: '',
+    sampleOutput: 'Decorator that prints execution time',
+    testCases: [
+      { input: '', expectedOutput: 'Prints execution time', isHidden: false },
+      { input: '', expectedOutput: 'Uses functools.wraps', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'python', template: 'import time\nfrom functools import wraps\n\ndef timer(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        elapsed = time.time() - start\n        print(f"Function {func.__name__} took {elapsed:.4f} seconds")\n        return result\n    return wrapper\n\n@timer\ndef slow_function():\n    time.sleep(1)\n    return "done"' }
+    ]
+  },
+  {
+    _id: 'local-py-12',
+    title: 'Fibonacci Generator',
+    description: `Write a Python generator function fibonacci() that yields Fibonacci numbers one at a time.\n\nUse it to print the first 10 Fibonacci numbers.`,
+    difficulty: 'easy',
+    category: 'Python',
+    constraints: 'Use yield keyword.',
+    inputFormat: 'No input.',
+    outputFormat: 'First 10 Fibonacci numbers.',
+    sampleInput: '',
+    sampleOutput: '0 1 1 2 3 5 8 13 21 34',
+    testCases: [
+      { input: '', expectedOutput: '0 1 1 2 3 5 8 13 21 34', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'python', template: 'def fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# Print first 10 numbers\ngen = fibonacci()\nfor _ in range(10):\n    print(next(gen), end=" ")' }
+    ]
+  },
+  {
+    _id: 'local-py-13',
+    title: 'File Context Manager',
+    description: `Implement a custom context manager class FileManager that:\n- Opens a file in the __enter__ method\n- Returns the file object\n- Closes it in the __exit__ method\n\nAlso support writing a string to the file via a write() method.`,
+    difficulty: 'medium',
+    category: 'Python',
+    constraints: 'Use __enter__ and __exit__ methods.',
+    inputFormat: 'Filename and content.',
+    outputFormat: 'File written and closed.',
+    sampleInput: 'test.txt Hello World',
+    sampleOutput: 'File written successfully',
+    testCases: [
+      { input: 'test.txt Hello', expectedOutput: 'File written', isHidden: false },
+      { input: '', expectedOutput: 'Uses __enter__ and __exit__', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'python', template: 'class FileManager:\n    def __init__(self, filename, mode="w"):\n        self.filename = filename\n        self.mode = mode\n        self.file = None\n    def __enter__(self):\n        self.file = open(self.filename, self.mode)\n        return self\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        if self.file:\n            self.file.close()\n    def write(self, content):\n        self.file.write(content)' }
+    ]
+  },
+  {
+    _id: 'local-py-14',
+    title: 'List Comprehension Practice',
+    description: `Given a list of integers, use list comprehensions to:\n1. Get all even numbers\n2. Square all numbers\n3. Get numbers divisible by 3 but not by 2\n4. Create a list of (number, is_positive) tuples`,
+    difficulty: 'easy',
+    category: 'Python',
+    constraints: 'Use list comprehensions only (no loops).',
+    inputFormat: 'A list of integers.',
+    outputFormat: 'Four lists.',
+    sampleInput: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]',
+    sampleOutput: 'Evens: [2, 4, 6, 8, 10]\nSquares: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]',
+    testCases: [
+      { input: '[1,2,3,4,5]', expectedOutput: 'Evens: [2,4]', isHidden: false },
+      { input: '[]', expectedOutput: 'Evens: []', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'python', template: 'def process_numbers(nums):\n    evens = [x for x in nums if x % 2 == 0]\n    squares = [x**2 for x in nums]\n    div3_not2 = [x for x in nums if x % 3 == 0 and x % 2 != 0]\n    tuples = [(x, x > 0) for x in nums]\n    return evens, squares, div3_not2, tuples' }
+    ]
+  },
+  {
+    _id: 'local-py-15',
+    title: 'Class with Properties',
+    description: `Create a Python class Temperature with:\n- A private _celsius attribute\n- A celsius property (getter and setter)\n- A fahrenheit property that auto-converts\n- A class method from_fahrenheit(f) that creates an instance from Fahrenheit`,
+    difficulty: 'medium',
+    category: 'Python',
+    constraints: 'Use @property and @classmethod.',
+    inputFormat: 'Temperature values.',
+    outputFormat: 'Converted temperatures.',
+    sampleInput: '100',
+    sampleOutput: 'Celsius: 100, Fahrenheit: 212',
+    testCases: [
+      { input: '100', expectedOutput: 'Fahrenheit: 212', isHidden: false },
+      { input: '32', expectedOutput: 'Celsius: 0', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'python', template: 'class Temperature:\n    def __init__(self, celsius=0):\n        self._celsius = celsius\n    @property\n    def celsius(self):\n        return self._celsius\n    @celsius.setter\n    def celsius(self, value):\n        self._celsius = value\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9/5 + 32\n    @classmethod\n    def from_fahrenheit(cls, f):\n        return cls((f - 32) * 5/9)' }
+    ]
+  },
+
+  // ──── JavaScript — Async & DOM ────
+  {
+    _id: 'local-js-21',
+    title: 'Fetch API with Error Handling',
+    description: `Write an async function fetchData(url) that:\n1. Makes a GET request to the URL\n2. Parses the JSON response\n3. Returns the data\n4. Handles network errors by returning { error: message }\n5. Handles non-OK responses by throwing with status code`,
+    difficulty: 'medium',
+    category: 'JavaScript',
+    constraints: 'Use async/await and try-catch.',
+    inputFormat: 'A URL string.',
+    outputFormat: 'Response data or error object.',
+    sampleInput: 'https://api.example.com/data',
+    sampleOutput: 'Data object or error',
+    testCases: [
+      { input: 'valid URL', expectedOutput: 'Returns parsed JSON', isHidden: false },
+      { input: 'invalid URL', expectedOutput: 'Returns error object', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'async function fetchData(url) {\n  try {\n    const response = await fetch(url);\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const data = await response.json();\n    return data;\n  } catch (err) {\n    return { error: err.message };\n  }\n}' }
+    ]
+  },
+  {
+    _id: 'local-js-22',
+    title: 'Closure Counter',
+    description: `Create a function createCounter() that returns an object with:\n- increment(): Increases count by 1, returns new count\n- decrement(): Decreases count by 1, returns new count\n- getCount(): Returns current count\n\nThe count should be private (not accessible from outside).`,
+    difficulty: 'easy',
+    category: 'JavaScript',
+    constraints: 'Use closure for private state.',
+    inputFormat: 'No input.',
+    outputFormat: 'Counter object.',
+    sampleInput: '',
+    sampleOutput: 'Counter with increment, decrement, getCount',
+    testCases: [
+      { input: 'increment()', expectedOutput: '1', isHidden: false },
+      { input: 'increment(); increment(); getCount()', expectedOutput: '2', isHidden: false },
+      { input: 'decrement()', expectedOutput: '-1', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function createCounter() {\n  let count = 0;\n  return {\n    increment() { return ++count; },\n    decrement() { return --count; },\n    getCount() { return count; }\n  };\n}' }
+    ]
+  },
+  {
+    _id: 'local-js-23',
+    title: 'Promise.race Implementation',
+    description: `Implement your own version of Promise.race that takes an array of promises and returns a promise that resolves or rejects with the first settled promise.`,
+    difficulty: 'medium',
+    category: 'JavaScript',
+    constraints: 'Do not use native Promise.race.',
+    inputFormat: 'An array of promises.',
+    outputFormat: 'A promise resolving/rejecting with first result.',
+    sampleInput: '[Promise.resolve(1), Promise.resolve(2)]',
+    sampleOutput: '1',
+    testCases: [
+      { input: '[Promise.resolve(1), Promise.resolve(2)]', expectedOutput: '1', isHidden: false },
+      { input: '[Promise.reject("err"), Promise.resolve(1)]', expectedOutput: 'reject "err"', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function promiseRace(promises) {\n  return new Promise((resolve, reject) => {\n    promises.forEach(p => {\n      Promise.resolve(p).then(resolve, reject);\n    });\n  });\n}' }
+    ]
+  },
+  {
+    _id: 'local-js-24',
+    title: 'Throttle Function',
+    description: 'Implement a throttle function that limits function calls to at most once every wait milliseconds.\n\nUnlike debounce (which delays), throttle ensures regular execution at fixed intervals.',
+    difficulty: 'medium',
+    category: 'JavaScript',
+    constraints: 'wait >= 0.',
+    inputFormat: 'A function and wait time.',
+    outputFormat: 'Return throttled function.',
+    sampleInput: 'throttle(console.log, 200)',
+    sampleOutput: 'Throttled function',
+    testCases: [
+      { input: 'Throttle with 200ms', expectedOutput: 'Called at most once per 200ms', isHidden: false },
+      { input: 'Rapid calls', expectedOutput: 'Only first call executes in window', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function throttle(func, wait) {\n  let lastTime = 0;\n  let timeoutId = null;\n  return function(...args) {\n    const now = Date.now();\n    const remaining = wait - (now - lastTime);\n    if (remaining <= 0) {\n      clearTimeout(timeoutId);\n      lastTime = now;\n      func.apply(this, args);\n    } else if (!timeoutId) {\n      timeoutId = setTimeout(() => {\n        lastTime = Date.now();\n        timeoutId = null;\n        func.apply(this, args);\n      }, remaining);\n    }\n  };\n}' }
+    ]
+  },
+  {
+    _id: 'local-js-25',
+    title: 'DOM Element Creator',
+    description: `Write a function createElement(tag, props, ...children) that creates a DOM element.\n\n- tag: element tag name\n- props: object with attributes and event listeners (e.g., { class: 'btn', onClick: fn })\n- children: rest params for child elements or text\n\nReturn the created element.`,
+    difficulty: 'medium',
+    category: 'JavaScript',
+    constraints: 'Use document.createElement.',
+    inputFormat: 'Tag, props, children.',
+    outputFormat: 'DOM element.',
+    sampleInput: 'createElement("div", {class: "card"}, "Hello")',
+    sampleOutput: 'A div element with class "card" and text "Hello"',
+    testCases: [
+      { input: 'div with text', expectedOutput: 'Element created', isHidden: false },
+      { input: 'button with onClick', expectedOutput: 'Event listener attached', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function createElement(tag, props = {}, ...children) {\n  const el = document.createElement(tag);\n  for (const [key, val] of Object.entries(props)) {\n    if (key.startsWith("on")) {\n      el.addEventListener(key.slice(2).toLowerCase(), val);\n    } else {\n      el.setAttribute(key, val);\n    }\n  }\n  children.forEach(child => {\n    if (typeof child === "string") {\n      el.appendChild(document.createTextNode(child));\n    } else {\n      el.appendChild(child);\n    }\n  });\n  return el;\n}' }
+    ]
+  },
+
+  // ──── HTML — Accessibility & Forms ────
+  {
+    _id: 'local-html-17',
+    title: 'Accessible Form',
+    description: `Create an accessible registration form with:\n- Name field with aria-label\n- Email field with proper type and pattern\n- Password field with minlength\n- Submit button\n- All inputs must have associated labels\n- Use fieldset and legend for grouping`,
+    difficulty: 'medium',
+    category: 'HTML',
+    constraints: 'WCAG 2.1 compliance. Use label[for], aria-required.',
+    inputFormat: 'None.',
+    outputOutput: 'Accessible HTML form.',
+    sampleInput: '',
+    sampleOutput: 'Valid accessible form',
+    testCases: [
+      { input: '', expectedOutput: 'All inputs have labels', isHidden: false },
+      { input: '', expectedOutput: 'Uses fieldset/legend', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'html', template: '<!-- Create accessible form -->\n<form>\n  <fieldset>\n    <legend>Registration</legend>\n    <!-- Add labeled inputs -->\n  </fieldset>\n</form>' }
+    ]
+  },
+  {
+    _id: 'local-html-18',
+    title: 'Responsive Image Gallery',
+    description: `Create an HTML image gallery using the <picture> element with:\n- A small image for mobile (max-width: 600px)\n- A medium image for tablets (max-width: 1024px)\n- A large image for desktop\n- Each image should have alt text`,
+    difficulty: 'medium',
+    category: 'HTML',
+    constraints: 'Use <picture>, <source>, and media queries in srcset.',
+    inputFormat: 'None.',
+    outputFormat: 'Responsive picture element.',
+    sampleInput: '',
+    sampleOutput: 'Picture element with 3 sources',
+    testCases: [
+      { input: '', expectedOutput: 'Uses <picture> element', isHidden: false },
+      { input: '', expectedOutput: 'Has alt text on img', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'html', template: '<picture>\n  <source media="(max-width: 600px)" srcset="small.jpg">\n  <source media="(max-width: 1024px)" srcset="medium.jpg">\n  <img src="large.jpg" alt="Responsive image">\n</picture>' }
+    ]
+  },
+  {
+    _id: 'local-html-19',
+    title: 'ARIA Roles and Attributes',
+    description: `Create a custom tabbed interface using ARIA roles and attributes:\n- Use role="tablist" for the tab container\n- Use role="tab" for each tab\n- Use role="tabpanel" for content panels\n- Add aria-selected, aria-controls, and aria-labelledby attributes\n- Tabs should be keyboard navigable ( tabindex="0" )`,
+    difficulty: 'hard',
+    category: 'HTML',
+    constraints: 'Full ARIA compliance for tabs widget.',
+    inputInput: 'None.',
+    outputFormat: 'Accessible tabbed interface.',
+    sampleInput: '',
+    sampleOutput: 'ARIA-compliant tabs',
+    testCases: [
+      { input: '', expectedOutput: 'Uses role="tablist"', isHidden: false },
+      { input: '', expectedOutput: 'Has aria-selected attribute', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'html', template: '<div role="tablist" aria-label="Sample Tabs">\n  <button role="tab" aria-selected="true" aria-controls="panel1" tabindex="0">Tab 1</button>\n  <button role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">Tab 2</button>\n</div>\n<div role="tabpanel" id="panel1" aria-labelledby="tab1">Content 1</div>\n<div role="tabpanel" id="panel2" aria-labelledby="tab2" hidden>Content 2</div>' }
+    ]
+  },
+  {
+    _id: 'local-html-20',
+    title: 'HTML Dialog Element',
+    description: `Create a modal dialog using the HTML <dialog> element with:\n- A heading inside the dialog\n- A paragraph of text\n- A close button that calls dialog.close()\n- A button to open the dialog using dialog.showModal()\n- Style the dialog backdrop`,
+    difficulty: 'medium',
+    category: 'HTML',
+    constraints: 'Use native <dialog> element.',
+    inputInput: 'None.',
+    outputOutput: 'Working dialog component.',
+    sampleInput: '',
+    sampleOutput: 'Dialog with open/close functionality',
+    testCases: [
+      { input: '', expectedOutput: 'Uses <dialog> element', isHidden: false },
+      { input: '', expectedOutput: 'Has open and close buttons', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'html', template: '<button onclick="document.getElementById(\'myDialog\').showModal()">Open</button>\n<dialog id="myDialog">\n  <h2>Modal Title</h2>\n  <p>This is a native HTML dialog.</p>\n  <button onclick="this.closest(\'dialog\').close()">Close</button>\n</dialog>' }
+    ]
+  },
+  {
+    _id: 'local-html-21',
+    title: 'HTML Meter and Progress',
+    description: `Create a dashboard using HTML5 meter and progress elements:\n- A progress bar showing 70% completion\n- A meter showing disk usage at 60% with min=0 max=100\n- A meter showing a value of 8 out of 10\n- Each element should have a label`,
+    difficulty: 'easy',
+    category: 'HTML',
+    constraints: 'Use <progress> and <meter> elements.',
+    inputInput: 'None.',
+    outputOutput: 'Dashboard with meter/progress elements.',
+    sampleInput: '',
+    sampleOutput: 'HTML with progress and meter',
+    testCases: [
+      { input: '', expectedOutput: 'Uses <progress> element', isHidden: false },
+      { input: '', expectedOutput: 'Uses <meter> element', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'html', template: '<label for="progress">Download Progress:</label>\n<progress id="progress" value="70" max="100">70%</progress>\n\n<label for="disk">Disk Usage:</label>\n<meter id="disk" value="60" min="0" max="100">60%</meter>\n\n<label for="score">Score:</label>\n<meter id="score" value="8" min="0" max="10">8/10</meter>' }
+    ]
+  },
+
+  // ──── CSS — Flexbox, Grid, Animations ────
+  {
+    _id: 'local-css-6',
+    title: 'Holy Grail Layout',
+    description: `Create the classic "Holy Grail" layout using CSS Flexbox:\n- Fixed-width left sidebar\n- Flexible center content\n- Fixed-width right sidebar\n- Full-width header and footer\n- All areas should have distinct background colors`,
+    difficulty: 'medium',
+    category: 'CSS',
+    constraints: 'Use Flexbox. No CSS Grid.',
+    inputInput: 'None.',
+    outputOutput: 'Holy Grail layout.',
+    sampleInput: '',
+    sampleOutput: 'Layout with header, 3 columns, footer',
+    testCases: [
+      { input: '', expectedOutput: 'Uses display: flex', isHidden: false },
+      { input: '', expectedOutput: 'Has header and footer', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'css', template: '.container {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\n.header, .footer {\n  /* Full width */\n}\n.main {\n  display: flex;\n  flex: 1;\n}\n.sidebar-left, .sidebar-right {\n  /* Fixed width */\n}\n.content {\n  flex: 1;\n}' }
+    ]
+  },
+  {
+    _id: 'local-css-7',
+    title: 'CSS Grid Dashboard',
+    description: `Create a dashboard layout using CSS Grid:\n- 4 equal-width columns\n- Header spans all 4 columns\n- Sidebar spans 1 row, 1 column\n- Content area spans 2 columns, 2 rows\n- 4 widget cards in remaining cells\n- Gap of 16px between all items`,
+    difficulty: 'medium',
+    category: 'CSS',
+    constraints: 'Use CSS Grid with grid-template-columns and grid-template-rows.',
+    inputInput: 'None.',
+    outputOutput: 'Grid dashboard layout.',
+    sampleInput: '',
+    sampleOutput: 'Dashboard grid with 4 columns',
+    testCases: [
+      { input: '', expectedOutput: 'Uses display: grid', isHidden: false },
+      { input: '', expectedOutput: 'Uses grid-template-columns: repeat(4, 1fr)', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'css', template: '.dashboard {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-template-rows: auto 1fr 1fr;\n  gap: 16px;\n}\n.header { grid-column: 1 / -1; }\n.sidebar { grid-row: 2 / 4; }\n.content { grid-column: 2 / 4; grid-row: 2 / 4; }' }
+    ]
+  },
+  {
+    _id: 'local-css-8',
+    title: 'Button Hover Animations',
+    description: `Create a button with 3 hover animation states:\n1. On hover: scale up to 1.1 and change background color\n2. On click: scale down to 0.95\n3. Add a smooth transition for all property changes (0.3s ease)\n\nAlso create a "pulse" animation using @keyframes that loops infinitely.`,
+    difficulty: 'medium',
+    category: 'CSS',
+    constraints: 'Use transitions and @keyframes.',
+    inputInput: 'None.',
+    outputOutput: 'Animated button.',
+    sampleInput: '',
+    sampleOutput: 'Button with hover and pulse animations',
+    testCases: [
+      { input: '', expectedOutput: 'Uses transition property', isHidden: false },
+      { input: '', expectedOutput: 'Has @keyframes pulse', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'css', template: '.btn {\n  transition: all 0.3s ease;\n}\n.btn:hover {\n  transform: scale(1.1);\n  background: #007bff;\n}\n.btn:active {\n  transform: scale(0.95);\n}\n@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n}' }
+    ]
+  },
+  {
+    _id: 'local-css-9',
+    title: 'Responsive Card Grid',
+    description: `Create a responsive card grid that:\n- Shows 4 cards per row on desktop (>1024px)\n- Shows 2 cards per row on tablet (768-1024px)\n- Shows 1 card per row on mobile (<768px)\n\nEach card should have an image, title, and description. Use CSS Grid with auto-fit and minmax.`,
+    difficulty: 'medium',
+    category: 'CSS',
+    constraints: 'Use CSS Grid with auto-fit and minmax. Include media queries.',
+    inputInput: 'None.',
+    outputOutput: 'Responsive card grid.',
+    sampleInput: '',
+    sampleOutput: 'Grid that adapts to screen size',
+    testCases: [
+      { input: '', expectedOutput: 'Uses grid-template-columns with minmax', isHidden: false },
+      { input: '', expectedOutput: 'Has @media queries', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'css', template: '.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 20px;\n  padding: 20px;\n}\n.card {\n  border: 1px solid #ddd;\n  border-radius: 8px;\n  overflow: hidden;\n}' }
+    ]
+  },
+  {
+    _id: 'local-css-10',
+    title: 'CSS Only Accordion',
+    description: `Create a pure CSS accordion (no JavaScript) using:\n- Hidden checkbox inputs\n- Labels that toggle the checkboxes\n- Adjacent sibling selectors to show/hide content panels\n- Smooth height transitions using max-height\n\nThe accordion should have at least 3 sections.`,
+    difficulty: 'hard',
+    category: 'CSS',
+    constraints: 'No JavaScript. Use :checked pseudo-class and sibling selectors.',
+    inputInput: 'None.',
+    outputOutput: 'Working CSS accordion.',
+    sampleInput: '',
+    sampleOutput: 'Accordion with 3 toggleable sections',
+    testCases: [
+      { input: '', expectedOutput: 'Uses input[type="checkbox"]', isHidden: false },
+      { input: '', expectedOutput: 'Uses :checked pseudo-class', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'css', template: '.accordion input[type="checkbox"] {\n  display: none;\n}\n.accordion label {\n  cursor: pointer;\n  display: block;\n  padding: 10px;\n  background: #f0f0f0;\n}\n.accordion .content {\n  max-height: 0;\n  overflow: hidden;\n  transition: max-height 0.3s ease;\n}\n.accordion input:checked ~ .content {\n  max-height: 200px;\n}' }
+    ]
+  },
+
+  // ──── React — Hooks & Patterns ────
+  {
+    _id: 'local-react-6',
+    title: 'useReducer Todo App',
+    description: `Build a Todo list using useReducer with these actions:\n- ADD: Add a new todo with id, text, and completed=false\n- TOGGLE: Toggle completed status by id\n- DELETE: Remove a todo by id\n- CLEAR_COMPLETED: Remove all completed todos\n\nReturn the reducer function and initial state.`,
+    difficulty: 'medium',
+    category: 'React',
+    constraints: 'Use useReducer hook. No external state libraries.',
+    inputInput: 'None.',
+    outputOutput: 'Reducer function with 4 action types.',
+    sampleInput: '',
+    sampleOutput: 'Todo reducer with ADD, TOGGLE, DELETE, CLEAR_COMPLETED',
+    testCases: [
+      { input: 'ADD todo', expectedOutput: 'New todo in state', isHidden: false },
+      { input: 'TOGGLE todo', expectedOutput: 'completed toggled', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const todoReducer = (state, action) => {\n  switch (action.type) {\n    case "ADD":\n      return [...state, { id: Date.now(), text: action.text, completed: false }];\n    case "TOGGLE":\n      return state.map(t => t.id === action.id ? {...t, completed: !t.completed} : t);\n    case "DELETE":\n      return state.filter(t => t.id !== action.id);\n    case "CLEAR_COMPLETED":\n      return state.filter(t => !t.completed);\n    default:\n      return state;\n  }\n};\n\nconst initialTodos = [];' }
+    ]
+  },
+  {
+    _id: 'local-react-7',
+    title: 'Custom useFetch Hook',
+    description: `Create a custom hook useFetch(url) that:\n1. Fetches data from the URL on mount\n2. Returns { data, loading, error }\n3. Handles loading state\n4. Handles error state\n5. Cleans up on unmount`,
+    difficulty: 'medium',
+    category: 'React',
+    constraints: 'Use useState, useEffect, and cleanup.',
+    inputInput: 'None.',
+    outputOutput: 'Custom hook implementation.',
+    sampleInput: '',
+    sampleOutput: 'useFetch hook returning data, loading, error',
+    testCases: [
+      { input: '', expectedOutput: 'Returns { data, loading, error }', isHidden: false },
+      { input: '', expectedOutput: 'Handles cleanup on unmount', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function useFetch(url) {\n  const [data, setData] = useState(null);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    setLoading(true);\n    fetch(url)\n      .then(res => res.json())\n      .then(json => { if (!cancelled) setData(json); })\n      .catch(err => { if (!cancelled) setError(err); })\n      .finally(() => { if (!cancelled) setLoading(false); });\n    return () => { cancelled = true; };\n  }, [url]);\n\n  return { data, loading, error };\n}' }
+    ]
+  },
+  {
+    _id: 'local-react-8',
+    title: 'useContext Theme Provider',
+    description: `Create a ThemeContext with:\n- A ThemeProvider component that manages light/dark theme state\n- A useTheme() hook that returns { theme, toggleTheme }\n- Light theme: background white, text black\n- Dark theme: background #1a1a1a, text white`,
+    difficulty: 'medium',
+    category: 'React',
+    constraints: 'Use createContext and useContext.',
+    inputInput: 'None.',
+    outputOutput: 'Context provider and hook.',
+    sampleInput: '',
+    sampleOutput: 'ThemeContext with provider and useTheme hook',
+    testCases: [
+      { input: '', expectedOutput: 'Has ThemeProvider component', isHidden: false },
+      { input: '', expectedOutput: 'useTheme returns theme and toggleTheme', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const ThemeContext = React.createContext();\n\nexport function ThemeProvider({ children }) {\n  const [theme, setTheme] = React.useState("light");\n  const toggleTheme = () => setTheme(t => t === "light" ? "dark" : "light");\n  return (\n    <ThemeContext.Provider value={{ theme, toggleTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  );\n}\n\nexport function useTheme() {\n  return React.useContext(ThemeContext);\n}' }
+    ]
+  },
+  {
+    _id: 'local-react-9',
+    title: 'useDebounce Hook',
+    description: `Create a custom hook useDebounce(value, delay) that:\n1. Takes a value and delay in milliseconds\n2. Returns a debounced version of the value\n3. The debounced value only updates after the delay has passed without the value changing\n\nThis is useful for search inputs.`,
+    difficulty: 'medium',
+    category: 'React',
+    constraints: 'Use useState and useEffect.',
+    inputInput: 'None.',
+    outputOutput: 'Custom hook implementation.',
+    sampleInput: '',
+    sampleOutput: 'useDebounce hook',
+    testCases: [
+      { input: '', expectedOutput: 'Returns debounced value', isHidden: false },
+      { input: '', expectedOutput: 'Cleans up timeout on unmount', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function useDebounce(value, delay) {\n  const [debouncedValue, setDebouncedValue] = React.useState(value);\n\n  React.useEffect(() => {\n    const handler = setTimeout(() => setDebouncedValue(value), delay);\n    return () => clearTimeout(handler);\n  }, [value, delay]);\n\n  return debouncedValue;\n}' }
+    ]
+  },
+  {
+    _id: 'local-react-10',
+    title: 'useLocalStorage Hook',
+    description: `Create a custom hook useLocalStorage(key, initialValue) that:\n1. Reads from localStorage on initial render\n2. Writes to localStorage when value changes\n3. Returns [value, setValue] like useState\n4. Handles serialization/deserialization\n5. Handles SSR (window undefined) gracefully`,
+    difficulty: 'medium',
+    category: 'React',
+    constraints: 'Use useState with lazy initializer.',
+    inputInput: 'None.',
+    outputOutput: 'Custom hook implementation.',
+    sampleInput: '',
+    sampleOutput: 'useLocalStorage hook',
+    testCases: [
+      { input: '', expectedOutput: 'Returns [value, setValue]', isHidden: false },
+      { input: '', expectedOutput: 'Persists to localStorage', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function useLocalStorage(key, initialValue) {\n  const [value, setValue] = React.useState(() => {\n    try {\n      const item = window.localStorage.getItem(key);\n      return item ? JSON.parse(item) : initialValue;\n    } catch {\n      return initialValue;\n    }\n  });\n\n  React.useEffect(() => {\n    window.localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}' }
+    ]
+  },
+
+  // ──── Node.js — Streams & Middleware ────
+  {
+    _id: 'local-node-5',
+    title: 'Read Stream Line by Line',
+    description: `Write a Node.js script that reads a file line by line using the readline module.\n\nPrint each line prefixed with its line number (1-based).`,
+    difficulty: 'easy',
+    category: 'Node.js',
+    constraints: 'Use fs.createReadStream and readline.',
+    inputInput: 'A filename.',
+    outputOutput: 'Lines with numbers.',
+    sampleInput: 'data.txt (3 lines)',
+    sampleOutput: '1: first line\n2: second line\n3: third line',
+    testCases: [
+      { input: 'data.txt', expectedOutput: 'Lines numbered', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const fs = require("fs");\nconst readline = require("readline");\n\nconst rl = readline.createInterface({\n  input: fs.createReadStream("input.txt"),\n  crlfDelay: Infinity\n});\n\nlet lineNum = 1;\nrl.on("line", (line) => {\n  console.log(`${lineNum}: ${line}`);\n  lineNum++;\n});\nrl.on("close", () => console.log("Done"));' }
+    ]
+  },
+  {
+    _id: 'local-node-6',
+    title: 'Transform Stream Uppercase',
+    description: `Create a Node.js Transform stream that converts all incoming data to uppercase.\n\nPipe a readable stream through it to a writable stream.`,
+    difficulty: 'medium',
+    category: 'Node.js',
+    constraints: 'Use stream.Transform.',
+    inputInput: 'A readable stream.',
+    outputOutput: 'Uppercase output.',
+    sampleInput: 'hello world',
+    sampleOutput: 'HELLO WORLD',
+    testCases: [
+      { input: '"hello"', expectedOutput: '"HELLO"', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const { Transform } = require("stream");\n\nconst toUpperCase = new Transform({\n  transform(chunk, encoding, callback) {\n    callback(null, chunk.toString().toUpperCase());\n  }\n});\n\n// Usage:\n// readableStream.pipe(toUpperCase).pipe(writableStream);' }
+    ]
+  },
+  {
+    _id: 'local-node-7',
+    title: 'Event Loop Demo',
+    description: `Predict the output order of the following Node.js code:\n\nconsole.log("1");\nsetTimeout(() => console.log("2"), 0);\nPromise.resolve().then(() => console.log("3"));\nprocess.nextTick(() => console.log("4"));\nconsole.log("5");\n\nExplain the order based on the event loop phases.`,
+    difficulty: 'medium',
+    category: 'Node.js',
+    constraints: 'Knowledge of Node.js event loop phases.',
+    inputInput: 'No input.',
+    outputOutput: 'Output order and explanation.',
+    sampleInput: '',
+    sampleOutput: '1, 5, 4, 3, 2',
+    testCases: [
+      { input: '', expectedOutput: '1 5 4 3 2', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: '// Output order:\n// 1 - synchronous\n// 5 - synchronous\n// 4 - nextTick (before microtasks)\n// 3 - Promise.then (microtask)\n// 2 - setTimeout (macrotask)\n\nconsole.log("1");\nsetTimeout(() => console.log("2"), 0);\nPromise.resolve().then(() => console.log("3"));\nprocess.nextTick(() => console.log("4"));\nconsole.log("5");' }
+    ]
+  },
+  {
+    _id: 'local-node-8',
+    title: 'Simple Middleware Pipeline',
+    description: `Create a middleware pipeline function that:\n1. Takes an array of middleware functions\n2. Returns a function that takes (req, res)\n3. Each middleware calls next() to proceed to the next one\n4. Middleware can modify req/res before and after the next middleware\n\nLog the order of middleware execution.`,
+    difficulty: 'medium',
+    category: 'Node.js',
+    constraints: 'Implement next() chain pattern.',
+    inputInput: 'No input.',
+    outputOutput: 'Middleware pipeline.',
+    sampleInput: '',
+    sampleOutput: 'Logs: "1 before", "2 before", "2 after", "1 after"',
+    testCases: [
+      { input: '', expectedOutput: 'Middleware executes in order', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function compose(middlewares) {\n  return function(req, res) {\n    function dispatch(i) {\n      if (i >= middlewares.length) return;\n      const fn = middlewares[i];\n      fn(req, res, () => dispatch(i + 1));\n    }\n    dispatch(0);\n  };\n}' }
+    ]
+  },
+
+  // ──── Express.js — Auth & Error Handling ────
+  {
+    _id: 'local-express-5',
+    title: 'Error Handling Middleware',
+    description: `Create an Express.js error handling middleware that:\n1. Catches errors passed via next(err)\n2. Returns JSON with { error: message, status: statusCode }\n3. Handles different error types (ValidationError, NotFoundError, etc.)\n4. Includes a custom AppError class with statusCode`,
+    difficulty: 'medium',
+    category: 'Express.js',
+    constraints: 'Use Express error middleware pattern (4 parameters).',
+    inputInput: 'No input.',
+    outputOutput: 'Error handling middleware.',
+    sampleInput: '',
+    sampleOutput: 'Error middleware that returns JSON errors',
+    testCases: [
+      { input: '', expectedOutput: 'Has 4 parameters (err, req, res, next)', isHidden: false },
+      { input: '', expectedOutput: 'Returns JSON error response', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'class AppError extends Error {\n  constructor(message, statusCode) {\n    super(message);\n    this.statusCode = statusCode;\n  }\n}\n\nconst errorHandler = (err, req, res, next) => {\n  const status = err.statusCode || 500;\n  const message = err.message || "Internal Server Error";\n  res.status(status).json({ error: message, status });\n};' }
+    ]
+  },
+  {
+    _id: 'local-express-6',
+    title: 'JWT Auth Middleware',
+    description: `Create an Express.js middleware that:\n1. Reads the JWT from Authorization: Bearer <token> header\n2. Verifies the token using jsonwebtoken\n3. Attaches decoded user to req.user\n4. Returns 401 if no token provided\n5. Returns 403 if token is invalid/expired`,
+    difficulty: 'medium',
+    category: 'Express.js',
+    constraints: 'Use jsonwebtoken library.',
+    inputInput: 'HTTP request with Authorization header.',
+    outputOutput: 'Middleware that validates JWT.',
+    sampleInput: '',
+    sampleOutput: 'Auth middleware',
+    testCases: [
+      { input: 'No header', expectedOutput: '401 Unauthorized', isHidden: false },
+      { input: 'Valid token', expectedOutput: 'req.user set', isHidden: false },
+      { input: 'Invalid token', expectedOutput: '403 Forbidden', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const jwt = require("jsonwebtoken");\n\nconst authMiddleware = (req, res, next) => {\n  const authHeader = req.headers.authorization;\n  if (!authHeader || !authHeader.startsWith("Bearer ")) {\n    return res.status(401).json({ error: "No token provided" });\n  }\n  const token = authHeader.split(" ")[1];\n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    return res.status(403).json({ error: "Invalid token" });\n  }\n};' }
+    ]
+  },
+  {
+    _id: 'local-express-7',
+    title: 'Request Logger Middleware',
+    description: `Create an Express.js middleware that logs:\n1. HTTP method (GET, POST, etc.)\n2. URL path\n3. Response status code\n4. Response time in milliseconds\n5. Timestamp\n\nFormat: [2024-01-15T10:30:00Z] GET /api/users 200 45ms`,
+    difficulty: 'easy',
+    category: 'Express.js',
+    constraints: 'Use res.on("finish") to capture status code after response.',
+    inputInput: 'No input.',
+    outputOutput: 'Logger middleware.',
+    sampleInput: '',
+    sampleOutput: 'Logs request details after response',
+    testCases: [
+      { input: '', expectedOutput: 'Logs method, URL, status, time', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const logger = (req, res, next) => {\n  const start = Date.now();\n  res.on("finish", () => {\n    const duration = Date.now() - start;\n    const timestamp = new Date().toISOString();\n    console.log(`[${timestamp}] ${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms`);\n  });\n  next();\n};' }
+    ]
+  },
+
+  // ──── MongoDB — Aggregation & Indexing ────
+  {
+    _id: 'local-mongo-5',
+    title: 'MongoDB Pipeline with Lookup',
+    description: `Write a MongoDB aggregation pipeline that:\n1. Joins an "orders" collection with a "customers" collection (using $lookup)\n2. Unwinds the customer details\n3. Groups orders by customer to get total spending\n4. Sorts by total spending descending\n5. Limits to top 5 customers`,
+    difficulty: 'hard',
+    category: 'MongoDB',
+    constraints: 'Use $lookup, $unwind, $group, $sort, $limit.',
+    inputInput: 'No input.',
+    outputOutput: 'Aggregation pipeline stages.',
+    sampleInput: '',
+    sampleOutput: 'Pipeline array with 5 stages',
+    testCases: [
+      { input: '', expectedOutput: 'Uses $lookup for join', isHidden: false },
+      { input: '', expectedOutput: 'Uses $group with $sum', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'db.orders.aggregate([\n  {\n    $lookup: {\n      from: "customers",\n      localField: "customerId",\n      foreignField: "_id",\n      as: "customer"\n    }\n  },\n  { $unwind: "$customer" },\n  {\n    $group: {\n      _id: "$customerId",\n      customerName: { $first: "$customer.name" },\n      totalSpending: { $sum: "$amount" }\n    }\n  },\n  { $sort: { totalSpending: -1 } },\n  { $limit: 5 }\n])' }
+    ]
+  },
+  {
+    _id: 'local-mongo-6',
+    title: 'MongoDB Index Strategy',
+    description: `Given a MongoDB collection "products" with fields: name, category, price, inStock, createdAt.\n\nWrite:\n1. A compound index for queries that filter by category AND sort by price\n2. A text index on name for search\n3. An explanation of why these indexes help\n4. A query that uses the compound index`,
+    difficulty: 'medium',
+    category: 'MongoDB',
+    constraints: 'Use createIndex, explain().',
+    inputInput: 'No input.',
+    outputOutput: 'Index creation commands and queries.',
+    sampleInput: '',
+    sampleOutput: 'Index definitions and usage',
+    testCases: [
+      { input: '', expectedOutput: 'Compound index on category + price', isHidden: false },
+      { input: '', expectedOutput: 'Text index on name', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: '// Compound index: category ascending, price descending\ndb.products.createIndex({ category: 1, price: -1 });\n\n// Text index for search\ndb.products.createIndex({ name: "text" });\n\n// Query using compound index\ndb.products.find({ category: "electronics" }).sort({ price: -1 }).explain();\n\n// Text search\ndb.products.find({ $text: { $search: "laptop" } });' }
+    ]
+  },
+  {
+    _id: 'local-mongo-7',
+    title: 'MongoDB Bulk Operations',
+    description: `Write a MongoDB script that performs bulk operations:\n1. Bulk insert 100 documents into a "logs" collection\n2. Bulk update: set all documents older than 30 days to { archived: true }\n3. Bulk delete: remove all archived documents\n4. Use ordered: false for better performance`,
+    difficulty: 'medium',
+    category: 'MongoDB',
+    constraints: 'Use bulkWrite or ordered/unordered operations.',
+    inputInput: 'No input.',
+    outputOutput: 'Bulk operation commands.',
+    sampleInput: '',
+    sampleOutput: 'Bulk insert, update, delete operations',
+    testCases: [
+      { input: '', expectedOutput: 'Uses bulkWrite', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: '// Bulk insert\nconst docs = Array.from({ length: 100 }, (_, i) => ({\n  message: `Log entry ${i}`,\n  timestamp: new Date(),\n  archived: false\n}));\ndb.logs.insertMany(docs, { ordered: false });\n\n// Bulk update\ndb.logs.bulkWrite([\n  {\n    updateMany: {\n      filter: { timestamp: { $lt: new Date(Date.now() - 30*24*60*60*1000) } },\n      update: { $set: { archived: true } }\n    }\n  }\n], { ordered: false });\n\n// Bulk delete\ndb.logs.deleteMany({ archived: true });' }
+    ]
+  },
+
+  // ──── SQL — Advanced Queries ────
+  {
+    _id: 'local-sql-9',
+    title: 'Pivot Table Query',
+    description: `Given a sales table with columns: product, region, amount.\n\nWrite a SQL query that creates a pivot table showing total sales per product per region, with regions as columns.\n\nProducts should be rows, regions (North, South, East, West) should be columns.`,
+    difficulty: 'hard',
+    category: 'SQL',
+    constraints: 'Use CASE WHEN with SUM for pivot.',
+    inputInput: 'No input.',
+    outputOutput: 'Pivot table query.',
+    sampleInput: '',
+    sampleOutput: 'SELECT product, SUM(CASE WHEN region="North" THEN amount ELSE 0 END) as North, ...',
+    testCases: [
+      { input: '', expectedOutput: 'Uses CASE WHEN for pivot', isHidden: false }
+    ],
+    starterCode: [
+      { language: 'javascript', template: "SELECT product,\n  SUM(CASE WHEN region = 'North' THEN amount ELSE 0 END) AS North,\n  SUM(CASE WHEN region = 'South' THEN amount ELSE 0 END) AS South,\n  SUM(CASE WHEN region = 'East' THEN amount ELSE 0 END) AS East,\n  SUM(CASE WHEN region = 'West' THEN amount ELSE 0 END) AS West\nFROM sales\nGROUP BY product;" }
+    ]
+  },
+  {
+    _id: 'local-sql-10',
+    title: 'Date Range Queries',
+    description: `Given an events table with columns: event_id, event_name, event_date, category.\n\nWrite queries to:\n1. Find events in the last 7 days\n2. Find events by month (group by month, count events)\n3. Find the date gap between consecutive events for each category\n4. Find events that occurred on weekends`,
+    difficulty: 'medium',
+    category: 'SQL',
+    constraints: 'Use DATE functions: DATE_SUB, GROUP BY, DATEDIFF, WEEKDAY.',
+    inputInput: 'No input.',
+    outputOutput: '4 SQL queries.',
+    sampleInput: '',
+    sampleOutput: 'Date range and grouping queries',
+    testCases: [
+      { input: '', expectedOutput: 'Uses DATE_SUB for last 7 days', isHidden: false },
+      { input: '', expectedOutput: 'Uses WEEKDAY for weekends', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: "-- Last 7 days\nSELECT * FROM events\nWHERE event_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY);\n\n-- Events by month\nSELECT MONTH(event_date) AS month, COUNT(*) AS count\nFROM events GROUP BY month;\n\n-- Weekend events\nSELECT * FROM events\nWHERE WEEKDAY(event_date) IN (5, 6);\n\n-- Days between consecutive events\nSELECT event_id, event_date,\n  DATEDIFF(event_date, LAG(event_date) OVER (PARTITION BY category ORDER BY event_date)) AS days_gap\nFROM events;" }
+    ]
+  },
+  {
+    _id: 'local-sql-11',
+    title: 'Dynamic SQL Generation',
+    description: `Write a stored procedure (or SQL function) that dynamically generates a SELECT query based on:\n1. A table name parameter\n2. An optional WHERE column and value\n3. An optional ORDER BY column and direction\n\nThe procedure should build and return the SQL string.`,
+    difficulty: 'hard',
+    category: 'SQL',
+    constraints: 'Use string concatenation and conditional logic.',
+    inputInput: 'Table name, optional filters.',
+    outputOutput: 'Generated SQL string.',
+    sampleInput: 'users, WHERE age > 18, ORDER BY name ASC',
+    sampleOutput: 'SELECT * FROM users WHERE age > 18 ORDER BY name ASC',
+    testCases: [
+      { input: 'users only', expectedOutput: 'SELECT * FROM users', isHidden: false },
+      { input: 'with WHERE and ORDER', expectedOutput: 'Full query with both clauses', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: "function generateQuery(table, whereClause = null, orderBy = null, direction = 'ASC') {\n  let query = `SELECT * FROM ${table}`;\n  if (whereClause) query += ` WHERE ${whereClause}`;\n  if (orderBy) query += ` ORDER BY ${orderBy} ${direction}`;\n  return query;\n}\n\n// generateQuery('users', 'age > 18', 'name', 'ASC')\n// => \"SELECT * FROM users WHERE age > 18 ORDER BY name ASC\"" }
+    ]
+  },
+
+  // ──── REST API Design ────
+  {
+    _id: 'local-fs-4',
+    title: 'REST API Design Review',
+    description: `Review the following API endpoints and identify issues:\n\n1. GET /api/getUsers\n2. POST /api/deleteUser\n3. GET /api/user/123/orders/456/items/789\n4. PUT /api/user\n5. GET /api/users?status=active&sort=name&limit=10&page=2\n\nFix the issues following REST conventions and provide the corrected endpoints.`,
+    difficulty: 'medium',
+    category: 'REST API',
+    constraints: 'Follow REST conventions: use nouns, proper HTTP methods, nested resources sensibly.',
+    inputInput: '5 API endpoints.',
+    outputOutput: 'Corrected endpoints with explanations.',
+    sampleInput: '',
+    sampleOutput: 'Fixed endpoints following REST best practices',
+    testCases: [
+      { input: '', expectedOutput: 'Uses nouns not verbs in URLs', isHidden: false },
+      { input: '', expectedOutput: 'POST not used for deletion', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: '// Before (issues):\n// 1. GET /api/getUsers -> verb in URL\n// 2. POST /api/deleteUser -> use DELETE method\n// 3. Deep nesting > 3 levels\n// 4. PUT /api/user -> missing ID\n// 5. Query params fine\n\n// After (fixed):\n// 1. GET /api/users\n// 2. DELETE /api/users/:id\n// 3. GET /api/users/:userId/orders/:orderId/items (max 3 levels)\n// 4. PUT /api/users/:id\n// 5. GET /api/users?status=active&sort=name&limit=10&page=2 (unchanged)' }
+    ]
+  },
+  {
+    _id: 'local-fs-5',
+    title: 'API Versioning Strategy',
+    description: `Design an API versioning strategy for a REST API:\n\n1. URL-based versioning: /api/v1/users vs /api/v2/users\n2. Header-based versioning: Accept: application/vnd.myapi.v1+json\n3. Query parameter: /api/users?version=1\n\nExplain pros/cons of each and implement a middleware that handles version negotiation.`,
+    difficulty: 'medium',
+    category: 'REST API',
+    constraints: 'Consider backward compatibility.',
+    inputInput: 'No input.',
+    outputOutput: 'Versioning strategy and middleware.',
+    sampleInput: '',
+    sampleOutput: 'Versioning middleware implementation',
+    testCases: [
+      { input: '', expectedOutput: 'Implements URL-based versioning', isHidden: false },
+      { input: '', expectedOutput: 'Has fallback default version', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'const versionMiddleware = (req, res, next) => {\n  // Check URL version: /api/v1/ or /api/v2/\n  const urlMatch = req.path.match(/^\\/api\\/(v\\d+)\\/?.*/);\n  if (urlMatch) {\n    req.apiVersion = urlMatch[1];\n  } else {\n    // Check Accept header\n    const accept = req.headers.accept;\n    const headerMatch = accept?.match(/application\\/vnd\\.myapi\\.(v\\d+)\\+json/);\n    req.apiVersion = headerMatch ? headerMatch[1] : "v1";\n  }\n  next();\n};' }
+    ]
+  },
+  {
+    _id: 'local-fs-6',
+    title: 'API Rate Limiting Strategy',
+    description: `Design a comprehensive rate limiting system:\n\n1. Implement a fixed-window rate limiter (e.g., 100 requests per minute per IP)\n2. Implement a sliding-window rate limiter for more accuracy\n3. Add rate limit headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset\n4. Return 429 Too Many Requests with Retry-After header when exceeded`,
+    difficulty: 'hard',
+    category: 'REST API',
+    constraints: 'Use in-memory store. Consider token bucket or sliding window.',
+    inputInput: 'No input.',
+    outputOutput: 'Rate limiting middleware.',
+    sampleInput: '',
+    sampleOutput: 'Rate limiter with headers and 429 response',
+    testCases: [
+      { input: '', expectedOutput: 'Returns rate limit headers', isHidden: false },
+      { input: '', expectedOutput: 'Returns 429 with Retry-After', isHidden: true }
+    ],
+    starterCode: [
+      { language: 'javascript', template: 'function createRateLimiter(limit, windowMs) {\n  const requests = new Map();\n\n  return (req, res, next) => {\n    const ip = req.ip;\n    const now = Date.now();\n    const windowStart = now - windowMs;\n\n    if (!requests.has(ip)) requests.set(ip, []);\n    const timestamps = requests.get(ip).filter(t => t > windowStart);\n    requests.set(ip, timestamps);\n\n    res.setHeader("X-RateLimit-Limit", limit);\n    res.setHeader("X-RateLimit-Remaining", Math.max(0, limit - timestamps.length));\n    res.setHeader("X-RateLimit-Reset", Math.ceil((windowStart + windowMs) / 1000));\n\n    if (timestamps.length >= limit) {\n      const retryAfter = Math.ceil((timestamps[0] + windowMs - now) / 1000);\n      res.setHeader("Retry-After", retryAfter);\n      return res.status(429).json({ error: "Too many requests" });\n    }\n\n    timestamps.push(now);\n    next();\n  };\n}' }
+    ]
+  }
 ];
 
 export default localCodingQuestions;

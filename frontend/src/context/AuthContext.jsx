@@ -2,6 +2,16 @@ import React, { createContext, useState, useEffect, useContext } from 'react';
 
 const AuthContext = createContext(null);
 
+const safeJson = async (res) => {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Server returned non-JSON response (${res.status})`);
+  }
+  const data = await res.json();
+  if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+  return data;
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -9,15 +19,19 @@ export const AuthProvider = ({ children }) => {
 
   const API_URL = '/api';
 
-  // Helper: fetch and return full profile data
   const fetchFullProfile = async (token) => {
     try {
       const res = await fetch(`${API_URL}/auth/profile`, {
         headers: { 'Authorization': `Bearer ${token}` },
         credentials: 'include'
       });
-      const data = await res.json();
-      return data.success ? data.user : null;
+      if (res.status === 401) {
+        // Token is invalid/expired - clear it
+        localStorage.removeItem('token');
+        return null;
+      }
+      const data = await safeJson(res);
+      return data.user;
     } catch {
       return null;
     }
@@ -35,10 +49,10 @@ export const AuthProvider = ({ children }) => {
         const fullUser = await fetchFullProfile(token);
         if (fullUser) {
           setUser(fullUser);
-        } else {
-          localStorage.removeItem('token');
-          setUser(null);
         }
+        // If fullUser is null but token exists, don't remove token immediately
+        // (could be a temporary network error). Keep the user as null for now.
+        // The token will be removed by fetchFullProfile if it's a 401.
       } catch (err) {
         console.error('Error fetching user profile:', err);
         // Do not remove token on temporary network errors
@@ -63,20 +77,13 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ email, password })
       });
 
-      const data = await res.json();
+      const data = await safeJson(res);
 
-      if (data.success) {
-        localStorage.setItem('token', data.token);
-        // Re-fetch full profile to get all saved fields
-        const fullUser = await fetchFullProfile(data.token);
-        setUser(fullUser || data.user);
-        setLoading(false);
-        return fullUser || data.user;
-      } else {
-        setError(data.message || 'Login failed');
-        setLoading(false);
-        throw new Error(data.message || 'Login failed');
-      }
+      localStorage.setItem('token', data.token);
+      const fullUser = await fetchFullProfile(data.token);
+      setUser(fullUser || data.user);
+      setLoading(false);
+      return fullUser || data.user;
     } catch (err) {
       setError(err.message || 'Network error');
       setLoading(false);
@@ -97,20 +104,13 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify(userData)
       });
 
-      const data = await res.json();
+      const data = await safeJson(res);
 
-      if (data.success) {
-        localStorage.setItem('token', data.token);
-        // Re-fetch full profile to get all saved fields
-        const fullUser = await fetchFullProfile(data.token);
-        setUser(fullUser || data.user);
-        setLoading(false);
-        return fullUser || data.user;
-      } else {
-        setError(data.message || 'Registration failed');
-        setLoading(false);
-        throw new Error(data.message || 'Registration failed');
-      }
+      localStorage.setItem('token', data.token);
+      const fullUser = await fetchFullProfile(data.token);
+      setUser(fullUser || data.user);
+      setLoading(false);
+      return fullUser || data.user;
     } catch (err) {
       setError(err.message || 'Network error');
       setLoading(false);
@@ -134,17 +134,11 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify(profileData)
       });
 
-      const data = await res.json();
+      const data = await safeJson(res);
 
-      if (data.success) {
-        // Re-fetch full profile to get all fields
-        const fullUser = await fetchFullProfile(token);
-        setUser(fullUser || data.user);
-        return data.user;
-      } else {
-        setError(data.message || 'Update failed');
-        throw new Error(data.message || 'Update failed');
-      }
+      const fullUser = await fetchFullProfile(token);
+      setUser(fullUser || data.user);
+      return data.user;
     } catch (err) {
       setError(err.message || 'Network error');
       throw err;
@@ -169,20 +163,13 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ credential: credentialResponse.credential })
       });
 
-      const data = await res.json();
+      const data = await safeJson(res);
 
-      if (data.success) {
-        localStorage.setItem('token', data.token);
-        // Re-fetch full profile to get all saved fields (profilePhoto, mobile, placementGoals, etc.)
-        const fullUser = await fetchFullProfile(data.token);
-        setUser(fullUser || data.user);
-        setLoading(false);
-        return fullUser || data.user;
-      } else {
-        setError(data.message || 'Google sign-in failed');
-        setLoading(false);
-        throw new Error(data.message || 'Google sign-in failed');
-      }
+      localStorage.setItem('token', data.token);
+      const fullUser = await fetchFullProfile(data.token);
+      setUser(fullUser || data.user);
+      setLoading(false);
+      return fullUser || data.user;
     } catch (err) {
       setError(err.message || 'Google sign-in failed');
       setLoading(false);

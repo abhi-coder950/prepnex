@@ -343,7 +343,7 @@ export default function TopicPage() {
                           </div>
                         ))}
                       </div>
-                      <button onClick={() => navigate('/coding')}
+                      <button onClick={() => navigate('/coding', { state: { questionId: filteredQuestions[currentQ]?.id } })}
                         className="w-full py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all flex items-center justify-center gap-2">
                         <Code className="w-4 h-4" /> Open in Coding Arena
                       </button>
