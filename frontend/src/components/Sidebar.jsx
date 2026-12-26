@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PrepNexLogo from './PrepNexLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Code, BookOpen, MessageSquare, FileText,
@@ -124,17 +125,15 @@ const Sidebar = () => {
   const sidebarContent = (
     <div className={`flex flex-col h-full transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
       {/* Brand */}
-      <div className={`flex items-center h-16 border-b border-slate-800/80 shrink-0 ${collapsed ? 'justify-center px-3' : 'gap-3 px-5'}`}>
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0">
-          <GraduationCap className="h-4 w-4 text-white" />
-        </div>
-        {!collapsed && (
-          <div className="flex-1 min-w-0">
-            <span className="font-bold text-base tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">
-              PrepNex
-            </span>
-            <p className="text-[9px] text-slate-500 font-medium leading-none mt-0.5">Practice. Prepare. Perform.</p>
+      <div className={`flex items-center h-16 border-b border-slate-800/80 shrink-0 ${collapsed ? 'justify-center px-3' : 'gap-2 px-5'}`}>
+        {collapsed ? (
+          <div className="w-8 h-8 rounded-xl bg-indigo-600/15 border border-indigo-500/30 flex items-center justify-center shrink-0">
+            <GraduationCap className="h-4 w-4 text-indigo-400" />
           </div>
+        ) : (
+          <Link to="/" className="flex-1 min-w-0">
+            <PrepNexLogo size="sm" showSubtitle />
+          </Link>
         )}
         <button
           onClick={() => setCollapsed(c => !c)}
@@ -231,14 +230,10 @@ const Sidebar = () => {
               </button>
               <div className="flex flex-col h-full w-72">
                 {/* Brand - mobile */}
-                <div className="flex items-center gap-3 h-16 px-5 border-b border-slate-800/80">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center">
-                    <GraduationCap className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <span className="font-bold text-base bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">PrepNex</span>
-                    <p className="text-[9px] text-slate-500">Practice. Prepare. Perform.</p>
-                  </div>
+                <div className="flex items-center h-16 px-5 border-b border-slate-800/80">
+                  <Link to="/" onClick={() => setMobileOpen(false)}>
+                    <PrepNexLogo size="sm" showSubtitle />
+                  </Link>
                 </div>
                 <nav className="flex-1 px-2 py-4 overflow-y-auto" onClick={() => setMobileOpen(false)}>
                   {NAV_SECTIONS.map((section) => (

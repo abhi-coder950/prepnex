@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,7 +9,7 @@ export function useBookmarks() {
   const [loading, setLoading] = useState(false);
 
   const fetchBookmarks = useCallback(async () => {
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     if (!token || !user) return;
     setLoading(true);
     try {
@@ -34,7 +35,7 @@ export function useBookmarks() {
   const isBookmarked = useCallback((itemKey) => savedKeys.has(itemKey), [savedKeys]);
 
   const toggleBookmark = useCallback(async (item) => {
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     if (!token || !item?.itemKey) return false;
 
     try {
@@ -68,7 +69,7 @@ export function useBookmarks() {
   }, [apiUrl, savedKeys]);
 
   const removeBookmark = useCallback(async (id, itemKey) => {
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     if (!token) return;
     try {
       const res = await fetch(`${apiUrl}/bookmarks/${id}`, {

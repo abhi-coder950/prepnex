@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PrepNexLogo from '../components/PrepNexLogo';
 import { GoogleLogin } from '@react-oauth/google';
 import { GraduationCap, ArrowRight, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 
@@ -108,9 +109,8 @@ const Register = () => {
       <div className="w-full max-w-lg glass-card p-5 sm:p-8 rounded-3xl relative overflow-hidden shadow-2xl border border-white/5">
         
         {/* Brand Header */}
-        <div className="flex items-center gap-2.5 mb-8">
-          <GraduationCap className="h-7 w-7 text-indigo-500" />
-          <span className="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">PrepNex</span>
+        <div className="mb-8">
+          <PrepNexLogo size="md" />
         </div>
 
         {/* Step Indicator */}

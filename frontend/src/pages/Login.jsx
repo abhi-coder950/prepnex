@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PrepNexLogo from '../components/PrepNexLogo';
 import { GoogleLogin } from '@react-oauth/google';
 import { GraduationCap, Eye, EyeOff, Lock, Mail, Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 
@@ -54,10 +55,7 @@ const Login = () => {
         <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-violet-500/10 rounded-full blur-[80px] pointer-events-none"></div>
         
         <div className="max-w-md text-left z-10 space-y-6">
-          <div className="flex items-center gap-3">
-            <GraduationCap className="h-10 w-10 text-indigo-500" />
-            <span className="font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300 tracking-tight">PrepNex</span>
-          </div>
+          <PrepNexLogo size="lg" />
           <h2 className="text-3xl font-extrabold leading-tight text-white">
             Crack Aptitude, Coding & Interviews Smarter.
           </h2>
@@ -84,9 +82,8 @@ const Login = () => {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>
           </Link>
-          <div className="lg:hidden flex items-center gap-1.5">
-            <GraduationCap className="h-5 w-5 text-indigo-500" />
-            <span className="font-semibold text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">PrepNex</span>
+          <div className="lg:hidden">
+            <PrepNexLogo size="sm" />
           </div>
         </div>
 

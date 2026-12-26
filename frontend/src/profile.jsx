@@ -1,3 +1,4 @@
+import { getAuthToken } from './utils/authStorage';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
@@ -320,7 +321,7 @@ const Profile = () => {
 
     setUploadingPhoto(true);
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const formData = new FormData();
       formData.append('photo', file);
       const res = await fetch(`${apiUrl}/auth/profile/photo`, {
@@ -344,7 +345,7 @@ const Profile = () => {
     setPhotoPreview(null);
     setPhotoRemoved(true);
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       await fetch(`${apiUrl}/auth/profile/photo`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -361,7 +362,7 @@ const Profile = () => {
 
     setUploadingResume(true);
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const formData = new FormData();
       formData.append('resume', file);
       const res = await fetch(`${apiUrl}/auth/resume`, {
@@ -382,7 +383,7 @@ const Profile = () => {
 
   const handleRemoveResume = async () => {
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       await fetch(`${apiUrl}/auth/resume`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }

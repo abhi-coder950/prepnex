@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PrepNexLogo from '../components/PrepNexLogo';
 import {
   GraduationCap,
   ArrowRight,
@@ -41,12 +42,9 @@ const Landing = () => {
       {/* NAVBAR                                       */}
       {/* ============================================ */}
       <nav className="w-full py-4 md:py-5 px-5 md:px-8 max-w-7xl mx-auto flex items-center justify-between border-b border-white/5 relative z-20">
-        <div className="flex items-center gap-3">
-          <GraduationCap className="h-8 w-8 text-indigo-500" />
-          <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">
-            PrepNex
-          </span>
-        </div>
+        <Link to="/" className="hover:opacity-90 transition-opacity">
+          <PrepNexLogo size="lg" />
+        </Link>
         <div className="hidden md:flex items-center gap-3">
           <Link
             to="/hub"
@@ -568,11 +566,8 @@ const Landing = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             {/* Brand column */}
             <div className="md:col-span-1">
-              <div className="flex items-center gap-2 mb-3">
-                <GraduationCap className="h-6 w-6 text-indigo-500" />
-                <span className="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">
-                  PrepNex
-                </span>
+              <div className="mb-3">
+                <PrepNexLogo size="md" />
               </div>
               <p className="text-xs text-slate-500 leading-relaxed">
                 Your all-in-one campus placement preparation platform. Prepare smarter, perform better.

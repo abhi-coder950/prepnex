@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useMemo } from 'react';
 import { Building2, Sparkles, Loader2, CheckCircle, XCircle, Code, MessageSquare, BookOpen, Search } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
@@ -62,7 +63,7 @@ const CompanyPrep = () => {
   );
 
   const generateForTab = async (companyObj, targetTab, count = 4) => {
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     const res = await fetch(`${apiUrl}/ai/questions/generate`, {
       method: 'POST',
       headers: {

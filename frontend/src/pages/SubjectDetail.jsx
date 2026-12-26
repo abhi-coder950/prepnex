@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -145,7 +146,7 @@ const SubjectDetail = () => {
     const diffParam = selectedDifficulty === 'all'
       ? (targetTab === 'important' ? 'hard' : 'medium')
       : selectedDifficulty;
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
 
     // Pass already-shown questions so Gemini always returns fresh, unique items
     const existingList = targetTab === 'mcqs' ? mcqs

@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect } from 'react';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
@@ -175,7 +176,7 @@ const InterviewPrep = () => {
     }
     setEvaluating(prev => ({ ...prev, [idx]: true }));
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const res = await fetch('/api/ai/interview/evaluate', {
         method: 'POST',
         headers: {

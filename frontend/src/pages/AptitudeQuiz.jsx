@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -44,7 +45,7 @@ const AptitudeQuiz = () => {
     const loadQuestions = async () => {
       setLoadingQuiz(true);
       setQuizError('');
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 6000);
       try {
@@ -132,7 +133,7 @@ const AptitudeQuiz = () => {
     setQuizState('submitted');
 
     // Persist results to backend so dashboard can track progress
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     if (token) {
       const answersPayload = {};
       questions.forEach(q => {

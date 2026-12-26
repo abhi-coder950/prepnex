@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GraduationCap } from 'lucide-react';
+import PrepNexLogo from './PrepNexLogo';
 
 const SPLASH_KEY = 'prepnex_splash_shown';
 
@@ -75,42 +75,20 @@ const SplashScreen = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex flex-col items-center gap-6"
           >
-            {/* Large Glowing Logo Mark */}
-            <div className="relative flex items-center justify-center">
+            {/* Consistent Branded Logo Mark + Wordmark + Tagline */}
+            <div className="relative flex flex-col items-center">
               <motion.div
                 initial={{ scale: 0.9, opacity: 0.3 }}
                 animate={{ scale: [0.95, 1.12, 1.04], opacity: [0.25, 0.55, 0.3] }}
                 transition={{ duration: 1.4, ease: 'easeInOut' }}
-                className="absolute inset-0 rounded-3xl bg-indigo-500/30 blur-xl"
+                className="absolute -top-2 w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-indigo-500/30 blur-2xl pointer-events-none"
               />
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-b from-slate-900 to-[#0B1020] border border-indigo-400/35 shadow-2xl shadow-indigo-950/80 flex items-center justify-center overflow-hidden">
-                {/* Subtle shimmer sweep */}
-                <motion.div
-                  initial={{ x: '-120%' }}
-                  animate={{ x: '120%' }}
-                  transition={{ duration: 1.1, delay: 0.25, ease: 'easeInOut' }}
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-20deg]"
-                />
-                <GraduationCap className="h-12 w-12 sm:h-14 sm:w-14 text-indigo-400 drop-shadow-[0_0_16px_rgba(99,102,241,0.55)]" />
-              </div>
-            </div>
-
-            {/* Bold Wordmark + Tagline */}
-            <div className="text-center">
-              <motion.h1
-                initial={{ opacity: 0, y: 8, letterSpacing: '0.01em' }}
-                animate={{ opacity: 1, y: 0, letterSpacing: '0.05em' }}
-                transition={{ delay: 0.15, duration: 0.7, ease: 'easeOut' }}
-                className="text-4xl sm:text-6xl font-black text-white tracking-tight"
-              >
-                Prep<span className="text-indigo-400">Nex</span>
-              </motion.h1>
-
+              <PrepNexLogo size="xl" stacked className="relative z-10" />
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.55, ease: 'easeOut' }}
-                className="text-[11px] sm:text-sm font-semibold text-slate-400 tracking-[0.26em] uppercase mt-2.5"
+                className="text-[11px] sm:text-sm font-semibold text-slate-400 tracking-[0.26em] uppercase mt-3"
               >
                 Practice. Prepare. Perform.
               </motion.p>

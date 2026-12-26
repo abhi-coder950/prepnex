@@ -1,6 +1,7 @@
+import { getAuthToken, clearAuthToken } from '../utils/authStorage';
 const API_BASE = '/api';
 
-const getToken = () => localStorage.getItem('token');
+const getToken = () => getAuthToken();
 
 const authHeaders = () => {
   const token = getToken();
@@ -14,7 +15,7 @@ const handleResponse = async (res) => {
   const contentType = res.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
     if (res.status === 401) {
-      localStorage.removeItem('token');
+      clearAuthToken();
       throw new Error('Session expired. Please log in again.');
     }
     throw new Error(`Server returned error (${res.status})`);
@@ -22,7 +23,7 @@ const handleResponse = async (res) => {
   const data = await res.json();
   if (!res.ok || !data.success) {
     if (res.status === 401) {
-      localStorage.removeItem('token');
+      clearAuthToken();
     }
     throw new Error(data.message || 'Request failed');
   }

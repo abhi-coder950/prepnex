@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Minus, Send, Trash2, Sparkles, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -105,7 +106,7 @@ const DoubtSolverChat = () => {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 30000);
 

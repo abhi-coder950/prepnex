@@ -1,38 +1,14 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import {
+  isStandalonePWA,
+  getAuthToken,
+  setAuthToken,
+  clearAuthToken,
+  LEFT_AT_KEY,
+  AWAY_TIMEOUT_MS
+} from '../utils/authStorage';
 
 const AuthContext = createContext(null);
-
-const LAST_ACTIVE_KEY = 'lastActiveTime';
-const BROWSER_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
-
-const isStandalonePWA = () => {
-  if (typeof window === 'undefined') return false;
-  return Boolean(
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-    window.navigator.standalone === true
-  );
-};
-
-const touchLastActive = () => {
-  try {
-    localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
-  } catch {
-    // ignore storage errors
-  }
-};
-
-const isBrowserSessionExpired = () => {
-  if (isStandalonePWA()) return false;
-  try {
-    const raw = localStorage.getItem(LAST_ACTIVE_KEY);
-    if (!raw) return false;
-    const last = Number(raw);
-    if (!Number.isFinite(last)) return false;
-    return Date.now() - last > BROWSER_IDLE_TIMEOUT_MS;
-  } catch {
-    return false;
-  }
-};
 
 const safeJson = async (res) => {
   const contentType = res.headers.get('content-type') || '';
@@ -54,12 +30,11 @@ export const AuthProvider = ({ children }) => {
   const fetchFullProfile = async (token) => {
     try {
       const res = await fetch(`${API_URL}/auth/profile`, {
-        headers: { 'Authorization': `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}` },
         credentials: 'include'
       });
       if (res.status === 401) {
-        // Token is invalid/expired - clear it
-        localStorage.removeItem('token');
+        clearAuthToken();
         return null;
       }
       const data = await safeJson(res);
@@ -69,35 +44,48 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Initial session check
   useEffect(() => {
     const checkLoggedIn = async () => {
-      const token = localStorage.getItem('token');
+      // In regular browser tabs, clear any leftover localStorage auth keys from older builds
+      if (!isStandalonePWA()) {
+        try {
+          window.localStorage.removeItem('token');
+          window.localStorage.removeItem('lastActiveTime');
+        } catch {
+          // ignore
+        }
+      }
+
+      const token = getAuthToken();
       if (!token) {
         setLoading(false);
         return;
       }
 
-      // In regular web browsers, expire session after 5 minutes away/inactive
-      if (isBrowserSessionExpired()) {
-        localStorage.removeItem('token');
-        localStorage.removeItem(LAST_ACTIVE_KEY);
-        setUser(null);
-        setLoading(false);
-        return;
+      // Check 5-minute away timeout if returning inside the same browser tab
+      if (!isStandalonePWA()) {
+        try {
+          const leftAt = window.sessionStorage.getItem(LEFT_AT_KEY);
+          if (leftAt && Date.now() - Number(leftAt) >= AWAY_TIMEOUT_MS) {
+            clearAuthToken();
+            setUser(null);
+            setLoading(false);
+            return;
+          }
+          window.sessionStorage.removeItem(LEFT_AT_KEY);
+        } catch {
+          // ignore
+        }
       }
 
       try {
         const fullUser = await fetchFullProfile(token);
         if (fullUser) {
           setUser(fullUser);
-          touchLastActive();
         }
-        // If fullUser is null but token exists, don't remove token immediately
-        // (could be a temporary network error). Keep the user as null for now.
-        // The token will be removed by fetchFullProfile if it's a 401.
       } catch (err) {
         console.error('Error fetching user profile:', err);
-        // Do not remove token on temporary network errors
       } finally {
         setLoading(false);
       }
@@ -106,53 +94,41 @@ export const AuthProvider = ({ children }) => {
     checkLoggedIn();
   }, []);
 
-  // Track activity and enforce 5-minute idle timeout in regular browsers ONLY
+  // Exact 5-minute away timeout in regular web browsers ONLY (installed PWA stays persistent)
   useEffect(() => {
     if (!user || isStandalonePWA()) return;
 
-    let lastWrite = 0;
-    const handleActivity = () => {
-      const now = Date.now();
-      if (now - lastWrite > 10000) { // throttle writes to every 10s
-        lastWrite = now;
-        touchLastActive();
-      }
-    };
-
-    const expireIfNeeded = () => {
-      if (isBrowserSessionExpired()) {
-        localStorage.removeItem('token');
-        localStorage.removeItem(LAST_ACTIVE_KEY);
-        setUser(null);
-      }
-    };
-
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        touchLastActive();
+        try {
+          window.sessionStorage.setItem(LEFT_AT_KEY, String(Date.now()));
+        } catch {
+          // ignore
+        }
       } else if (document.visibilityState === 'visible') {
-        expireIfNeeded();
+        try {
+          const leftAt = window.sessionStorage.getItem(LEFT_AT_KEY);
+          if (leftAt) {
+            const elapsed = Date.now() - Number(leftAt);
+            if (elapsed >= AWAY_TIMEOUT_MS) {
+              clearAuthToken();
+              setUser(null);
+              if (window.location.pathname !== '/login') {
+                window.location.assign('/login');
+              }
+              return;
+            }
+            window.sessionStorage.removeItem(LEFT_AT_KEY);
+          }
+        } catch {
+          // ignore
+        }
       }
     };
 
-    const handleBlur = () => touchLastActive();
-
-    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-    events.forEach(ev => window.addEventListener(ev, handleActivity, { passive: true }));
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('blur', handleBlur);
-    window.addEventListener('focus', expireIfNeeded);
-    window.addEventListener('beforeunload', handleBlur);
-
-    const intervalId = setInterval(expireIfNeeded, 30000);
-
     return () => {
-      events.forEach(ev => window.removeEventListener(ev, handleActivity));
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('blur', handleBlur);
-      window.removeEventListener('focus', expireIfNeeded);
-      window.removeEventListener('beforeunload', handleBlur);
-      clearInterval(intervalId);
     };
   }, [user]);
 
@@ -162,17 +138,13 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ email, password })
       });
 
       const data = await safeJson(res);
-
-      localStorage.setItem('token', data.token);
-      touchLastActive();
+      setAuthToken(data.token);
       const fullUser = await fetchFullProfile(data.token);
       setUser(fullUser || data.user);
       setLoading(false);
@@ -190,17 +162,13 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await fetch(`${API_URL}/auth/register`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify(userData)
       });
 
       const data = await safeJson(res);
-
-      localStorage.setItem('token', data.token);
-      touchLastActive();
+      setAuthToken(data.token);
       const fullUser = await fetchFullProfile(data.token);
       setUser(fullUser || data.user);
       setLoading(false);
@@ -214,7 +182,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = async (profileData) => {
     setError(null);
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     if (!token) throw new Error('Not authenticated');
 
     try {
@@ -222,14 +190,13 @@ export const AuthProvider = ({ children }) => {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          Authorization: `Bearer ${token}`
         },
         credentials: 'include',
         body: JSON.stringify(profileData)
       });
 
       const data = await safeJson(res);
-
       const fullUser = await fetchFullProfile(token);
       setUser(fullUser || data.user);
       return data.user;
@@ -240,8 +207,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem(LAST_ACTIVE_KEY);
+    clearAuthToken();
     setUser(null);
   };
 
@@ -251,17 +217,13 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await fetch(`${API_URL}/auth/google`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ credential: credentialResponse.credential })
       });
 
       const data = await safeJson(res);
-
-      localStorage.setItem('token', data.token);
-      touchLastActive();
+      setAuthToken(data.token);
       const fullUser = await fetchFullProfile(data.token);
       setUser(fullUser || data.user);
       setLoading(false);

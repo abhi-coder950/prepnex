@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -68,7 +69,7 @@ const SubjectCoding = () => {
     setConsoleTab('run');
     setRunResult(null);
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch('/api/coding/run', {
         method: 'POST',
@@ -112,7 +113,7 @@ const SubjectCoding = () => {
     setConsoleTab('submit');
     setSubmitResult(null);
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch('/api/coding/submit', {
         method: 'POST',

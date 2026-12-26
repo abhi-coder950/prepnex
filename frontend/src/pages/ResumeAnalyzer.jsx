@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
@@ -30,7 +31,7 @@ const ResumeAnalyzer = () => {
   // Fetch upload history
   const fetchHistory = async () => {
     setHistoryLoading(true);
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/resume/history`, {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -66,7 +67,7 @@ const ResumeAnalyzer = () => {
     setUploading(true);
     setAnalysis(null);
     setError('');
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
 
     const formData = new FormData();
     formData.append('resume', file);

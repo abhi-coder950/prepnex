@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation } from 'react-router-dom';
@@ -37,7 +38,7 @@ const CodingArena = () => {
     setIsLoadingHint(true);
     setConsoleTab('hint');
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const res = await fetch(`${apiUrl}/ai/coding/hint`, {
         method: 'POST',
         headers: {
@@ -89,7 +90,7 @@ const CodingArena = () => {
     let cancelled = false;
     const fetchQuestions = async () => {
       setLoadingList(true);
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -144,7 +145,7 @@ const CodingArena = () => {
     }
 
     setLoadingList(true);
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/coding/questions/${id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -240,7 +241,7 @@ const CodingArena = () => {
       return;
     }
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/coding/run`, {
         method: 'POST',
@@ -278,7 +279,7 @@ const CodingArena = () => {
 
       setSubmitResult({ score: isCorrect ? 100 : 0, totalTestCases: testCases.length, passedCount, results });
 
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       if (token) {
         fetch(`${apiUrl}/coding/submit`, {
           method: 'POST',
@@ -290,7 +291,7 @@ const CodingArena = () => {
       return;
     }
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/coding/submit`, {
         method: 'POST',

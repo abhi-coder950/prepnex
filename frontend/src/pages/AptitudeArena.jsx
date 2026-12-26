@@ -1,3 +1,4 @@
+import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -49,7 +50,7 @@ const AptitudeArena = () => {
   const handleGetAiExplanation = async (item) => {
     setLoadingAiExpl(prev => ({ ...prev, [item.questionId]: true }));
     try {
-      const token = localStorage.getItem('token');
+      const token = getAuthToken();
       const res = await fetch(`${apiUrl}/ai/aptitude/explain`, {
         method: 'POST',
         headers: {
@@ -86,7 +87,7 @@ const AptitudeArena = () => {
     setSelectedAnswers({});
     setCurrentIdx(0);
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/aptitude/questions?category=${selectedCategory}&limit=10`, {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -135,7 +136,7 @@ const AptitudeArena = () => {
       alert("Time is up! Your answers are being auto-submitted.");
     }
 
-    const token = localStorage.getItem('token');
+    const token = getAuthToken();
     try {
       const res = await fetch(`${apiUrl}/aptitude/submit`, {
         method: 'POST',
