@@ -461,6 +461,59 @@ Formatting rules:
   }
 }
 
+/**
+ * 8. Resume-Based Personalized Interview Questions Generator (8-10 questions)
+ */
+async function generateQuestionsFromResume(resumeText, fileName = 'resume') {
+  const cleaned = String(resumeText || '').trim();
+  if (!cleaned || cleaned.length < 15) {
+    throw createAiError(
+      'Could not extract enough readable text from this resume. Please upload a text-based PDF, DOCX, or TXT file.',
+      400
+    );
+  }
+
+  const prompt = `You are a Senior Technical Recruiter and Engineering Manager conducting a real campus placement interview.
+Read this candidate's resume ("${fileName}") carefully and generate 8 to 10 HIGHLY PERSONALIZED interview questions directly referencing their listed projects, programming languages, frameworks, internships/experience, and achievements.
+
+Resume Text:
+"""
+${cleaned.substring(0, 12000)}
+"""
+
+Return ONLY a valid JSON array of 8 to 10 objects matching this exact structure:
+[
+  {
+    "question": "Specific question tailored to something actually in this resume",
+    "category": "Project",
+    "tip": "Concise, practical preparation tip referencing what the interviewer wants to hear",
+    "keyPoints": ["Key point 1", "Key point 2", "Key point 3"]
+  }
+]
+
+Rules:
+- "category" MUST be one of: "Project", "Tech Stack", "Experience/Internship", "Achievement", or "HR".
+- Mix categories thoughtfully (e.g., 3 Project, 3 Tech Stack, 1-2 Experience/Internship or Achievement, 1-2 HR).
+- Mention actual project names, tools, languages, or skills found in the resume — do NOT ask generic textbook questions unrelated to the resume.
+- Keep "tip" concise (1-2 sentences) and "keyPoints" to 2-4 crisp bullet strings.`;
+
+  const parsed = await callGeminiJSON(prompt);
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    throw createAiError('Gemini API did not return a valid list of personalized interview questions.', 502);
+  }
+
+  const allowedCategories = ['Project', 'Tech Stack', 'Experience/Internship', 'Achievement', 'HR'];
+  return parsed.slice(0, 10).map((item, idx) => ({
+    id: `res-int-${Date.now()}-${idx}`,
+    question: String(item.question || '').trim(),
+    category: allowedCategories.includes(item.category) ? item.category : 'Tech Stack',
+    tip: String(item.tip || 'Structure your response clearly using the STAR method.').trim(),
+    keyPoints: Array.isArray(item.keyPoints)
+      ? item.keyPoints.map(k => String(k).trim()).filter(Boolean).slice(0, 4)
+      : []
+  })).filter(q => q.question.length > 0);
+}
+
 module.exports = {
   analyzeResumeWithAI,
   generateInterviewQuestions,
@@ -468,5 +521,6 @@ module.exports = {
   evaluateInterviewAnswer,
   generateCodingHint,
   explainAptitudeQuestion,
-  chatWithDoubtSolver
+  chatWithDoubtSolver,
+  generateQuestionsFromResume
 };

@@ -24,7 +24,9 @@ import {
   MicOff,
   Globe,
   Cpu,
-  Layers
+  Layers,
+  FileText,
+  Upload
 } from 'lucide-react';
 
 const hrQuestions = [
@@ -157,6 +159,87 @@ const InterviewPrep = () => {
   const [customTopic, setCustomTopic] = useState('');
   const [customResults, setCustomResults] = useState([]);
   const [customLoading, setCustomLoading] = useState(false);
+
+  // Resume-Based Personalized Interview state
+  const [resumeFile, setResumeFile] = useState(null);
+  const [latestResume, setLatestResume] = useState(null);
+  const [resumeQuestions, setResumeQuestions] = useState([]);
+  const [resumeSource, setResumeSource] = useState('');
+  const [resumeLoading, setResumeLoading] = useState(false);
+  const [resumeError, setResumeError] = useState('');
+  const [expandedResumeIdx, setExpandedResumeIdx] = useState(null);
+
+  useEffect(() => {
+    const loadLatestResume = async () => {
+      const token = getAuthToken();
+      if (!token) return;
+      try {
+        const res = await fetch(`${apiUrl}/resume/history`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success && Array.isArray(data.history) && data.history.length > 0) {
+          setLatestResume(data.history[0]);
+        }
+      } catch {
+        // Ignore if history unavailable
+      }
+    };
+    loadLatestResume();
+  }, [apiUrl]);
+
+  const handleGenerateFromResume = async (useLatest = false) => {
+    setResumeError('');
+    if (!useLatest && !resumeFile) {
+      setResumeError('Please select a resume file (.pdf, .docx, or .txt) or click "Use Latest Analyzed Resume".');
+      return;
+    }
+
+    const token = getAuthToken();
+    setResumeLoading(true);
+    try {
+      let res;
+      if (useLatest) {
+        res = await fetch(`${apiUrl}/interview/generate-from-resume`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          },
+          body: JSON.stringify({ useLatest: true })
+        });
+      } else {
+        const fd = new FormData();
+        fd.append('resume', resumeFile);
+        res = await fetch(`${apiUrl}/interview/generate-from-resume`, {
+          method: 'POST',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          body: fd
+        });
+      }
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.questions)) {
+        throw new Error(data.message || 'Could not generate questions from your resume.');
+      }
+      setResumeQuestions(data.questions);
+      setResumeSource(data.sourceName || (useLatest ? latestResume?.fileName : resumeFile?.name) || 'Your Resume');
+      setExpandedResumeIdx(0);
+    } catch (err) {
+      setResumeError(err.message || 'Failed to generate resume-based questions.');
+    } finally {
+      setResumeLoading(false);
+    }
+  };
+
+  const getCategoryBadgeStyle = (category) => {
+    switch (category) {
+      case 'Project': return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25';
+      case 'Tech Stack': return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/25';
+      case 'Experience/Internship': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25';
+      case 'Achievement': return 'bg-amber-500/15 text-amber-300 border-amber-500/25';
+      default: return 'bg-pink-500/15 text-pink-300 border-pink-500/25';
+    }
+  };
 
   const allHrQuestions = [...hrQuestions, ...aiHrQuestions];
 
@@ -420,6 +503,254 @@ const InterviewPrep = () => {
               Review behavioral HR questions and core technical subject topics commonly asked during campus placement interviews.
             </p>
           </div>
+
+          {/* Resume-Based Personalized Interview Generator */}
+          <section className="glass-card rounded-3xl border border-indigo-500/20 p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
+                  <FileText className="h-5 w-5 text-indigo-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                    Resume-Based Interview
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Upload your resume or reuse your latest analyzed resume to generate 8–10 tailored questions on your projects, tech stack, internships &amp; achievements.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+              <label className="flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-950/50 border border-dashed border-white/15 hover:border-indigo-500/40 cursor-pointer transition-colors">
+                <Upload className="h-4 w-4 text-indigo-400 shrink-0" />
+                <span className="text-xs text-slate-300 truncate">
+                  {resumeFile ? resumeFile.name : 'Choose resume (.pdf, .docx, .txt)'}
+                </span>
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx,.txt"
+                  onChange={(e) => {
+                    setResumeFile(e.target.files?.[0] || null);
+                    setResumeError('');
+                  }}
+                  className="hidden"
+                />
+              </label>
+
+              <button
+                type="button"
+                onClick={() => handleGenerateFromResume(false)}
+                disabled={resumeLoading || !resumeFile}
+                className="btn-gradient px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 shrink-0"
+              >
+                {resumeLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                {resumeLoading ? 'Analyzing & Generating...' : '✨ Generate Questions from My Resume'}
+              </button>
+            </div>
+
+            {latestResume && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950/40 border border-white/5 rounded-xl px-4 py-2.5">
+                <p className="text-[11px] text-slate-400 truncate">
+                  Latest analyzed resume: <span className="text-slate-200 font-medium">{latestResume.fileName}</span>
+                  {typeof latestResume.score === 'number' && (
+                    <span className="ml-2 text-indigo-300 font-semibold">({latestResume.score}/100)</span>
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => handleGenerateFromResume(true)}
+                  disabled={resumeLoading}
+                  className="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 disabled:opacity-50 shrink-0"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  Use Latest Analyzed Resume
+                </button>
+              </div>
+            )}
+
+            {resumeError && (
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+                {resumeError}
+              </div>
+            )}
+
+            {resumeQuestions.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-white/5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <p className="text-xs font-semibold text-indigo-300">
+                    {resumeQuestions.length} Personalized Questions from <span className="text-white">{resumeSource}</span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setResumeQuestions([])}
+                    className="text-[11px] text-slate-500 hover:text-slate-300"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                {resumeQuestions.map((item, idx) => {
+                  const key = `resume-${idx}`;
+                  const isOpen = expandedResumeIdx === idx;
+                  return (
+                    <div key={item.id || key} className="bg-slate-950/40 p-4 rounded-2xl border border-white/5 space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedResumeIdx(isOpen ? null : idx)}
+                          className="flex-1 text-left space-y-1.5"
+                        >
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getCategoryBadgeStyle(item.category)}`}>
+                              {item.category}
+                            </span>
+                            <span className="text-[10px] text-slate-500 font-semibold">Q{idx + 1}</span>
+                          </div>
+                          <p className="text-sm font-medium text-slate-200">{item.question}</p>
+                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <BookmarkButton
+                            active={isBookmarked(`interview:resume:${item.question}`)}
+                            onClick={() => toggleBookmark({
+                              itemKey: `interview:resume:${item.question}`,
+                              type: 'interview',
+                              question: item.question,
+                              answer: [item.tip, ...(item.keyPoints || [])].filter(Boolean).join('\n• '),
+                              difficulty: 'medium',
+                              source: `Resume • ${item.category}`
+                            })}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setExpandedResumeIdx(isOpen ? null : idx)}
+                            className="p-1.5 text-slate-500 hover:text-slate-300"
+                          >
+                            {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                          </button>
+                        </div>
+                      </div>
+
+                      {isOpen && (
+                        <div className="pt-3 border-t border-white/5 space-y-3">
+                          {/* Tip & Key Points */}
+                          <div className="text-xs text-slate-400 leading-relaxed bg-slate-900/50 p-3.5 rounded-xl border border-white/5 space-y-2">
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                              <span className="font-bold text-emerald-300 text-[10px] uppercase tracking-wider">Preparation Tip</span>
+                            </div>
+                            <p>{item.tip}</p>
+                            {item.keyPoints?.length > 0 && (
+                              <ul className="list-disc list-inside text-[11px] text-slate-300 space-y-0.5 pt-1">
+                                {item.keyPoints.map((kp, kpIdx) => (
+                                  <li key={kpIdx}>{kp}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+
+                          {/* Answer + Voice Mic + STAR Evaluation */}
+                          <div className="space-y-2 bg-indigo-950/10 border border-indigo-500/10 p-4 rounded-xl">
+                            <label className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+                              Practice Your Answer (AI Evaluation)
+                            </label>
+                            <textarea
+                              rows={3}
+                              value={userAnswers[key] || ''}
+                              onChange={(e) => setUserAnswers({ ...userAnswers, [key]: e.target.value })}
+                              placeholder="Type or click the mic to speak your answer..."
+                              className="w-full bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
+                            />
+                            {speechError && (
+                              <p className="text-[11px] text-amber-400">{speechError}</p>
+                            )}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                onClick={() => handleEvaluate(key, item.question)}
+                                disabled={evaluating[key]}
+                                className="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
+                              >
+                                {evaluating[key] ? (
+                                  <>
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                    Evaluating with AI...
+                                  </>
+                                ) : (
+                                  <>
+                                    <Sparkles className="h-3.5 w-3.5" />
+                                    Evaluate Answer (STAR Method)
+                                  </>
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => toggleVoiceInput(key)}
+                                className={`px-3.5 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
+                                  recordingIdx === key
+                                    ? 'bg-red-500/20 border-red-500/40 text-red-300 animate-pulse'
+                                    : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-indigo-500/40 hover:text-white'
+                                }`}
+                              >
+                                {recordingIdx === key ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                                {recordingIdx === key ? 'Stop Recording' : 'Speak Answer'}
+                              </button>
+                            </div>
+
+                            {evaluations[key] && (
+                              <div className="mt-3 bg-slate-950/80 border border-indigo-500/20 p-4 rounded-xl space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+                                    <Award className="h-4 w-4 text-indigo-400" /> AI Rating
+                                  </span>
+                                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                                    evaluations[key].score >= 8
+                                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                      : evaluations[key].score >= 5
+                                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                      : 'bg-red-500/20 text-red-300 border border-red-500/30'
+                                  }`}>
+                                    {evaluations[key].score} / 10
+                                  </span>
+                                </div>
+                                <p className="text-xs text-slate-300 leading-relaxed">{evaluations[key].feedback}</p>
+                                {(evaluations[key].grammar !== undefined || evaluations[key].clarity !== undefined) && (
+                                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                                    {[
+                                      { label: 'Grammar', val: evaluations[key].grammar },
+                                      { label: 'Clarity', val: evaluations[key].clarity },
+                                      { label: 'Confidence', val: evaluations[key].confidence },
+                                      { label: 'Technical', val: evaluations[key].technicalAccuracy }
+                                    ].map(metric => (
+                                      <div key={metric.label} className="bg-slate-900/70 border border-white/5 rounded-lg p-2 text-center">
+                                        <p className="text-[10px] text-slate-500 uppercase tracking-wider">{metric.label}</p>
+                                        <p className="text-xs font-bold text-cyan-300 mt-0.5">{metric.val ?? evaluations[key].score}/10</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                                {evaluations[key].modelAnswer && (
+                                  <div className="pt-2 border-t border-white/5">
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-1">
+                                      Recommended STAR Model Answer:
+                                    </p>
+                                    <p className="text-[11px] text-slate-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
+                                      &ldquo;{evaluations[key].modelAnswer}&rdquo;
+                                    </p>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
 
           {/* HR Behavioral Questions */}
           <section className="space-y-4">
