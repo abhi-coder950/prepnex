@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -24,24 +24,28 @@ import {
   Mic,
   Bookmark,
   Building2,
-  Flame
+  Flame,
+  Menu,
+  X
 } from 'lucide-react';
 
 const Landing = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex flex-col overflow-hidden">
 
       {/* ============================================ */}
       {/* NAVBAR                                       */}
       {/* ============================================ */}
-      <nav className="w-full py-5 px-8 max-w-7xl mx-auto flex items-center justify-between border-b border-white/5 relative z-10">
+      <nav className="w-full py-4 md:py-5 px-5 md:px-8 max-w-7xl mx-auto flex items-center justify-between border-b border-white/5 relative z-20">
         <div className="flex items-center gap-3">
           <GraduationCap className="h-8 w-8 text-indigo-500" />
           <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">
             PrepNex
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           <Link
             to="/hub"
             className="bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-500/40 text-slate-200 hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all"
@@ -61,12 +65,49 @@ const Landing = () => {
             How It Works
           </a>
         </div>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(prev => !prev)}
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2 rounded-xl bg-slate-900/60 border border-white/10 text-slate-200 hover:text-white hover:border-indigo-500/40 transition-all"
+        >
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-4 right-4 mt-2 bg-[#0B1020]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl flex flex-col gap-2 z-30">
+            <Link
+              to="/hub"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 text-slate-200 hover:text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-all"
+            >
+              Course Library
+            </Link>
+            <a
+              href="#features"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 text-slate-200 hover:text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-all"
+            >
+              Features
+            </a>
+            <a
+              href="#how-it-works"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full bg-slate-900/60 hover:bg-indigo-500/15 border border-white/10 text-slate-200 hover:text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-all"
+            >
+              How It Works
+            </a>
+          </div>
+        )}
       </nav>
 
       {/* ============================================ */}
       {/* HERO SECTION                                 */}
       {/* ============================================ */}
-      <section className="relative max-w-7xl mx-auto px-8 pt-16 pb-24 flex flex-col lg:flex-row items-center justify-between gap-16 flex-1">
+      <section className="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-12 md:pb-24 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 flex-1">
 
         {/* Background glow blobs */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -88,13 +129,13 @@ const Landing = () => {
         {/* Left: Text Content */}
         <div className="flex-1 text-center lg:text-left relative z-10">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4 md:mb-6">
             <Sparkles className="h-4 w-4 text-indigo-400" />
             <span className="text-indigo-300 text-xs font-semibold">PrepNex — Practice. Prepare. Perform.</span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 md:mb-6">
             Crack Your Campus{' '}
             <br className="hidden sm:block" />
             Placement with{' '}
@@ -102,12 +143,12 @@ const Landing = () => {
           </h1>
 
           {/* Subheadline */}
-          <p className="text-slate-400 text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <p className="text-slate-400 text-sm sm:text-lg mb-5 md:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
             One platform for aptitude, coding challenges, AI-powered doubt solving, voice-based mock interviews, company-specific prep packs, and resume review. Built for BCA, B.Tech & MCA students.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 md:mb-10">
             <Link
               to="/register"
               className="btn-gradient px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group w-full sm:w-auto justify-center"

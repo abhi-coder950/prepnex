@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
-import { GraduationCap, Eye, EyeOff, Lock, Mail, Loader2, AlertCircle } from 'lucide-react';
+import { GraduationCap, Eye, EyeOff, Lock, Mail, Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 
 const Login = () => {
   const { login, loginWithGoogle } = useAuth();
@@ -69,13 +69,22 @@ const Login = () => {
       </div>
 
       {/* Login Card Panel */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-12 relative">
-        <div className="absolute top-10 left-10 lg:hidden flex items-center gap-2">
-          <GraduationCap className="h-6 w-6 text-indigo-500" />
-          <span className="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">PrepNex</span>
+      <div className="flex-1 flex flex-col items-center justify-center p-5 sm:p-12 relative">
+        <div className="w-full max-w-md mb-4 flex items-center justify-between">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-slate-100 bg-slate-900/60 hover:bg-slate-800/70 border border-white/10 hover:border-white/20 px-3 py-1.5 rounded-lg transition-all"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="lg:hidden flex items-center gap-1.5">
+            <GraduationCap className="h-5 w-5 text-indigo-500" />
+            <span className="font-semibold text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">PrepNex</span>
+          </div>
         </div>
 
-        <div className="w-full max-w-md space-y-8 glass-card p-8 rounded-3xl shadow-xl border border-white/5">
+        <div className="w-full max-w-md space-y-8 glass-card p-6 sm:p-8 rounded-3xl shadow-xl border border-white/5">
           <div className="text-left">
             <h1 className="text-2xl font-bold text-white tracking-tight">Sign In</h1>
             <p className="text-xs text-slate-400 mt-1.5">Welcome back! Please enter your details below.</p>
@@ -202,10 +211,20 @@ const Login = () => {
           </div>
 
           {/* Seed accounts notification panel */}
-          <div className="bg-indigo-500/5 border border-indigo-500/10 rounded-2xl p-4 text-[10px] text-slate-400 leading-relaxed text-left">
+          <div className="bg-indigo-500/5 border border-indigo-500/10 rounded-2xl p-4 text-[10px] text-slate-400 leading-relaxed text-left space-y-1">
             <p className="font-semibold text-indigo-300 mb-1">Demo Credentials:</p>
-            <p>🎓 **Student:** `student@placement.com` / `student123`</p>
-            <p>🛡️ **Admin:** `admin@placement.com` / `admin123`</p>
+            <p>
+              🎓 <strong className="text-slate-200 font-semibold">Student:</strong>{' '}
+              <code className="px-1.5 py-0.5 rounded bg-slate-900/80 text-indigo-200 font-mono">student@placement.com</code>
+              {' / '}
+              <code className="px-1.5 py-0.5 rounded bg-slate-900/80 text-indigo-200 font-mono">student123</code>
+            </p>
+            <p>
+              🛡️ <strong className="text-slate-200 font-semibold">Admin:</strong>{' '}
+              <code className="px-1.5 py-0.5 rounded bg-slate-900/80 text-indigo-200 font-mono">admin@placement.com</code>
+              {' / '}
+              <code className="px-1.5 py-0.5 rounded bg-slate-900/80 text-indigo-200 font-mono">admin123</code>
+            </p>
           </div>
 
           <div className="text-center text-xs text-slate-500">
