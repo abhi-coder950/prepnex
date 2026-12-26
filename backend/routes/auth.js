@@ -23,31 +23,55 @@ const generateToken = (id) => {
 // @desc    Register a new student
 // @access  Public
 router.post('/register', async (req, res) => {
-  const { name, email, password, course, branch, cgpa, graduationYear, skills } = req.body;
+  const { name, email, password, course, branch, cgpa, graduationYear, skills } = req.body || {};
+  const cleanName = String(name || '').trim();
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const cleanPassword = String(password || '');
+
+  if (!cleanName || !cleanEmail || !cleanPassword) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please provide name, email, and password.'
+    });
+  }
+  if (cleanPassword.length < 6) {
+    return res.status(400).json({
+      success: false,
+      message: 'Password must be at least 6 characters long.'
+    });
+  }
+
+  const parsedCgpa = cgpa !== undefined && cgpa !== '' && Number.isFinite(Number(cgpa))
+    ? Math.max(0, Math.min(10, Number(cgpa)))
+    : 0;
+  const parsedGradYear = graduationYear !== undefined && graduationYear !== '' && Number.isFinite(Number(graduationYear))
+    ? Number(graduationYear)
+    : 0;
+  const safeSkills = Array.isArray(skills) ? skills : [];
 
   try {
     if (isDbOffline()) {
-      const userExists = mockDb.users.some(u => u.email === email);
+      const userExists = mockDb.users.some(u => String(u.email || '').toLowerCase() === cleanEmail);
       if (userExists) {
-        return res.status(400).json({ success: false, message: 'User already exists (Mock Mode)' });
+        return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
       }
 
       const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash(password, salt);
+      const passwordHash = await bcrypt.hash(cleanPassword, salt);
 
       const mockUser = {
         _id: `mock-user-${Date.now()}`,
-        name,
-        email,
+        name: cleanName,
+        email: cleanEmail,
         passwordHash,
         role: 'student',
         academicDetails: {
           course: course || '',
           branch: branch || '',
-          cgpa: cgpa ? Number(cgpa) : 0,
-          graduationYear: graduationYear ? Number(graduationYear) : 0
+          cgpa: parsedCgpa,
+          graduationYear: parsedGradYear
         },
-        skills: skills || [],
+        skills: safeSkills,
         createdAt: new Date()
       };
 
@@ -67,23 +91,23 @@ router.post('/register', async (req, res) => {
       });
     }
 
-    const userExists = await User.findOne({ email });
+    const userExists = await User.findOne({ email: cleanEmail });
     if (userExists) {
-      return res.status(400).json({ success: false, message: 'User already exists' });
+      return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
     }
 
     const user = await User.create({
-      name,
-      email,
-      password,
+      name: cleanName,
+      email: cleanEmail,
+      password: cleanPassword,
       role: 'student',
       academicDetails: {
         course: course || '',
         branch: branch || '',
-        cgpa: cgpa || 0,
-        graduationYear: graduationYear || 0
+        cgpa: parsedCgpa,
+        graduationYear: parsedGradYear
       },
-      skills: skills || []
+      skills: safeSkills
     });
 
     res.status(201).json({
@@ -102,8 +126,14 @@ router.post('/register', async (req, res) => {
       }
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    console.error('Register error:', error.message);
+    if (error.code === 11000) {
+      return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
+    }
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+    res.status(500).json({ success: false, message: 'Registration failed on server. Please try again.' });
   }
 });
 

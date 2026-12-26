@@ -182,10 +182,10 @@ const AptitudeArena = () => {
   return (
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-64 pt-16">
+      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Aptitude Assessment Arena" />
 
-        <main className="p-8 max-w-5xl mx-auto text-left">
+        <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-left">
           <div className="mb-4">
             <BackButton fallbackTo="/dashboard" label="Back" />
           </div>

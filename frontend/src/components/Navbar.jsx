@@ -15,11 +15,11 @@ const Navbar = ({ title }) => {
   };
 
   return (
-    <header className="fixed top-0 right-0 left-64 z-10 h-16 glass-card border-b border-slate-800/80 flex items-center justify-between px-8 text-slate-300">
+    <header className="fixed top-0 right-0 left-0 lg:left-64 z-10 h-16 glass-card border-b border-slate-800/80 flex items-center justify-between pl-16 pr-4 lg:px-8 text-slate-300">
       {/* Title / Section Name */}
-      <div>
-        <h1 className="font-semibold text-lg text-slate-100">{title}</h1>
-        <p className="text-[10px] text-slate-400 font-medium">{formatDate()}</p>
+      <div className="min-w-0">
+        <h1 className="font-semibold text-base sm:text-lg text-slate-100 truncate">{title}</h1>
+        <p className="text-[10px] text-slate-400 font-medium truncate">{formatDate()}</p>
       </div>
 
       {/* Quick Stats Banner (Only for students) */}

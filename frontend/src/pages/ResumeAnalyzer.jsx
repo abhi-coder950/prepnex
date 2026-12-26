@@ -99,10 +99,10 @@ const ResumeAnalyzer = () => {
   return (
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-64 pt-16">
+      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
         <Navbar title="AI Resume Reviewer" />
 
-        <main className="p-8 max-w-5xl mx-auto text-left space-y-8">
+        <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-left space-y-8">
           <BackButton fallbackTo="/dashboard" label="Back" />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

@@ -51,16 +51,20 @@ const Register = () => {
     e.preventDefault();
     setFormError('');
 
-    if (step === 2) {
-      if (!branch || !cgpa) {
-        setFormError('Please enter your branch and CGPA.');
-        return;
-      }
-      const parsedCgpa = parseFloat(cgpa);
-      if (isNaN(parsedCgpa) || parsedCgpa < 0 || parsedCgpa > 10) {
-        setFormError('Please enter a valid CGPA between 0.0 and 10.0.');
-        return;
-      }
+    // Prevent premature submission if user presses Enter on Step 1
+    if (step === 1) {
+      nextStep();
+      return;
+    }
+
+    if (!branch.trim() || !cgpa) {
+      setFormError('Please enter your branch and CGPA.');
+      return;
+    }
+    const parsedCgpa = parseFloat(cgpa);
+    if (isNaN(parsedCgpa) || parsedCgpa < 0 || parsedCgpa > 10) {
+      setFormError('Please enter a valid CGPA between 0.0 and 10.0.');
+      return;
     }
 
     setIsLoading(true);
@@ -71,13 +75,13 @@ const Register = () => {
       : [];
 
     const userData = {
-      name,
-      email,
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
       password,
       course,
-      branch,
-      cgpa: parseFloat(cgpa),
-      graduationYear: parseInt(graduationYear),
+      branch: branch.trim(),
+      cgpa: parsedCgpa,
+      graduationYear: parseInt(graduationYear, 10) || 2026,
       skills
     };
 
@@ -92,10 +96,10 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-x-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-indigo-500/5 rounded-full blur-[80px] pointer-events-none"></div>
 
-      <div className="w-full max-w-lg glass-card p-8 rounded-3xl relative overflow-hidden shadow-2xl border border-white/5">
+      <div className="w-full max-w-lg glass-card p-5 sm:p-8 rounded-3xl relative overflow-hidden shadow-2xl border border-white/5">
         
         {/* Brand Header */}
         <div className="flex items-center gap-2.5 mb-8">
@@ -152,7 +156,7 @@ const Register = () => {
                 theme="outline"
                 shape="rectangular"
                 size="large"
-                width="320"
+                width="260"
                 text="signup_with"
               />
             </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { 
   LineChart, 
   Line, 
@@ -284,12 +285,13 @@ const Dashboard = () => {
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
       <Sidebar />
       
-      <div className="flex-1 pl-64 pt-16">
+      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Student Dashboard" />
         
-        <main className="p-8 space-y-8 max-w-7xl mx-auto">
+        <main className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 max-w-7xl mx-auto">
+          <BackButton fallbackTo="/" label="Back" />
           {/* Welcome banner */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/40 via-slate-900/60 to-[#070A13] border border-white/5 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="relative overflow-hidden rounded-3xl bg-slate-900/60 border border-white/5 p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none"></div>
             
             <div className="text-left">

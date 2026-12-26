@@ -103,7 +103,7 @@ const CompanyPrep = () => {
   return (
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-64 pt-16">
+      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Company-Specific Prep Packs" />
         <main className="p-6 sm:p-8 max-w-6xl mx-auto space-y-6">
           <BackButton fallbackTo="/hub" label="Back" />

@@ -348,12 +348,12 @@ const CodingArena = () => {
   return (
     <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-64 pt-16 flex flex-col h-screen">
+      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden flex flex-col h-screen">
         <Navbar title="Interactive Coding Practice" />
 
         <div className="flex-1 overflow-hidden flex">
           {!activeQuestion ? (
-            <main className="flex-1 p-8 overflow-y-auto max-w-6xl mx-auto text-left space-y-6">
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto max-w-6xl mx-auto text-left space-y-6">
           <BackButton fallbackTo="/dashboard" label="Back" />
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
