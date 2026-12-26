@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import {
   GraduationCap,
   ArrowRight,
@@ -30,6 +31,7 @@ import {
 } from 'lucide-react';
 
 const Landing = () => {
+  const { user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -150,17 +152,17 @@ const Landing = () => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 md:mb-10">
             <Link
-              to="/register"
+              to={user ? '/dashboard' : '/register'}
               className="btn-gradient px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group w-full sm:w-auto justify-center"
             >
-              Start Preparing Free
+              {user ? 'Go to Dashboard' : 'Start Preparing Free'}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/login"
+              to={user ? '/dashboard' : '/login'}
               className="bg-slate-900/60 hover:bg-slate-800/60 border border-white/10 px-7 py-3.5 rounded-xl text-sm font-semibold transition-colors w-full sm:w-auto text-center flex items-center justify-center gap-2"
             >
-              Login to Dashboard
+              {user ? 'Open Course Library' : 'Login to Dashboard'}
             </Link>
           </div>
 
@@ -542,17 +544,17 @@ const Landing = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/register"
+              to={user ? '/dashboard' : '/register'}
               className="btn-gradient px-8 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group"
             >
-              Create Free Account
+              {user ? 'Go to Dashboard' : 'Create Free Account'}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/login"
+              to={user ? '/hub' : '/login'}
               className="bg-slate-900/60 hover:bg-slate-800/60 border border-white/10 px-8 py-3.5 rounded-xl text-sm font-semibold transition-colors"
             >
-              Login to Dashboard
+              {user ? 'Course Library' : 'Login to Dashboard'}
             </Link>
           </div>
         </div>

@@ -95,3 +95,26 @@ export const COMPANIES = [
     ]
   }
 ];
+
+export const POPULAR_COMPANIES = [
+  { id: 'tcs-nqt', name: 'TCS NQT', hasLocalPack: true },
+  { id: 'infosys', name: 'Infosys', hasLocalPack: true },
+  { id: 'wipro', name: 'Wipro', hasLocalPack: true },
+  { id: 'accenture', name: 'Accenture', hasLocalPack: true },
+  { id: 'cognizant', name: 'Cognizant', hasLocalPack: true },
+  { id: 'capgemini', name: 'Capgemini', hasLocalPack: false },
+  { id: 'hcltech', name: 'HCLTech', hasLocalPack: false },
+  { id: 'tech-mahindra', name: 'Tech Mahindra', hasLocalPack: false },
+  { id: 'deloitte', name: 'Deloitte', hasLocalPack: false },
+  { id: 'ibm', name: 'IBM', hasLocalPack: false },
+  { id: 'ltimindtree', name: 'LTIMindtree', hasLocalPack: false },
+  { id: 'oracle', name: 'Oracle', hasLocalPack: false },
+  { id: 'zoho', name: 'Zoho', hasLocalPack: false },
+  { id: 'amazon', name: 'Amazon', hasLocalPack: false },
+  { id: 'microsoft', name: 'Microsoft', hasLocalPack: false },
+  { id: 'google', name: 'Google', hasLocalPack: false },
+  { id: 'flipkart', name: 'Flipkart', hasLocalPack: false },
+  { id: 'persistent', name: 'Persistent', hasLocalPack: false },
+  { id: 'hexaware', name: 'Hexaware', hasLocalPack: false },
+  { id: 'mindtree', name: 'Mindtree', hasLocalPack: false }
+];

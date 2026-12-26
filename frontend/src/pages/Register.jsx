@@ -1,12 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { GraduationCap, ArrowRight, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 
 const Register = () => {
-  const { register, loginWithGoogle } = useAuth();
+  const { user, loading, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && user) {
+      navigate(user.role === 'admin' ? '/admin' : '/dashboard', { replace: true });
+    }
+  }, [user, loading, navigate]);
 
   const [step, setStep] = useState(1);
   const [formError, setFormError] = useState('');
