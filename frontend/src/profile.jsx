@@ -492,32 +492,104 @@ const Profile = () => {
   };
   const completionPct = calcCompletion();
 
-  // Auto-detect location
+  // Auto-detect location (Browser Geolocation -> IP fallback -> inline status)
   const [detectingLocation, setDetectingLocation] = React.useState(false);
-  const handleDetectLocation = () => {
-    if (!navigator.geolocation) { alert('Geolocation is not supported by your browser.'); return; }
+  const [locationStatus, setLocationStatus] = React.useState(null);
+
+  const fetchJsonWithTimeout = async (url, timeoutMs = 5000) => {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(id);
+    }
+  };
+
+  const applyLocation = (city, state, country, sourceLabel) => {
+    if (city) handleChange('city', city);
+    if (state) handleChange('state', state);
+    if (country) handleChange('country', country);
+    setLocationStatus({
+      type: 'success',
+      text: `Detected ${[city, state, country].filter(Boolean).join(', ')} (${sourceLabel}). You can edit manually anytime.`
+    });
+  };
+
+  const detectViaIP = async () => {
+    // Fallback 1: ipwho.is
+    try {
+      const data = await fetchJsonWithTimeout('https://ipwho.is/', 5000);
+      if (data && data.success !== false && (data.city || data.region || data.country)) {
+        applyLocation(data.city || '', data.region || '', data.country || '', 'approximate IP');
+        return true;
+      }
+    } catch {
+      // try next fallback
+    }
+
+    // Fallback 2: ipapi.co
+    try {
+      const data = await fetchJsonWithTimeout('https://ipapi.co/json/', 5000);
+      if (data && !data.error && (data.city || data.region || data.country_name)) {
+        applyLocation(data.city || '', data.region || '', data.country_name || '', 'approximate IP');
+        return true;
+      }
+    } catch {
+      // both fallbacks failed
+    }
+
+    setLocationStatus({
+      type: 'error',
+      text: 'Could not auto-detect location. Please enter City, State, and Country manually.'
+    });
+    return false;
+  };
+
+  const handleDetectLocation = async () => {
     setDetectingLocation(true);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`);
-          const data = await res.json();
-          const addr = data.address || {};
-          const city = addr.city || addr.town || addr.village || addr.county || '';
-          const state = addr.state || '';
-          const country = addr.country || '';
-          handleChange('city', city);
-          handleChange('state', state);
-          handleChange('country', country);
-        } catch {
-          alert('Could not retrieve location details.');
-        } finally {
-          setDetectingLocation(false);
+    setLocationStatus(null);
+
+    try {
+      if (!navigator.geolocation) {
+        await detectViaIP();
+        return;
+      }
+
+      const pos = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          timeout: 5000,
+          maximumAge: 60000
+        });
+      });
+
+      const { latitude, longitude } = pos.coords;
+      try {
+        const data = await fetchJsonWithTimeout(
+          `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`,
+          5000
+        );
+        const addr = data.address || {};
+        const city = addr.city || addr.town || addr.village || addr.county || '';
+        const state = addr.state || '';
+        const country = addr.country || '';
+        if (city || state || country) {
+          applyLocation(city, state, country, 'GPS');
+          return;
         }
-      },
-      () => { alert('Location permission denied or unavailable.'); setDetectingLocation(false); }
-    );
+      } catch {
+        // Reverse geocoding failed — fall back to IP
+      }
+
+      await detectViaIP();
+    } catch {
+      // Geolocation denied, unavailable, or timed out — fall back to IP
+      await detectViaIP();
+    } finally {
+      setDetectingLocation(false);
+    }
   };
 
   return (
@@ -654,7 +726,7 @@ const Profile = () => {
                   <InputField label="State" icon={MapPin} value={form.state} onChange={(v) => handleChange('state', v)} placeholder="Enter state" />
                   <InputField label="Country" icon={MapPin} value={form.country} onChange={(v) => handleChange('country', v)} placeholder="Enter country" />
                   {/* Auto-detect location */}
-                  <div className="flex items-end">
+                  <div className="flex flex-col justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={handleDetectLocation}
@@ -664,6 +736,13 @@ const Profile = () => {
                       {detectingLocation ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5" />}
                       {detectingLocation ? 'Detecting...' : 'Auto-detect Location'}
                     </button>
+                    {locationStatus && (
+                      <p className={`text-[10px] leading-snug ${
+                        locationStatus.type === 'success' ? 'text-emerald-400' : 'text-amber-400'
+                      }`}>
+                        {locationStatus.text}
+                      </p>
+                    )}
                   </div>
                   <InputField label="College Name" icon={Building2} value={form.collegeName} onChange={(v) => handleChange('collegeName', v)} placeholder="College name" />
                   <InputField label="University" icon={GraduationCap} value={form.university} onChange={(v) => handleChange('university', v)} placeholder="University name" />
