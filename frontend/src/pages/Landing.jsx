@@ -20,7 +20,11 @@ import {
   Briefcase,
   Star,
   ArrowUpRight,
-  Sparkles
+  Sparkles,
+  Mic,
+  Bookmark,
+  Building2,
+  Flame
 } from 'lucide-react';
 
 const Landing = () => {
@@ -99,7 +103,7 @@ const Landing = () => {
 
           {/* Subheadline */}
           <p className="text-slate-400 text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            One platform to master aptitude, ace coding challenges, refine your resume with AI, and walk into interviews confident. Built for BCA, B.Tech & MCA students.
+            One platform for aptitude, coding challenges, AI-powered doubt solving, voice-based mock interviews, company-specific prep packs, and resume review. Built for BCA, B.Tech & MCA students.
           </p>
 
           {/* CTA Buttons */}
@@ -122,10 +126,11 @@ const Landing = () => {
           {/* Trust chips */}
           <div className="flex flex-wrap items-center gap-3 justify-center lg:justify-start">
             {[
-              { icon: BookOpen, text: '30+ Aptitude Qs' },
+              { icon: BookOpen, text: 'Aptitude Practice' },
               { icon: Code, text: 'Coding Sandbox' },
               { icon: FileText, text: 'AI Resume Review' },
-              { icon: MessageSquare, text: 'Interview Prep' }
+              { icon: Sparkles, text: 'AI Doubt Solver' },
+              { icon: Mic, text: 'Voice Mock Interview' }
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-1.5 bg-slate-900/50 border border-white/5 px-3 py-1.5 rounded-lg text-[11px] text-slate-400 font-medium">
                 <item.icon className="h-3.5 w-3.5 text-indigo-400" />
@@ -279,25 +284,25 @@ const Landing = () => {
             {/* Card 4: Interview */}
             <Link to="/interview" className="glass-card glass-card-hover p-6 rounded-2xl text-left block group">
               <div className="bg-pink-500/10 border border-pink-500/20 w-12 h-12 rounded-xl flex items-center justify-center text-pink-400 mb-5 group-hover:scale-110 transition-transform">
-                <MessageSquare className="h-6 w-6" />
+                <Mic className="h-6 w-6" />
               </div>
               <h3 className="font-semibold mb-2 text-white">Interview Prep</h3>
               <p className="text-slate-400 text-xs leading-relaxed mb-4">
-                Access curated HR behavioral cards and core technical questions covering OOPs, DBMS, and Operating Systems.
+                Practice with Voice Mic (Speak Answer) and AI STAR Evaluation scoring grammar, clarity, confidence, and technical accuracy.
               </p>
               <span className="text-pink-400 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
                 Prepare Now <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 
-            {/* Card 5: Progress Tracking */}
+            {/* Card 5: Daily Streak & Readiness */}
             <Link to="/dashboard" className="glass-card glass-card-hover p-6 rounded-2xl text-left block group">
               <div className="bg-emerald-500/10 border border-emerald-500/20 w-12 h-12 rounded-xl flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-110 transition-transform">
-                <TrendingUp className="h-6 w-6" />
+                <Flame className="h-6 w-6" />
               </div>
-              <h3 className="font-semibold mb-2 text-white">Progress Tracking</h3>
+              <h3 className="font-semibold mb-2 text-white">Daily Streak &amp; Readiness</h3>
               <p className="text-slate-400 text-xs leading-relaxed mb-4">
-                Visualize your performance across all modules with analytics, score history, and a placement readiness gauge.
+                Live progress tracking on your Student Dashboard with consecutive daily streaks and an overall Placement Readiness Score.
               </p>
               <span className="text-emerald-400 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
                 View Dashboard <ArrowRight className="h-3.5 w-3.5" />
@@ -307,33 +312,33 @@ const Landing = () => {
 
           {/* Secondary feature cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <div className="glass-card p-5 rounded-2xl flex items-center gap-4 border border-white/5">
-              <div className="bg-emerald-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-emerald-400 shrink-0">
-                <Target className="h-5 w-5" />
+            <Link to="/dashboard" className="glass-card glass-card-hover p-5 rounded-2xl flex items-center gap-4 border border-white/5">
+              <div className="bg-indigo-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-indigo-400 shrink-0">
+                <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-white">Mock Tests</h4>
-                <p className="text-[11px] text-slate-400">Timed assessments with auto-grading</p>
+                <h4 className="text-sm font-semibold text-white">AI Doubt Solver</h4>
+                <p className="text-[11px] text-slate-400">24/7 floating Gemini-powered placement mentor</p>
               </div>
-            </div>
-            <div className="glass-card p-5 rounded-2xl flex items-center gap-4 border border-white/5">
-              <div className="bg-yellow-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-yellow-400 shrink-0">
-                <BarChart3 className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-white">Progress Tracking</h4>
-                <p className="text-[11px] text-slate-400">Visualize your performance over time</p>
-              </div>
-            </div>
-            <div className="glass-card p-5 rounded-2xl flex items-center gap-4 border border-white/5">
+            </Link>
+            <Link to="/hub/companies" className="glass-card glass-card-hover p-5 rounded-2xl flex items-center gap-4 border border-white/5">
               <div className="bg-orange-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-orange-400 shrink-0">
-                <Briefcase className="h-5 w-5" />
+                <Building2 className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-white">Company-wise Prep</h4>
-                <p className="text-[11px] text-slate-400">Practice for specific companies</p>
+                <h4 className="text-sm font-semibold text-white">Company-Specific Prep Packs</h4>
+                <p className="text-[11px] text-slate-400">TCS NQT, Infosys, Wipro, Accenture &amp; Cognizant</p>
               </div>
-            </div>
+            </Link>
+            <Link to="/saved" className="glass-card glass-card-hover p-5 rounded-2xl flex items-center gap-4 border border-white/5">
+              <div className="bg-amber-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-amber-400 shrink-0">
+                <Bookmark className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-semibold text-white">Saved Questions &amp; Bookmarks</h4>
+                <p className="text-[11px] text-slate-400">Weak-area revision synced to your account</p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -355,12 +360,12 @@ const Landing = () => {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
-              { value: '30+', label: 'Aptitude Questions', color: 'text-indigo-400' },
-              { value: '3', label: 'Aptitude Categories', color: 'text-purple-400' },
-              { value: '10', label: 'Min Per Test', color: 'text-cyan-400' },
+              { value: '5+', label: 'Company Packs', color: 'text-indigo-400' },
+              { value: '24/7', label: 'AI Doubt Solver', color: 'text-purple-400' },
+              { value: 'Voice', label: 'Interview Prep', color: 'text-cyan-400' },
               { value: 'AI', label: 'Resume Analysis', color: 'text-emerald-400' },
-              { value: '15+', label: 'Interview Questions', color: 'text-pink-400' },
-              { value: '24/7', label: 'Access Anytime', color: 'text-yellow-400' }
+              { value: '18', label: 'Course Libraries', color: 'text-pink-400' },
+              { value: 'Live', label: 'Streak Tracking', color: 'text-yellow-400' }
             ].map((stat, i) => (
               <div key={i} className="glass-card p-5 rounded-2xl text-center border border-white/5">
                 <p className={`text-2xl font-extrabold ${stat.color}`}>{stat.value}</p>
@@ -393,10 +398,10 @@ const Landing = () => {
             <div className="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-indigo-500/30 via-purple-500/30 to-cyan-500/30" />
 
             {[
-              { step: '01', icon: Users, title: 'Create Account', desc: 'Sign up in seconds. Set up your profile with academic details and skills.', color: 'indigo' },
-              { step: '02', icon: Target, title: 'Choose Module', desc: 'Pick from aptitude tests, coding challenges, resume review, or interview prep.', color: 'purple' },
-              { step: '03', icon: Zap, title: 'Practice & Improve', desc: 'Take timed tests, solve coding problems, and learn from detailed explanations.', color: 'cyan' },
-              { step: '04', icon: Award, title: 'Track & Get Hired', desc: 'Monitor your progress with visual dashboards and walk into placements confident.', color: 'emerald' }
+              { step: '01', icon: Users, title: 'Create Account', desc: 'Sign up in seconds. Set up your profile with academic details, skills, and goals.', color: 'indigo' },
+              { step: '02', icon: Target, title: 'Choose Module', desc: 'Pick aptitude, coding, company prep packs, resume review, or voice mock interviews.', color: 'purple' },
+              { step: '03', icon: Zap, title: 'Practice & Bookmark', desc: 'Use the 24/7 AI Doubt Solver, generate fresh questions, and save weak areas for revision.', color: 'cyan' },
+              { step: '04', icon: Award, title: 'Track Streak & Get Hired', desc: 'Monitor your daily streak and Placement Readiness % to walk into interviews confident.', color: 'emerald' }
             ].map((item, i) => (
               <div key={i} className="relative text-center group">
                 {/* Step number bubble */}
@@ -434,37 +439,37 @@ const Landing = () => {
               {
                 icon: ShieldCheck,
                 title: 'One Platform for Everything',
-                desc: 'Aptitude, coding, resume, and interview prep — all in a single unified workspace.',
+                desc: 'Aptitude, coding, company packs, resume review, voice interviews, and AI Doubt Solver in one workspace.',
                 color: 'indigo'
               },
               {
                 icon: Briefcase,
-                title: 'Built for Campus Placements',
-                desc: 'Designed specifically for BCA/B.Tech students preparing for campus recruitment drives.',
+                title: 'Company-Specific Prep Packs',
+                desc: 'Curated drives for TCS NQT, Infosys, Wipro, Accenture & Cognizant with fresh AI-generated questions.',
                 color: 'purple'
               },
               {
                 icon: BarChart3,
-                title: 'Clean Student Dashboard',
-                desc: 'Track scores, progress, and readiness with a visual, distraction-free dashboard.',
+                title: 'Daily Streak & Readiness Score',
+                desc: 'Track consecutive daily streaks, scores, and overall readiness on a clean, distraction-free dashboard.',
                 color: 'cyan'
               },
               {
                 icon: Brain,
-                title: 'AI-Powered Resume Review',
-                desc: 'Get instant AI analysis of your resume with strengths, improvements, and missing skills.',
+                title: 'AI Doubt Solver & Resume Review',
+                desc: 'Get 24/7 Gemini-powered doubt help, instant resume ATS scoring, and voice-based interview evaluation.',
                 color: 'emerald'
               },
               {
-                icon: Clock,
-                title: 'Timed Practice Tests',
-                desc: 'Simulate real placement test conditions with timed assessments and auto-grading.',
+                icon: Bookmark,
+                title: 'Saved Questions & Revision',
+                desc: 'Bookmark tricky MCQs, coding problems, and interview questions for quick weak-area revision anytime.',
                 color: 'yellow'
               },
               {
                 icon: Star,
                 title: 'Distraction-Free Preparation',
-                desc: 'Clean, focused interface designed for serious preparation — no noise, just results.',
+                desc: 'Clean, focused dark workspace built for BCA, B.Tech & MCA students — no noise, just results.',
                 color: 'pink'
               }
             ].map((item, i) => (
@@ -539,6 +544,8 @@ const Landing = () => {
                 <li><Link to="/coding" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Coding Practice</Link></li>
                 <li><Link to="/resume" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Resume Analyzer</Link></li>
                 <li><Link to="/interview" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Interview Prep</Link></li>
+                <li><Link to="/hub/companies" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Company Packs</Link></li>
+                <li><Link to="/saved" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Saved Questions</Link></li>
               </ul>
             </div>
 
