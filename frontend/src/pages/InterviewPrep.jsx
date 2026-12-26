@@ -3,6 +3,8 @@ import React, { useState, useEffect } from 'react';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import BackButton from '../components/BackButton';
+import BookmarkButton from '../components/BookmarkButton';
+import { useBookmarks } from '../hooks/useBookmarks';
 import { useAuth } from '../context/AuthContext';
 import {
   MessageSquare,
@@ -19,7 +21,10 @@ import {
   ThumbsUp,
   AlertCircle,
   Mic,
-  MicOff
+  MicOff,
+  Globe,
+  Cpu,
+  Layers
 } from 'lucide-react';
 
 const hrQuestions = [
@@ -86,6 +91,45 @@ const technicalTopics = [
     ]
   },
   {
+    title: "Computer Networks (CN)",
+    icon: Globe,
+    color: "text-sky-400",
+    bgColor: "bg-sky-500/10",
+    borderColor: "border-sky-500/20",
+    concepts: [
+      { name: "OSI & TCP/IP Model", detail: "7 OSI layers vs 4 TCP/IP layers — encapsulation, routing, transport, and application protocols." },
+      { name: "TCP vs UDP", detail: "TCP: connection-oriented, reliable, ordered. UDP: connectionless, low-latency (streaming, DNS, gaming)." },
+      { name: "HTTP / HTTPS & TLS", detail: "Stateless request/response protocol; HTTPS adds TLS encryption, certificates, and integrity." },
+      { name: "DNS & IP Subnetting", detail: "DNS resolves domain names to IPs; CIDR subnetting divides IP ranges efficiently." }
+    ]
+  },
+  {
+    title: "Data Structures & Algorithms (DSA)",
+    icon: Cpu,
+    color: "text-emerald-400",
+    bgColor: "bg-emerald-500/10",
+    borderColor: "border-emerald-500/20",
+    concepts: [
+      { name: "Time & Space Complexity", detail: "Big-O analysis for O(1), O(log n), O(n), O(n log n), and O(n²) algorithms." },
+      { name: "Arrays, Linked Lists, Stacks & Queues", detail: "Linear data structures, pointer manipulation, LIFO/FIFO use cases." },
+      { name: "Trees, Graphs & Hashing", detail: "BST, BFS/DFS traversals, Dijkstra, hash collisions, and HashMap O(1) lookups." },
+      { name: "Dynamic Programming & Greedy", detail: "Overlapping subproblems, memoization vs tabulation, and optimal substructure." }
+    ]
+  },
+  {
+    title: "Full-Stack / Web Dev",
+    icon: Layers,
+    color: "text-amber-400",
+    bgColor: "bg-amber-500/10",
+    borderColor: "border-amber-500/20",
+    concepts: [
+      { name: "REST APIs & HTTP Methods", detail: "GET, POST, PUT, PATCH, DELETE, status codes (200/201/400/401/404/500), and idempotency." },
+      { name: "React Hooks & Virtual DOM", detail: "useState, useEffect, useMemo, reconciliation, and unidirectional data flow." },
+      { name: "Authentication (JWT & OAuth)", detail: "Stateless JWT tokens, bcrypt password hashing, and Google OAuth2 verification." },
+      { name: "CORS & Security Basics", detail: "Same-origin policy, CORS headers, XSS/CSRF prevention, and input sanitization." }
+    ]
+  },
+  {
     title: "General HR & Behavioral",
     icon: Briefcase,
     color: "text-pink-400",
@@ -101,8 +145,131 @@ const technicalTopics = [
 ];
 
 const InterviewPrep = () => {
-  const { user } = useAuth();
+  const { user, apiUrl } = useAuth();
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const [expandedHr, setExpandedHr] = useState(null);
+  const [aiHrQuestions, setAiHrQuestions] = useState([]);
+  const [hrLoading, setHrLoading] = useState(false);
+  const [hrError, setHrError] = useState('');
+  const [aiTechConcepts, setAiTechConcepts] = useState({});
+  const [techLoading, setTechLoading] = useState({});
+  const [techError, setTechError] = useState('');
+  const [customTopic, setCustomTopic] = useState('');
+  const [customResults, setCustomResults] = useState([]);
+  const [customLoading, setCustomLoading] = useState(false);
+
+  const allHrQuestions = [...hrQuestions, ...aiHrQuestions];
+
+  const handleGenerateHrQuestions = async () => {
+    setHrLoading(true);
+    setHrError('');
+    try {
+      const token = getAuthToken();
+      const res = await fetch(`${apiUrl}/ai/questions/generate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          type: 'interview',
+          topic: 'HR Behavioral, Situational & Leadership Interview',
+          difficulty: 'medium',
+          count: 5,
+          excludeQuestions: allHrQuestions.map(q => q.question)
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.questions)) {
+        throw new Error(data.message || 'Could not generate HR questions right now.');
+      }
+      const mapped = data.questions.map(q => ({
+        question: q.question,
+        suggestion: q.suggestedAnswer || q.evaluationCriteria || 'Structure your response using the STAR method.',
+        isAi: true
+      }));
+      setAiHrQuestions(prev => [...prev, ...mapped]);
+    } catch (err) {
+      setHrError(err.message || 'Failed to generate HR questions.');
+    } finally {
+      setHrLoading(false);
+    }
+  };
+
+  const handleGenerateTechQuestions = async (topicTitle, key) => {
+    setTechLoading(prev => ({ ...prev, [key]: true }));
+    setTechError('');
+    try {
+      const token = getAuthToken();
+      const existing = (aiTechConcepts[key] || []).map(c => c.name);
+      const res = await fetch(`${apiUrl}/ai/questions/generate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          type: 'interview',
+          topic: `${topicTitle} technical interview`,
+          difficulty: 'medium',
+          count: 4,
+          excludeQuestions: existing
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.questions)) {
+        throw new Error(data.message || `Could not generate questions for ${topicTitle}.`);
+      }
+      const mapped = data.questions.map(q => ({
+        name: q.question,
+        detail: q.suggestedAnswer || q.evaluationCriteria || '',
+        isAi: true
+      }));
+      setAiTechConcepts(prev => ({ ...prev, [key]: [...(prev[key] || []), ...mapped] }));
+    } catch (err) {
+      setTechError(err.message || 'Failed to generate technical questions.');
+    } finally {
+      setTechLoading(prev => ({ ...prev, [key]: false }));
+    }
+  };
+
+  const handleGenerateCustomTopic = async (e) => {
+    e.preventDefault();
+    const clean = customTopic.trim();
+    if (!clean) return;
+    setCustomLoading(true);
+    setTechError('');
+    try {
+      const token = getAuthToken();
+      const res = await fetch(`${apiUrl}/ai/questions/generate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          type: 'interview',
+          topic: `${clean} technical interview`,
+          difficulty: 'medium',
+          count: 5
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.questions)) {
+        throw new Error(data.message || `Could not generate questions for ${clean}.`);
+      }
+      const mapped = data.questions.map(q => ({
+        topic: clean,
+        name: q.question,
+        detail: q.suggestedAnswer || q.evaluationCriteria || ''
+      }));
+      setCustomResults(mapped);
+    } catch (err) {
+      setTechError(err.message || 'Failed to generate custom topic questions.');
+    } finally {
+      setCustomLoading(false);
+    }
+  };
   const [expandedTopic, setExpandedTopic] = useState(null);
   const [expandedConcept, setExpandedConcept] = useState(null);
   const [reviewedHr, setReviewedHr] = useState([]);
@@ -256,34 +423,69 @@ const InterviewPrep = () => {
 
           {/* HR Behavioral Questions */}
           <section className="space-y-4">
-            <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-pink-400" />
-              HR Behavioral Questions
-            </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                <MessageSquare className="h-4 w-4 text-pink-400" />
+                HR Behavioral Questions
+                <span className="text-[10px] font-medium text-slate-500">({allHrQuestions.length})</span>
+              </h3>
+              <button
+                type="button"
+                onClick={handleGenerateHrQuestions}
+                disabled={hrLoading}
+                className="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
+              >
+                {hrLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                {hrLoading ? 'Generating...' : '✨ Generate New HR Questions'}
+              </button>
+            </div>
+            {hrError && (
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">{hrError}</div>
+            )}
 
             <div className="space-y-3">
-              {hrQuestions.map((item, idx) => (
+              {allHrQuestions.map((item, idx) => (
                 <div key={idx} className="glass-card p-5 rounded-2xl border border-white/5">
-                  <button
-                    onClick={() => handleHrToggle(idx)}
-                    className="w-full flex items-center justify-between text-left"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
-                        reviewedHr.includes(idx)
-                          ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                          : 'bg-pink-500/10 border border-pink-500/20 text-pink-400'
-                      }`}>
-                        {reviewedHr.includes(idx) ? <CheckCircle className="h-3.5 w-3.5" /> : idx + 1}
-                      </span>
-                      <span className="text-sm font-medium text-slate-200">{item.question}</span>
-                    </div>
-                    {expandedHr === idx ? (
-                      <ChevronUp className="h-4 w-4 text-slate-500 shrink-0" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 text-slate-500 shrink-0" />
-                    )}
-                  </button>
+                  <div className="flex items-start justify-between gap-2">
+                    <button
+                      onClick={() => handleHrToggle(idx)}
+                      className="flex-1 flex items-center justify-between text-left gap-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                          reviewedHr.includes(idx)
+                            ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+                            : 'bg-pink-500/10 border border-pink-500/20 text-pink-400'
+                        }`}>
+                          {reviewedHr.includes(idx) ? <CheckCircle className="h-3.5 w-3.5" /> : idx + 1}
+                        </span>
+                        <span className="text-sm font-medium text-slate-200">
+                          {item.question}
+                          {item.isAi && (
+                            <span className="ml-2 text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                              AI
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      {expandedHr === idx ? (
+                        <ChevronUp className="h-4 w-4 text-slate-500 shrink-0" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 text-slate-500 shrink-0" />
+                      )}
+                    </button>
+                    <BookmarkButton
+                      active={isBookmarked(`interview:hr:${item.question}`)}
+                      onClick={() => toggleBookmark({
+                        itemKey: `interview:hr:${item.question}`,
+                        type: 'interview',
+                        question: item.question,
+                        answer: item.suggestion,
+                        difficulty: 'medium',
+                        source: 'HR Interview Prep'
+                      })}
+                    />
+                  </div>
 
                   {expandedHr === idx && (
                     <div className="mt-4 pt-4 border-t border-white/5 space-y-4">
@@ -431,62 +633,152 @@ const InterviewPrep = () => {
 
           {/* Technical Topics */}
           <section className="space-y-4">
-            <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <Code className="h-4 w-4 text-indigo-400" />
-              Core Technical Subjects
-            </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                <Code className="h-4 w-4 text-indigo-400" />
+                Core Technical Subjects
+              </h3>
+              <form onSubmit={handleGenerateCustomTopic} className="flex gap-2 w-full sm:w-auto">
+                <input
+                  type="text"
+                  value={customTopic}
+                  onChange={e => setCustomTopic(e.target.value)}
+                  placeholder="Any topic (e.g., System Design, React)..."
+                  className="flex-1 sm:w-64 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-white/10 focus:border-indigo-500/50 text-xs text-slate-100 placeholder-slate-500 outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!customTopic.trim() || customLoading}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+                >
+                  {customLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                  Generate
+                </button>
+              </form>
+            </div>
+
+            {techError && (
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">{techError}</div>
+            )}
+
+            {customResults.length > 0 && (
+              <div className="glass-card p-5 rounded-2xl border border-indigo-500/25 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
+                    AI Interview Questions — {customResults[0].topic}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => setCustomResults([])}
+                    className="text-[10px] text-slate-500 hover:text-slate-300"
+                  >
+                    Clear
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {customResults.map((item, idx) => (
+                    <div key={idx} className="bg-slate-950/40 border border-white/5 rounded-xl p-3.5 space-y-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-xs font-semibold text-slate-200">{item.name}</p>
+                        <BookmarkButton
+                          active={isBookmarked(`interview:custom:${item.name}`)}
+                          onClick={() => toggleBookmark({
+                            itemKey: `interview:custom:${item.name}`,
+                            type: 'interview',
+                            question: item.name,
+                            answer: item.detail,
+                            difficulty: 'medium',
+                            source: item.topic
+                          })}
+                        />
+                      </div>
+                      <p className="text-xs text-slate-400 leading-relaxed">{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {technicalTopics.map((topic, tIdx) => {
                 const TopicIcon = topic.icon;
                 const isTopicOpen = expandedTopic === tIdx;
+                const mergedConcepts = [...topic.concepts, ...(aiTechConcepts[topic.title] || [])];
 
                 return (
-                  <div key={tIdx} className={`glass-card p-6 rounded-2xl border ${topic.borderColor} transition-all ${
+                  <div key={tIdx} className={`glass-card p-5 sm:p-6 rounded-2xl border ${topic.borderColor} transition-all ${
                     exploredTopics.includes(tIdx) ? 'ring-1 ring-emerald-500/20' : ''
                   }`}>
                     <button
                       onClick={() => handleTopicToggle(tIdx)}
-                      className="w-full flex items-center justify-between text-left"
+                      className="w-full flex items-center justify-between text-left gap-3"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className={`${topic.bgColor} border ${topic.borderColor} w-10 h-10 rounded-xl flex items-center justify-center ${topic.color}`}>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`${topic.bgColor} border ${topic.borderColor} w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${topic.color}`}>
                           <TopicIcon className="h-5 w-5" />
                         </div>
-                        <h4 className="font-semibold text-sm text-white">{topic.title}</h4>
+                        <h4 className="font-semibold text-sm text-white truncate">{topic.title}</h4>
                       </div>
                       {isTopicOpen ? (
-                        <ChevronUp className="h-4 w-4 text-slate-500" />
+                        <ChevronUp className="h-4 w-4 text-slate-500 shrink-0" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 text-slate-500" />
+                        <ChevronDown className="h-4 w-4 text-slate-500 shrink-0" />
                       )}
                     </button>
 
                     {isTopicOpen && (
                       <div className="mt-4 pt-4 border-t border-white/5 space-y-2">
-                        {topic.concepts.map((concept, cIdx) => {
+                        {mergedConcepts.map((concept, cIdx) => {
                           const isConceptOpen = expandedConcept === `${tIdx}-${cIdx}`;
                           return (
                             <div key={cIdx} className="bg-slate-950/30 border border-white/5 rounded-xl overflow-hidden">
                               <button
                                 onClick={() => setExpandedConcept(isConceptOpen ? null : `${tIdx}-${cIdx}`)}
-                                className="w-full px-4 py-3 flex items-center justify-between text-left"
+                                className="w-full px-4 py-3 flex items-center justify-between text-left gap-2"
                               >
-                                <span className="text-xs font-semibold text-slate-300">{concept.name}</span>
+                                <span className="text-xs font-semibold text-slate-300">
+                                  {concept.name}
+                                  {concept.isAi && (
+                                    <span className="ml-2 text-[9px] uppercase px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                                      AI
+                                    </span>
+                                  )}
+                                </span>
                                 {isConceptOpen ? (
-                                  <ChevronUp className="h-3.5 w-3.5 text-slate-500" />
+                                  <ChevronUp className="h-3.5 w-3.5 text-slate-500 shrink-0" />
                                 ) : (
-                                  <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
+                                  <ChevronDown className="h-3.5 w-3.5 text-slate-500 shrink-0" />
                                 )}
                               </button>
                               {isConceptOpen && (
-                                <div className="px-4 pb-3 text-xs text-slate-400 leading-relaxed border-t border-white/5 pt-2.5">
-                                  {concept.detail}
+                                <div className="px-4 pb-3 text-xs text-slate-400 leading-relaxed border-t border-white/5 pt-2.5 flex items-start justify-between gap-2">
+                                  <span>{concept.detail}</span>
+                                  <BookmarkButton
+                                    active={isBookmarked(`interview:tech:${topic.title}:${concept.name}`)}
+                                    onClick={() => toggleBookmark({
+                                      itemKey: `interview:tech:${topic.title}:${concept.name}`,
+                                      type: 'interview',
+                                      question: concept.name,
+                                      answer: concept.detail,
+                                      difficulty: 'medium',
+                                      source: topic.title
+                                    })}
+                                  />
                                 </div>
                               )}
                             </div>
                           );
                         })}
+
+                        <button
+                          type="button"
+                          onClick={() => handleGenerateTechQuestions(topic.title, topic.title)}
+                          disabled={techLoading[topic.title]}
+                          className="w-full mt-2 px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
+                        >
+                          {techLoading[topic.title] ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                          {techLoading[topic.title] ? 'Generating...' : '✨ Generate More Questions'}
+                        </button>
                       </div>
                     )}
                   </div>
