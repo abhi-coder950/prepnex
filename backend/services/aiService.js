@@ -383,11 +383,76 @@ Return ONLY a valid JSON object matching this exact structure:
   return callGeminiJSON(prompt);
 }
 
+/**
+ * 7. AI Doubt Solver Chatbot (PrepNex Campus Placement Mentor)
+ */
+async function chatWithDoubtSolver(message, history = []) {
+  const userMessage = String(message || '').trim();
+  if (!userMessage) {
+    throw createAiError('Please enter a question before sending.', 400);
+  }
+  if (userMessage.length > 2000) {
+    throw createAiError('Message is too long. Please keep it under 2000 characters.', 400);
+  }
+
+  const ai = getGeminiClient();
+
+  const safeHistory = Array.isArray(history)
+    ? history
+        .slice(-10)
+        .filter(m => m && typeof m.content === 'string' && m.content.trim())
+        .map(m => `${m.role === 'assistant' ? 'Mentor' : 'Student'}: ${m.content.trim().slice(0, 1200)}`)
+        .join('\n')
+    : '';
+
+  const systemInstruction = `You are PrepNex AI Doubt Solver — a friendly, concise, expert campus placement mentor for BCA, B.Tech, and MCA students.
+Help students with:
+- DSA, coding problems, debugging, and time/space complexity
+- Programming languages (C, C++, Java, Python, JavaScript)
+- Quantitative, logical, and verbal aptitude (with quick shortcuts)
+- Core CS subjects (DBMS, OS, CN, OOPs, AI/ML, Cyber Security)
+- Interview preparation (HR + technical, STAR method) and resume advice
+
+Formatting rules:
+- Keep answers clear, concise, and easy to scan.
+- Use bullet points for steps or key takeaways.
+- Wrap code snippets in triple backticks with the language name (e.g., \`\`\`python).
+- Use inline backticks for variable/function names and **bold** for key terms.`;
+
+  const prompt = safeHistory
+    ? `Recent conversation:\n${safeHistory}\n\nStudent: ${userMessage}\nMentor:`
+    : `Student: ${userMessage}\nMentor:`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: DEFAULT_MODEL,
+      contents: prompt,
+      config: {
+        systemInstruction
+      }
+    });
+    const reply = String(response.text || '').trim();
+    if (!reply) {
+      throw createAiError('AI returned an empty response. Please try again.', 502);
+    }
+    return reply;
+  } catch (err) {
+    if (err.status) throw err;
+    console.error('Gemini chat request failed:', err.message);
+    const status = err.statusCode === 429 ? 429 : 502;
+    throw createAiError(
+      `AI Doubt Solver request failed: ${err.message || 'Unknown error'}`,
+      status
+    );
+  }
+}
+
 module.exports = {
   analyzeResumeWithAI,
   generateInterviewQuestions,
   generateQuestions,
   evaluateInterviewAnswer,
   generateCodingHint,
-  explainAptitudeQuestion
+  explainAptitudeQuestion,
+  chatWithDoubtSolver
 };

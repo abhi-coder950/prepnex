@@ -6,7 +6,8 @@ const {
   generateQuestions,
   evaluateInterviewAnswer,
   generateCodingHint,
-  explainAptitudeQuestion
+  explainAptitudeQuestion,
+  chatWithDoubtSolver
 } = require('../services/aiService');
 
 function handleAiError(res, error, fallbackMessage) {
@@ -108,6 +109,19 @@ router.post('/aptitude/explain', protect, async (req, res) => {
     res.json({ success: true, explanation });
   } catch (error) {
     return handleAiError(res, error, 'Failed to generate explanation');
+  }
+});
+
+// @route   POST /api/ai/chat
+// @desc    AI Doubt Solver chatbot for PrepNex students
+// @access  Private
+router.post('/chat', protect, async (req, res) => {
+  const { message, history } = req.body || {};
+  try {
+    const reply = await chatWithDoubtSolver(message, history);
+    res.json({ success: true, reply });
+  } catch (error) {
+    return handleAiError(res, error, 'Failed to get AI response');
   }
 });
 
