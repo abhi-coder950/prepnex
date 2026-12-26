@@ -348,11 +348,11 @@ const Dashboard = () => {
           </div>
 
           {/* Analytics grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 xl:grid-cols-6">
             {/* Profile Completion Card */}
             <Link
               to="/profile"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-violet-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-violet-500/20"
             >
               <div className="flex justify-between items-start">
                 <div className="bg-violet-500/10 border border-violet-500/20 p-2.5 rounded-xl text-violet-400">
@@ -380,74 +380,74 @@ const Dashboard = () => {
             {/* Placement Prep Card */}
             <Link
               to="/placement"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-amber-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-amber-500/20"
             >
               <div className="flex justify-between items-start">
-                <div className="bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-xl text-amber-400">
-                  <Target className="h-5 w-5" />
+                <div className="bg-amber-500/10 border border-amber-500/20 p-2 md:p-2.5 rounded-xl text-amber-400">
+                  <Target className="h-4 w-4 md:h-5 md:w-5" />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
               </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-0.5">Placement Prep</p>
-                <p className="text-2xl font-bold text-white">16 <span className="text-xs font-normal text-slate-400">courses</span></p>
-                <p className="text-[10px] text-slate-400 mt-1">Course-wise roadmaps</p>
+              <div className="mt-2 md:mt-3">
+                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Placement Prep</p>
+                <p className="text-xl md:text-2xl font-bold text-white">16 <span className="text-[10px] md:text-xs font-normal text-slate-400">courses</span></p>
+                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Course-wise roadmaps</p>
               </div>
             </Link>
 
             {/* Aptitude stats */}
             <Link
               to="/aptitude"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-indigo-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-indigo-500/20"
             >
               <div className="flex justify-between items-start">
-                <div className="bg-indigo-500/10 border border-indigo-500/20 p-2.5 rounded-xl text-indigo-400">
-                  <BookOpen className="h-5 w-5" />
+                <div className="bg-indigo-500/10 border border-indigo-500/20 p-2 md:p-2.5 rounded-xl text-indigo-400">
+                  <BookOpen className="h-4 w-4 md:h-5 md:w-5" />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-indigo-400 transition-colors" />
               </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-0.5">Aptitude</p>
-                <p className="text-2xl font-bold text-white">{displayStats.aptitudeCount} <span className="text-xs font-normal text-slate-400">tests</span></p>
-                <p className="text-[10px] text-slate-400 mt-1">Avg: {displayStats.avgAptitude}%</p>
+              <div className="mt-2 md:mt-3">
+                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Aptitude</p>
+                <p className="text-xl md:text-2xl font-bold text-white">{displayStats.aptitudeCount} <span className="text-[10px] md:text-xs font-normal text-slate-400">tests</span></p>
+                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Avg: {displayStats.avgAptitude}%</p>
               </div>
             </Link>
 
             {/* Coding stats */}
             <Link
               to="/coding"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-purple-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-purple-500/20"
             >
               <div className="flex justify-between items-start">
-                <div className="bg-purple-500/10 border border-purple-500/20 p-2.5 rounded-xl text-purple-400">
-                  <Code className="h-5 w-5" />
+                <div className="bg-purple-500/10 border border-purple-500/20 p-2 md:p-2.5 rounded-xl text-purple-400">
+                  <Code className="h-4 w-4 md:h-5 md:w-5" />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-purple-400 transition-colors" />
               </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-0.5">Coding</p>
-                <p className="text-2xl font-bold text-white">{displayStats.codingCount} <span className="text-xs font-normal text-slate-400">solved</span></p>
-                <p className="text-[10px] text-slate-400 mt-1">Avg: {displayStats.avgCoding}%</p>
+              <div className="mt-2 md:mt-3">
+                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Coding</p>
+                <p className="text-xl md:text-2xl font-bold text-white">{displayStats.codingCount} <span className="text-[10px] md:text-xs font-normal text-slate-400">solved</span></p>
+                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Avg: {displayStats.avgCoding}%</p>
               </div>
             </Link>
 
             {/* Resume rating */}
             <Link
               to="/resume"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-cyan-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-cyan-500/20"
             >
               <div className="flex justify-between items-start">
-                <div className="bg-cyan-500/10 border border-cyan-500/20 p-2.5 rounded-xl text-cyan-400">
-                  <FileText className="h-5 w-5" />
+                <div className="bg-cyan-500/10 border border-cyan-500/20 p-2 md:p-2.5 rounded-xl text-cyan-400">
+                  <FileText className="h-4 w-4 md:h-5 md:w-5" />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-cyan-400 transition-colors" />
               </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-0.5">Resume</p>
-                <p className="text-2xl font-bold text-white">
-                  {displayStats.latestResumeScore > 0 ? `${displayStats.latestResumeScore}` : '—'} <span className="text-xs font-normal text-slate-400">/100</span>
+              <div className="mt-2 md:mt-3">
+                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Resume</p>
+                <p className="text-xl md:text-2xl font-bold text-white">
+                  {displayStats.latestResumeScore > 0 ? `${displayStats.latestResumeScore}` : '—'} <span className="text-[10px] md:text-xs font-normal text-slate-400">/100</span>
                 </p>
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">
                   {stats.latestResumeScore > 0 ? 'AI analysis done' : 'Not analyzed yet'}
                 </p>
               </div>
@@ -456,24 +456,24 @@ const Dashboard = () => {
             {/* Quick action card - Refine Resume */}
             <Link 
               to="/resume"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] border-indigo-500/15"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] border-indigo-500/15"
             >
               <div className="flex justify-between items-start">
-                <div className="bg-emerald-500/10 border border-emerald-500/20 p-2.5 rounded-xl text-emerald-400">
-                  <TrendingUp className="h-5 w-5" />
+                <div className="bg-emerald-500/10 border border-emerald-500/20 p-2 md:p-2.5 rounded-xl text-emerald-400">
+                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5" />
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-slate-500 group-hover:text-indigo-400 transition-colors" />
+                <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5 text-slate-500 group-hover:text-indigo-400 transition-colors" />
               </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white">Refine Resume</p>
-                <p className="text-[10px] text-slate-400 mt-1">AI feedback to boost your score</p>
+              <div className="mt-2 md:mt-3">
+                <p className="text-[11px] md:text-xs font-bold text-white truncate">Refine Resume</p>
+                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1">AI feedback to boost score</p>
               </div>
             </Link>
 
             {/* Interview Prep stats */}
             <Link
               to="/interview"
-              className="glass-card glass-card-hover p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] transition-all hover:border-pink-500/20"
+              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-pink-500/20"
             >
               <div className="flex justify-between items-start">
                 <div className="bg-pink-500/10 border border-pink-500/20 p-2.5 rounded-xl text-pink-400">
