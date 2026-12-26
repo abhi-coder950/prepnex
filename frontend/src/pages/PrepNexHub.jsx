@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, BookOpen, Clock, Users, ArrowRight, Filter, Sparkles } from 'lucide-react';
+import { Search, BookOpen, Clock, Users, ArrowRight, Filter, Sparkles, Building2 } from 'lucide-react';
 import { COURSES } from '../data/courseData';
 import BackButton from '../components/BackButton';
 
@@ -80,6 +80,31 @@ const PrepNexHub = () => {
               Explore courses across all disciplines. Practice questions, access notes, and prepare for placements.
             </p>
           </motion.div>
+
+          {/* Company-Specific Prep Packs Banner */}
+          <div className="max-w-4xl mx-auto mb-6">
+            <Link
+              to="/hub/companies"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-card border border-indigo-500/25 hover:border-indigo-500/45 rounded-2xl px-5 py-4 transition-all group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
+                  <Building2 className="h-5 w-5 text-indigo-400" />
+                </div>
+                <div className="text-left">
+                  <h3 className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                    Company-Specific Prep Packs
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    TCS NQT, Infosys, Wipro, Accenture & Cognizant — Aptitude, Coding & Interview + AI Generator
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs font-semibold text-indigo-400 flex items-center gap-1 shrink-0">
+                Explore Packs <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </div>
 
           {/* Search Bar */}
           <motion.div

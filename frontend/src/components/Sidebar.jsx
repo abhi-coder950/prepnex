@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Code, BookOpen, MessageSquare, FileText,
   LogOut, ShieldCheck, ChevronDown, GraduationCap, Menu, X,
-  Search, User, Globe, Home
+  Search, User, Globe, Home, Building2, Bookmark
 } from 'lucide-react';
 
 const NAV_SECTIONS = [
@@ -20,6 +20,8 @@ const NAV_SECTIONS = [
     label: 'Course Library',
     items: [
       { name: 'Course Library', path: '/hub', icon: Globe, color: 'cyan' },
+      { name: 'Company Packs', path: '/hub/companies', icon: Building2, color: 'indigo' },
+      { name: 'Saved Questions', path: '/saved', icon: Bookmark, color: 'amber' },
       { name: 'My Profile', path: '/profile', icon: User, color: 'violet' },
     ]
   },

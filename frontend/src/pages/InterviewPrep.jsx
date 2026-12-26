@@ -16,7 +16,9 @@ import {
   Loader2,
   Award,
   ThumbsUp,
-  AlertCircle
+  AlertCircle,
+  Mic,
+  MicOff
 } from 'lucide-react';
 
 const hrQuestions = [
@@ -107,6 +109,63 @@ const InterviewPrep = () => {
   const [userAnswers, setUserAnswers] = useState({});
   const [evaluations, setEvaluations] = useState({});
   const [evaluating, setEvaluating] = useState({});
+  const [recordingIdx, setRecordingIdx] = useState(null);
+  const [speechError, setSpeechError] = useState('');
+  const recognitionRef = React.useRef(null);
+
+  const toggleVoiceInput = (idx) => {
+    setSpeechError('');
+    if (recordingIdx === idx && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setRecordingIdx(null);
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setSpeechError('Voice input is not supported in this browser. Please use Chrome or Edge.');
+      return;
+    }
+
+    try {
+      if (recognitionRef.current) recognitionRef.current.stop();
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            transcript += event.results[i][0].transcript + ' ';
+          }
+        }
+        if (transcript.trim()) {
+          setUserAnswers(prev => ({
+            ...prev,
+            [idx]: `${prev[idx] ? prev[idx].trim() + ' ' : ''}${transcript.trim()}`
+          }));
+        }
+      };
+
+      recognition.onerror = () => {
+        setSpeechError('Could not capture voice audio. Check microphone permissions.');
+        setRecordingIdx(null);
+      };
+
+      recognition.onend = () => {
+        setRecordingIdx(null);
+      };
+
+      recognitionRef.current = recognition;
+      setRecordingIdx(idx);
+      recognition.start();
+    } catch (e) {
+      setSpeechError('Could not start microphone.');
+      setRecordingIdx(null);
+    }
+  };
 
   const handleEvaluate = async (idx, questionText) => {
     const answer = userAnswers[idx];
@@ -246,26 +305,43 @@ const InterviewPrep = () => {
                           rows={3}
                           value={userAnswers[idx] || ''}
                           onChange={(e) => setUserAnswers({ ...userAnswers, [idx]: e.target.value })}
-                          placeholder="Type how you would answer this in an interview... e.g., 'In my final-year project, I noticed...'"
+                          placeholder="Type or click the mic to speak your answer... e.g., 'In my final-year project, I noticed...'"
                           className="w-full bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
                         />
-                        <button
-                          onClick={() => handleEvaluate(idx, item.question)}
-                          disabled={evaluating[idx]}
-                          className="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
-                        >
-                          {evaluating[idx] ? (
-                            <>
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                              Evaluating with AI...
-                            </>
-                          ) : (
-                            <>
-                              <Sparkles className="h-3.5 w-3.5" />
-                              Evaluate Answer (STAR Method)
-                            </>
-                          )}
-                        </button>
+                        {speechError && (
+                          <p className="text-[11px] text-amber-400">{speechError}</p>
+                        )}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            onClick={() => handleEvaluate(idx, item.question)}
+                            disabled={evaluating[idx]}
+                            className="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
+                          >
+                            {evaluating[idx] ? (
+                              <>
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                Evaluating with AI...
+                              </>
+                            ) : (
+                              <>
+                                <Sparkles className="h-3.5 w-3.5" />
+                                Evaluate Answer (STAR Method)
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleVoiceInput(idx)}
+                            className={`px-3.5 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
+                              recordingIdx === idx
+                                ? 'bg-red-500/20 border-red-500/40 text-red-300 animate-pulse'
+                                : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-indigo-500/40 hover:text-white'
+                            }`}
+                          >
+                            {recordingIdx === idx ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                            {recordingIdx === idx ? 'Stop Recording' : 'Speak Answer'}
+                          </button>
+                        </div>
 
                         {/* AI Evaluation Result Card */}
                         {evaluations[idx] && (
@@ -288,6 +364,23 @@ const InterviewPrep = () => {
                             <p className="text-xs text-slate-300 leading-relaxed">
                               {evaluations[idx].feedback}
                             </p>
+
+                            {/* 4-Dimension Voice/Text Rubric Scores */}
+                            {(evaluations[idx].grammar !== undefined || evaluations[idx].clarity !== undefined) && (
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                                {[
+                                  { label: 'Grammar', val: evaluations[idx].grammar },
+                                  { label: 'Clarity', val: evaluations[idx].clarity },
+                                  { label: 'Confidence', val: evaluations[idx].confidence },
+                                  { label: 'Technical', val: evaluations[idx].technicalAccuracy }
+                                ].map(metric => (
+                                  <div key={metric.label} className="bg-slate-900/70 border border-white/5 rounded-lg p-2 text-center">
+                                    <p className="text-[10px] text-slate-500 uppercase tracking-wider">{metric.label}</p>
+                                    <p className="text-xs font-bold text-cyan-300 mt-0.5">{metric.val ?? evaluations[idx].score}/10</p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
 
                             {evaluations[idx].strengths?.length > 0 && (
                               <div>

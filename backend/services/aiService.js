@@ -318,20 +318,34 @@ Candidate's Answer:
 ${answer}
 """
 
-Evaluate based on clarity, technical correctness, and the STAR framework (Situation, Task, Action, Result).
+Evaluate based on Grammar, Clarity, Confidence, Technical Accuracy, and the STAR framework (Situation, Task, Action, Result).
 Return ONLY a valid JSON object matching this exact structure:
 {
   "score": 8,
+  "grammar": 8,
+  "clarity": 8,
+  "confidence": 7,
+  "technicalAccuracy": 8,
   "feedback": "Two-sentence constructive assessment.",
   "strengths": ["Strength 1", "Strength 2"],
   "improvements": ["Actionable improvement 1", "Actionable improvement 2"],
-  "modelAnswer": "Polished, professional version of this answer"
-}`;
+  "modelAnswer": "Polished, stronger, interview-ready version of this answer"
+}
+
+All numeric scores must be integers from 0 to 10.`;
 
   const parsed = await callGeminiJSON(prompt);
-  const numericScore = Number(parsed.score);
+  const clamp = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(0, Math.min(10, Math.round(n))) : 0;
+  };
+  const overall = clamp(parsed.score);
   return {
-    score: Number.isFinite(numericScore) ? Math.max(0, Math.min(10, Math.round(numericScore))) : 0,
+    score: overall,
+    grammar: parsed.grammar !== undefined ? clamp(parsed.grammar) : overall,
+    clarity: parsed.clarity !== undefined ? clamp(parsed.clarity) : overall,
+    confidence: parsed.confidence !== undefined ? clamp(parsed.confidence) : overall,
+    technicalAccuracy: parsed.technicalAccuracy !== undefined ? clamp(parsed.technicalAccuracy) : overall,
     feedback: parsed.feedback || 'Evaluation completed.',
     strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
     improvements: Array.isArray(parsed.improvements) ? parsed.improvements : [],

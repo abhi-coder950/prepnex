@@ -29,6 +29,8 @@ const PlacementPrep = lazy(() => import("./pages/PlacementPrep"));
 const CoursePrep = lazy(() => import("./pages/CoursePrep"));
 const TopicPage = lazy(() => import("./pages/TopicPage"));
 const SubjectCoding = lazy(() => import("./pages/SubjectCoding"));
+const CompanyPrep = lazy(() => import("./pages/CompanyPrep"));
+const SavedQuestions = lazy(() => import("./pages/SavedQuestions"));
 
 // Loading fallback
 const PageLoader = () => (
@@ -58,6 +60,8 @@ const AnimatedRoutes = () => {
 
             {/* Course Library */}
             <Route path="/hub" element={<PrepNexHub />} />
+            <Route path="/hub/companies" element={<CompanyPrep />} />
+            <Route path="/saved" element={<SavedQuestions />} />
             <Route path="/hub/course/:courseId" element={<CourseDetail />} />
             <Route path="/hub/course/:courseId/semester/:semester/subject/:subject" element={<SubjectDetail />} />
             <Route path="/profile/student" element={<StudentProfile />} />

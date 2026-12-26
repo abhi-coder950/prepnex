@@ -42,6 +42,7 @@ const Dashboard = () => {
 
   const [scoreHistory, setScoreHistory] = useState([]);
   const [recentActivities, setRecentActivities] = useState([]);
+  const [dailyStreak, setDailyStreak] = useState(0);
   const [loading, setLoading] = useState(true);
   const [displayStats, setDisplayStats] = useState({ aptitudeCount: 0, codingCount: 0, avgAptitude: 0, avgCoding: 0, readinessScore: 0, latestResumeScore: 0 });
 
@@ -250,6 +251,25 @@ const Dashboard = () => {
         activities.sort((a, b) => b.date - a.date);
         setRecentActivities(activities.slice(0, 4));
 
+        // Calculate consecutive daily streak from real activity timestamps
+        const dayKey = (d) => {
+          const dt = new Date(d);
+          if (Number.isNaN(dt.getTime())) return null;
+          return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+        };
+        const activeDays = new Set(activities.map(a => dayKey(a.date)).filter(Boolean));
+        let streak = 0;
+        const cursor = new Date();
+        // Start from today, or yesterday if user hasn't done an activity yet today
+        if (!activeDays.has(dayKey(cursor))) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        while (activeDays.has(dayKey(cursor))) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        setDailyStreak(streak);
+
       } catch (err) {
         console.error('Error fetching dashboard statistics:', err);
       } finally {
@@ -317,6 +337,10 @@ const Dashboard = () => {
               <div className="text-left">
                 <h4 className="text-xs font-semibold text-slate-200">Readiness Score</h4>
                 <p className="text-[10px] text-slate-400 mt-0.5">Overall Job Suitability</p>
+                <div className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] font-bold">
+                  <span>🔥</span>
+                  <span>{dailyStreak} Day Streak</span>
+                </div>
               </div>
             </div>
           </div>

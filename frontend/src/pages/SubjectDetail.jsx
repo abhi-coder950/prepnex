@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { COURSES } from '../data/courseData';
 import BackButton from '../components/BackButton';
+import BookmarkButton from '../components/BookmarkButton';
+import { useBookmarks } from '../hooks/useBookmarks';
 import { useAuth } from '../context/AuthContext';
 import {
   getSubjectQuestions,
@@ -57,6 +59,7 @@ const SubjectDetail = () => {
   const { courseId, semester, subject } = useParams();
   const navigate = useNavigate();
   const { apiUrl } = useAuth();
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const [activeTab, setActiveTab] = useState('practice');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [expandedQuestion, setExpandedQuestion] = useState(null);
@@ -292,9 +295,25 @@ const SubjectDetail = () => {
         >
           <div className="flex items-start justify-between gap-3 mb-3">
             <p className="text-sm text-slate-200 font-medium flex-1">{q.question}</p>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium shrink-0`}>
-              {q.difficulty}
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium`}>
+                {q.difficulty}
+              </span>
+              <BookmarkButton
+                active={isBookmarked(`${courseId}:${subjectName}:mcq:${q.id}`)}
+                onClick={() => toggleBookmark({
+                  itemKey: `${courseId}:${subjectName}:mcq:${q.id}`,
+                  type: 'mcq',
+                  question: q.question,
+                  options: q.options || [],
+                  correctIndex: typeof q.answer === 'number' ? q.answer : -1,
+                  answer: Array.isArray(q.options) && q.options[q.answer] ? q.options[q.answer] : '',
+                  explanation: q.explanation || '',
+                  difficulty: q.difficulty,
+                  source: `${course?.shortName || courseId} • ${subjectName}`
+                })}
+              />
+            </div>
           </div>
 
           <div className="space-y-2 mb-3">
@@ -395,9 +414,22 @@ const SubjectDetail = () => {
       >
         <div className="flex items-start justify-between gap-3 mb-3">
           <p className="text-sm text-slate-200 font-medium flex-1">{q.question}</p>
-          <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium shrink-0`}>
-            {q.difficulty}
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium`}>
+              {q.difficulty}
+            </span>
+            <BookmarkButton
+              active={isBookmarked(`${courseId}:${subjectName}:practice:${q.id}`)}
+              onClick={() => toggleBookmark({
+                itemKey: `${courseId}:${subjectName}:practice:${q.id}`,
+                type: 'practice',
+                question: q.question,
+                answer: q.answer || '',
+                difficulty: q.difficulty,
+                source: `${course?.shortName || courseId} • ${subjectName}`
+              })}
+            />
+          </div>
         </div>
         <button
           onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}

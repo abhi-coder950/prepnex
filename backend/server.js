@@ -57,6 +57,7 @@ app.use('/api/coding', require('./routes/coding'));
 app.use('/api/interview', require('./routes/interview'));
 app.use('/api/resume', require('./routes/resume'));
 app.use('/api/ai', require('./routes/ai'));
+app.use('/api/bookmarks', require('./routes/bookmarks'));
 app.use('/api/admin', require('./routes/admin'));
 
 // Health check
