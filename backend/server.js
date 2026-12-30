@@ -60,9 +60,13 @@ app.use('/api/ai', require('./routes/ai'));
 app.use('/api/bookmarks', require('./routes/bookmarks'));
 app.use('/api/admin', require('./routes/admin'));
 
-// Health check
+// Health check routes (UptimeRobot & Render)
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'PrepNex Backend is running!' });
+});
+
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'PrepNex Server is running', timestamp: new Date() });
+  res.status(200).json({ status: 'ok', success: true, message: 'PrepNex Server is running', timestamp: new Date() });
 });
 
 // API catch-all: return JSON for any unmatched /api/* route (GET, POST, PUT, DELETE, etc.)
