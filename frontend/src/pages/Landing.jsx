@@ -5,22 +5,26 @@ import PrepNexLogo from '../components/PrepNexLogo';
 import {
   ArrowRight, Menu, X, BookOpen, Code2, FileText, Mic,
   Building2, Bookmark, MessageSquare, Check, Terminal,
-  Flame, BarChart3, ChevronRight, Layers, ShieldCheck
+  Flame, BarChart3, ChevronRight, Layers, ShieldCheck,
+  Calculator, Binary, Database, Cpu, Network, Users
 } from 'lucide-react';
 
-const CAPABILITY_MARQUEE = [
-  'Quantitative Aptitude',
-  'Data Structures & Algorithms',
-  'Live Coding Sandbox',
-  'SQL & Databases',
-  'AI Resume Review',
-  'Voice Mock Interviews',
-  'Operating Systems',
-  'Computer Networks',
-  'Company Prep Packs',
-  'System Design Basics',
-  'HR Behavioral Prep',
-  'AI Doubt Solver',
+const MARQUEE_ROW_1 = [
+  { label: 'Quantitative Aptitude', icon: Calculator },
+  { label: 'Data Structures & Algorithms', icon: Binary },
+  { label: 'Live Coding Arena', icon: Terminal },
+  { label: 'SQL & Databases', icon: Database },
+  { label: 'AI Resume Review', icon: FileText },
+  { label: 'Voice Mock Interviews', icon: Mic },
+];
+
+const MARQUEE_ROW_2 = [
+  { label: 'Operating Systems', icon: Cpu },
+  { label: 'Computer Networks', icon: Network },
+  { label: 'Company Prep Packs', icon: Building2 },
+  { label: 'System Design Basics', icon: Layers },
+  { label: 'HR Behavioral Prep', icon: Users },
+  { label: 'AI Doubt Solver', icon: MessageSquare },
 ];
 
 const FEATURES = [
@@ -381,19 +385,39 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Understated Topic Strip */}
-      <div className="border-b border-white/[0.06] bg-[#0B0C0F] py-4 overflow-hidden marquee-container">
-        <div className="marquee-mask overflow-hidden">
-          <div className="marquee-track items-center gap-8">
-            {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, idx) => (
-              <span
-                key={`${item}-${idx}`}
-                className="text-xs font-medium text-zinc-500 whitespace-nowrap flex items-center gap-8"
-              >
-                <span>{item}</span>
-                <span className="w-1 h-1 rounded-full bg-zinc-700" />
-              </span>
-            ))}
+      {/* Polished 2-Row Infinite Icon Marquee */}
+      <div className="border-b border-white/[0.06] bg-[#0B0C0F] py-6 overflow-x-hidden marquee-container">
+        <div className="marquee-mask overflow-hidden space-y-3">
+          {/* Row 1 — scrolls left */}
+          <div className="marquee-track items-center gap-3 pr-3">
+            {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={`r1-${item.label}-${idx}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111216] border border-white/[0.08] hover:border-blue-500/25 hover:bg-[#14171E] text-xs sm:text-[13px] font-medium text-zinc-300 hover:text-zinc-100 whitespace-nowrap transition-colors duration-150 shrink-0"
+                >
+                  <Icon className="h-3.5 w-3.5 text-blue-400/80 shrink-0" strokeWidth={1.75} />
+                  <span>{item.label}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Row 2 — scrolls right */}
+          <div className="marquee-track-reverse items-center gap-3 pr-3">
+            {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={`r2-${item.label}-${idx}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111216] border border-white/[0.08] hover:border-blue-500/25 hover:bg-[#14171E] text-xs sm:text-[13px] font-medium text-zinc-300 hover:text-zinc-100 whitespace-nowrap transition-colors duration-150 shrink-0"
+                >
+                  <Icon className="h-3.5 w-3.5 text-emerald-400/75 shrink-0" strokeWidth={1.75} />
+                  <span>{item.label}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
