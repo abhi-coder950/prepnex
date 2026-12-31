@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import PrepNexLogo from '../components/PrepNexLogo';
+import PrepNexLogo, { PrepNexMark } from '../components/PrepNexLogo';
 import {
   ArrowRight, Menu, X, BookOpen, Code2, FileText, Mic,
   Building2, Bookmark, MessageSquare, Check, Terminal,
@@ -110,22 +110,22 @@ const Landing = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-0.5 p-1 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-md">
             <Link
               to="/hub"
-              className="px-3 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-colors"
+              className="px-3.5 py-1 rounded-full text-[13px] font-medium text-zinc-300 hover:text-zinc-50 hover:bg-white/[0.08] transition-colors"
             >
               Course Library
             </Link>
             <a
               href="#features"
-              className="px-3 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-colors"
+              className="px-3.5 py-1 rounded-full text-[13px] font-medium text-zinc-300 hover:text-zinc-50 hover:bg-white/[0.08] transition-colors"
             >
               Features
             </a>
             <a
               href="#workflow"
-              className="px-3 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-colors"
+              className="px-3.5 py-1 rounded-full text-[13px] font-medium text-zinc-300 hover:text-zinc-50 hover:bg-white/[0.08] transition-colors"
             >
               How it works
             </a>
@@ -190,7 +190,9 @@ const Landing = () => {
 
             <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.04em] leading-[1.06] text-zinc-50">
               The focused workspace for{' '}
-              <span className="text-zinc-400">campus placements.</span>
+              <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+                campus placements.
+              </span>
             </h1>
 
             <p className="mt-5 text-[15px] sm:text-base text-zinc-400 leading-relaxed max-w-xl mx-auto">
@@ -255,10 +257,8 @@ const Landing = () => {
                 <div className="hidden md:flex md:col-span-3 flex-col justify-between p-4 border-r border-white/[0.06] bg-[#0C0D10]">
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 px-2">
-                      <span className="w-4 h-4 rounded bg-zinc-50 text-zinc-950 text-[9px] font-bold flex items-center justify-center">
-                        P
-                      </span>
-                      <span className="text-xs font-semibold text-zinc-100">PrepNex</span>
+                      <PrepNexMark className="w-5 h-5 rounded-[5px]" svgClassName="w-3.5 h-3.5" />
+                      <span className="text-xs font-semibold text-zinc-100 tracking-[-0.02em]">PrepNex</span>
                     </div>
                     <div className="space-y-0.5 text-xs">
                       {[

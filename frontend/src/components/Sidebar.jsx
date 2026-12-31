@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import PrepNexLogo from './PrepNexLogo';
+import PrepNexLogo, { PrepNexMark } from './PrepNexLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Code, BookOpen, MessageSquare, FileText,
@@ -114,9 +114,7 @@ const Sidebar = () => {
         >
           <Link to="/" className="min-w-0">
             {collapsed ? (
-              <div className="w-6 h-6 rounded-[6px] bg-zinc-50 text-zinc-950 flex items-center justify-center">
-                <span className="text-[11px] font-bold">P</span>
-              </div>
+              <PrepNexMark className="w-6 h-6 rounded-[6px]" svgClassName="w-4 h-4" />
             ) : (
               <PrepNexLogo size="sm" />
             )}
