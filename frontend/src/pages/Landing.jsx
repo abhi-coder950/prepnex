@@ -107,8 +107,8 @@ const Landing = () => {
       {/* ============================================ */}
       {/* HERO SECTION                                 */}
       {/* ============================================ */}
-      <div className="font-hero relative w-full flex flex-col">
-        <section className="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-10 md:pb-16 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 flex-1 w-full">
+      <div className="font-hero relative w-full max-w-full overflow-x-hidden flex flex-col">
+        <section className="relative max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pt-6 sm:pt-8 md:pt-16 pb-8 sm:pb-10 md:pb-16 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-16 flex-1 w-full">
 
           {/* Background glow blobs */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -136,7 +136,7 @@ const Landing = () => {
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white mb-4 md:mb-6">
+            <h1 className="text-[1.9rem] sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] sm:leading-[1.08] tracking-tight text-white mb-3.5 sm:mb-4 md:mb-6">
               Crack Your Campus{' '}
               <br className="hidden sm:block" />
               Placement with{' '}
@@ -265,13 +265,13 @@ const Landing = () => {
         </section>
 
         {/* Infinite Scrolling Placement Skills Marquee */}
-        <div className="w-full border-t border-white/5 bg-slate-950/50 py-4 relative overflow-hidden marquee-container">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#070A13] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#070A13] to-transparent z-10" />
-          <div className="marquee-mask overflow-hidden">
-            <div className="marquee-track items-center gap-8">
+        <div className="w-full max-w-full border-t border-white/5 bg-slate-950/50 py-3 sm:py-4 relative overflow-hidden overflow-x-hidden marquee-container">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#070A13] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#070A13] to-transparent z-10" />
+          <div className="marquee-mask overflow-x-hidden">
+            <div className="marquee-track items-center gap-5 sm:gap-8">
               {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-8 shrink-0 pr-8" aria-hidden={dup === 1}>
+                <div key={dup} className="flex items-center gap-5 sm:gap-8 shrink-0 pr-5 sm:pr-8" aria-hidden={dup === 1}>
                   {[
                     'Aptitude & Reasoning',
                     'DSA & Algorithms',
@@ -284,11 +284,11 @@ const Landing = () => {
                     'HR & Behavioral Prep',
                     'Technical Interviews'
                   ].map((skill, idx) => (
-                    <div key={`${dup}-${idx}`} className="flex items-center gap-8 shrink-0">
-                      <span className="text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors whitespace-nowrap tracking-wide">
+                    <div key={`${dup}-${idx}`} className="flex items-center gap-5 sm:gap-8 shrink-0">
+                      <span className="text-[11px] sm:text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors whitespace-nowrap tracking-wide">
                         {skill}
                       </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-60 shrink-0" />
+                      <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-60 shrink-0" />
                     </div>
                   ))}
                 </div>
