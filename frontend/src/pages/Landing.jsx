@@ -110,13 +110,14 @@ const Landing = () => {
       {/* ============================================ */}
       {/* HERO SECTION                                 */}
       {/* ============================================ */}
-      <div className="font-hero relative w-full max-w-full overflow-x-hidden flex flex-col bg-gradient-to-b from-[#070B14] via-[#0B1120] to-[#070B14]">
-        {/* Layered radial ambient glows */}
-        <div className="pointer-events-none absolute -top-24 -left-24 w-[36rem] h-[36rem] bg-blue-600/12 rounded-full blur-[130px]" />
-        <div className="pointer-events-none absolute top-16 right-[-6rem] w-[32rem] h-[32rem] bg-emerald-500/12 rounded-full blur-[120px]" />
-        <div className="pointer-events-none absolute top-1/2 right-[8%] w-[26rem] h-[26rem] bg-cyan-500/10 rounded-full blur-[110px]" />
+      <div className="font-hero relative w-full max-w-full overflow-x-hidden flex flex-col bg-[#040812]">
+        {/* Dual large soft radial spotlights */}
+        <div className="pointer-events-none absolute -top-28 -left-24 w-[40rem] h-[40rem] bg-cyan-500/15 rounded-full blur-[120px]" />
+        <div className="pointer-events-none absolute top-10 left-[8%] w-[32rem] h-[32rem] bg-blue-600/10 rounded-full blur-[120px]" />
+        <div className="pointer-events-none absolute -top-12 -right-24 w-[42rem] h-[42rem] bg-emerald-400/20 rounded-full blur-[120px]" />
+        <div className="pointer-events-none absolute top-[28%] right-[4%] w-[30rem] h-[30rem] bg-teal-500/15 rounded-full blur-[120px]" />
         {/* Faint masked grid pattern fading toward edges */}
-        <div className="pointer-events-none absolute inset-0 hero-bg-grid opacity-80" />
+        <div className="pointer-events-none absolute inset-0 hero-bg-grid opacity-90" />
 
         <section className="relative max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pt-6 sm:pt-8 md:pt-16 pb-8 sm:pb-10 md:pb-16 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-16 flex-1 w-full">
 
@@ -132,9 +133,9 @@ const Landing = () => {
           {/* Left: Text Content */}
           <div className="flex-1 text-center lg:text-left relative z-10">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4 md:mb-6">
-              <Sparkles className="h-4 w-4 text-indigo-400" />
-              <span className="text-indigo-300 text-xs font-semibold">PrepNex — Practice. Prepare. Perform.</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-slate-700/60 text-xs font-medium text-sky-300 backdrop-blur-md mb-4 md:mb-6">
+              <Sparkles className="h-3.5 w-3.5 text-sky-300" />
+              <span>PrepNex — Practice. Prepare. Perform.</span>
             </div>
 
             {/* Headline */}
@@ -156,7 +157,7 @@ const Landing = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 md:mb-10">
               <Link
                 to={user ? '/dashboard' : '/register'}
-                className="hero-cta-primary text-white px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group w-full sm:w-auto justify-center"
+                className="bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold px-7 py-3.5 rounded-xl text-sm flex items-center gap-2 group w-full sm:w-auto justify-center shadow-[0_0_24px_rgba(52,211,153,0.35)] hover:shadow-[0_0_32px_rgba(52,211,153,0.5)] hover:brightness-105 transition-all"
               >
                 {user ? 'Go to Dashboard' : 'Start Preparing Free'}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -188,7 +189,11 @@ const Landing = () => {
 
         {/* Right: Mock Platform Dashboard Card */}
         <div className="flex-1 w-full max-w-lg lg:max-w-none animate-float relative z-10">
-          <div className="bg-slate-900/70 backdrop-blur-md p-5 sm:p-6 rounded-3xl relative overflow-hidden border border-slate-700/60 shadow-2xl shadow-cyan-950/30 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-cyan-500/15">
+          {/* Clearly visible ambient radial glows behind the card */}
+          <div className="pointer-events-none absolute -top-10 -left-10 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl -z-10" />
+          <div className="pointer-events-none absolute -bottom-10 -right-8 w-80 h-80 rounded-full bg-cyan-500/15 blur-3xl -z-10" />
+
+          <div className="bg-slate-900/55 backdrop-blur-2xl p-5 sm:p-6 rounded-2xl relative overflow-hidden border border-slate-600/40 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40">
             {/* Subtle top glow edge */}
             <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
             {/* Window chrome */}
@@ -203,33 +208,110 @@ const Landing = () => {
 
             {/* Mock dashboard items */}
             <div className="space-y-3">
-              {/* Row 1: Stats */}
+              {/* Row 1: Stats with exact high-arch glowing SVG wave paths */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
-                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-blue-400">85%</p>
-                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Aptitude Score</p>
-                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-blue-400" style={{ width: '85%' }} />
+                {/* 85% Aptitude Score — Cyan (#22d3ee) */}
+                <div className="relative overflow-hidden rounded-xl bg-slate-900/60 border border-slate-600/40 px-3 pt-7 pb-3 min-h-[104px] flex flex-col items-center justify-end text-center text-[#22d3ee]">
+                  <svg
+                    viewBox="0 0 120 70"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full pointer-events-none z-0"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="spark-cyan-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,50 C15,48 25,18 42,26 C58,34 72,10 90,22 C105,32 112,18 120,14 L120,70 L0,70 Z"
+                      fill="url(#spark-cyan-fill)"
+                    />
+                    <path
+                      d="M0,50 C15,48 25,18 42,26 C58,34 72,10 90,22 C105,32 112,18 120,14"
+                      fill="none"
+                      stroke="#22d3ee"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      style={{ filter: 'drop-shadow(0 0 6px currentColor)' }}
+                    />
+                  </svg>
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-0.5">
+                    <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">85%</p>
+                    <p className="text-[11px] font-medium text-slate-300/90 leading-tight">Aptitude Score</p>
                   </div>
                 </div>
-                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
-                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400">12/15</p>
-                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Problems Solved</p>
-                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-emerald-400" style={{ width: '80%' }} />
+
+                {/* 12/15 Coding Problems — Emerald (#34d399) */}
+                <div className="relative overflow-hidden rounded-xl bg-slate-900/60 border border-slate-600/40 px-3 pt-7 pb-3 min-h-[104px] flex flex-col items-center justify-end text-center text-[#34d399]">
+                  <svg
+                    viewBox="0 0 120 70"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full pointer-events-none z-0"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="spark-emerald-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#34d399" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,48 C18,44 30,22 48,28 C64,34 78,12 96,24 C108,32 114,16 120,10 L120,70 L0,70 Z"
+                      fill="url(#spark-emerald-fill)"
+                    />
+                    <path
+                      d="M0,48 C18,44 30,22 48,28 C64,34 78,12 96,24 C108,32 114,16 120,10"
+                      fill="none"
+                      stroke="#34d399"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      style={{ filter: 'drop-shadow(0 0 6px currentColor)' }}
+                    />
+                  </svg>
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-0.5">
+                    <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">12/15</p>
+                    <p className="text-[11px] font-medium text-slate-300/90 leading-tight">Coding Problems</p>
                   </div>
                 </div>
-                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
-                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-cyan-400">92</p>
-                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Resume Score</p>
-                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-cyan-400" style={{ width: '92%' }} />
+
+                {/* 92 Resume Score — Sky Cyan (#38bdf8) */}
+                <div className="relative overflow-hidden rounded-xl bg-slate-900/60 border border-slate-600/40 px-3 pt-7 pb-3 min-h-[104px] flex flex-col items-center justify-end text-center text-[#38bdf8]">
+                  <svg
+                    viewBox="0 0 120 70"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full pointer-events-none z-0"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="spark-sky-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,46 C20,40 32,26 52,18 C68,12 80,30 98,20 C110,14 115,12 120,8 L120,70 L0,70 Z"
+                      fill="url(#spark-sky-fill)"
+                    />
+                    <path
+                      d="M0,46 C20,40 32,26 52,18 C68,12 80,30 98,20 C110,14 115,12 120,8"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      style={{ filter: 'drop-shadow(0 0 6px currentColor)' }}
+                    />
+                  </svg>
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-0.5">
+                    <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">92</p>
+                    <p className="text-[11px] font-medium text-slate-300/90 leading-tight">Resume Score</p>
                   </div>
                 </div>
               </div>
 
               {/* Row 2: Module Cards */}
-              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
+              <div className="bg-slate-800/30 border border-slate-700/50 rounded-xl px-4 py-3 hover:border-cyan-400/30 transition-colors flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <BookOpen className="h-5 w-5 text-blue-400" />
                   <div className="text-left">
@@ -240,7 +322,7 @@ const Landing = () => {
                 <span className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md">Ready</span>
               </div>
 
-              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
+              <div className="bg-slate-800/30 border border-slate-700/50 rounded-xl px-4 py-3 hover:border-cyan-400/30 transition-colors flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Code className="h-5 w-5 text-emerald-400" />
                   <div className="text-left">
@@ -251,7 +333,7 @@ const Landing = () => {
                 <span className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md">Active</span>
               </div>
 
-              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
+              <div className="bg-slate-800/30 border border-slate-700/50 rounded-xl px-4 py-3 hover:border-cyan-400/30 transition-colors flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-cyan-400" />
                   <div className="text-left">
@@ -263,13 +345,13 @@ const Landing = () => {
               </div>
 
               {/* Row 3: Progress bar */}
-              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70">
+              <div className="bg-slate-800/30 border border-slate-700/50 rounded-xl px-4 py-3 hover:border-cyan-400/30 transition-colors">
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-slate-200">Placement Readiness</p>
                   <p className="text-xs font-extrabold text-emerald-400">72%</p>
                 </div>
                 <div className="w-full bg-slate-800/90 h-2 rounded-full overflow-hidden">
-                  <div className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 h-full rounded-full" style={{ width: '72%' }} />
+                  <div className="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full rounded-full" style={{ width: '72%' }} />
                 </div>
               </div>
             </div>
