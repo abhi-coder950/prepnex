@@ -87,6 +87,52 @@ const SidebarNav = ({ collapsed, onNavigate }) => (
   </nav>
 );
 
+const AVATAR_COLORS = [
+  'bg-blue-600',
+  'bg-emerald-600',
+  'bg-indigo-600',
+  'bg-teal-600',
+  'bg-rose-600',
+  'bg-amber-600',
+  'bg-sky-600',
+  'bg-violet-600',
+];
+
+const getAvatarColor = (seed = '') => {
+  const str = String(seed || 'U');
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+};
+
+const UserAvatar = ({ user }) => {
+  const [imgError, setImgError] = useState(false);
+  const photoUrl = user?.profilePhoto || user?.profilePic || user?.avatar || user?.picture;
+  const initial = (user?.name || user?.email || 'U').charAt(0).toUpperCase();
+  const bgClass = getAvatarColor(user?.email || user?.name || initial);
+
+  if (photoUrl && !imgError) {
+    return (
+      <img
+        src={photoUrl}
+        alt={user?.name || 'User'}
+        onError={() => setImgError(true)}
+        className="w-7 h-7 rounded-full object-cover border border-white/[0.14] shrink-0"
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`w-7 h-7 rounded-full ${bgClass} flex items-center justify-center text-[12px] font-semibold text-white shrink-0 ring-1 ring-white/15`}
+    >
+      {initial}
+    </div>
+  );
+};
+
 const Sidebar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -171,9 +217,7 @@ const Sidebar = () => {
               to="/profile"
               className="flex items-center gap-2.5 px-2 py-1.5 mb-1 rounded-md hover:bg-white/[0.04] transition-colors"
             >
-              <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-[11px] font-medium text-zinc-200 shrink-0">
-                {user?.name?.charAt(0).toUpperCase() || 'U'}
-              </div>
+              <UserAvatar user={user} />
               <div className="flex-1 min-w-0">
                 <p className="text-[12px] font-medium text-zinc-200 truncate leading-tight">
                   {user?.name || 'Student'}
@@ -243,9 +287,7 @@ const Sidebar = () => {
               <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
               <div className="p-3 border-t border-white/[0.06]">
                 <div className="flex items-center gap-2.5 px-2 py-1.5 mb-1.5">
-                  <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-[11px] font-medium text-zinc-200 shrink-0">
-                    {user?.name?.charAt(0).toUpperCase() || 'U'}
-                  </div>
+                  <UserAvatar user={user} />
                   <div className="flex-1 min-w-0">
                     <p className="text-[12px] font-medium text-zinc-200 truncate">{user?.name}</p>
                     <p className="text-[11px] text-zinc-500 truncate">{user?.email}</p>

@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
-import BackButton from '../components/BackButton';
 import {
   XAxis,
   YAxis,
@@ -283,6 +282,8 @@ const Dashboard = () => {
     fetchDashboardData();
   }, [apiUrl]);
 
+  const interviewTotal = stats.interviewReviewed + stats.interviewTopics;
+
   const metricCards = [
     {
       label: 'Profile',
@@ -295,7 +296,7 @@ const Dashboard = () => {
     {
       label: 'Aptitude',
       value: `${displayStats.aptitudeCount}`,
-      unit: 'tests',
+      unit: displayStats.aptitudeCount === 1 ? 'test' : 'tests',
       meta: `Average score ${displayStats.avgAptitude}%`,
       to: '/aptitude',
       icon: BookOpen,
@@ -318,8 +319,8 @@ const Dashboard = () => {
     },
     {
       label: 'Interview',
-      value: `${stats.interviewReviewed + stats.interviewTopics}`,
-      unit: 'items',
+      value: `${interviewTotal}`,
+      unit: interviewTotal === 1 ? 'item' : 'items',
       meta: `${stats.interviewReviewed} HR · ${stats.interviewTopics} topics`,
       to: '/interview',
       icon: MessageSquare,
@@ -327,7 +328,7 @@ const Dashboard = () => {
     {
       label: 'Placement Prep',
       value: '16',
-      unit: 'tracks',
+      unit: 16 === 1 ? 'track' : 'tracks',
       meta: 'Course-wise roadmaps',
       to: '/placement',
       icon: Target,
@@ -342,8 +343,7 @@ const Dashboard = () => {
         <Navbar title="Dashboard" />
 
         <main className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-6xl mx-auto">
-          <div className="flex items-center justify-between">
-            <BackButton fallbackTo="/" label="Back" />
+          <div className="flex items-center justify-end">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-xs font-medium text-zinc-300 tabular-nums">
               <Flame className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.85} />
               <span>{dailyStreak} day streak</span>
