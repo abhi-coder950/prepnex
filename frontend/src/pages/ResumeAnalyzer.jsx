@@ -98,7 +98,7 @@ const ResumeAnalyzer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="AI Resume Reviewer" />
@@ -124,7 +124,7 @@ const ResumeAnalyzer = () => {
                       accept=".pdf,.txt,.docx,.doc"
                       className="hidden"
                     />
-                    <Upload className="h-8 w-8 text-zinc-500 group-hover:text-blue-400 mb-3 transition-colors" />
+                    <Upload className="h-8 w-8 text-zinc-500 group-hover:text-sky-400 mb-3 transition-colors" />
                     <span className="text-xs font-semibold text-zinc-300">
                       {file ? file.name : 'Select Resume File'}
                     </span>
@@ -162,7 +162,7 @@ const ResumeAnalyzer = () => {
               {/* Upload History list */}
               <div className="glass-card p-6 rounded-xl space-y-4">
                 <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                  <History className="h-4.5 w-4.5 text-blue-400" />
+                  <History className="h-4.5 w-4.5 text-sky-400" />
                   Review History
                 </h3>
 
@@ -179,14 +179,14 @@ const ResumeAnalyzer = () => {
                         className="w-full text-left p-3 rounded-xl bg-[#0C0D10]/20 hover:bg-[#0C0D10] border border-white/[0.06] hover:border-white/[0.09] transition-all flex items-center justify-between gap-3 group"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-zinc-200 truncate group-hover:text-blue-300 transition-colors">
+                          <p className="text-xs font-semibold text-zinc-200 truncate group-hover:text-sky-300 transition-colors">
                             {h.fileName}
                           </p>
                           <p className="text-[9px] text-zinc-500 mt-0.5">
                             {new Date(h.analyzedAt).toLocaleDateString()}
                           </p>
                         </div>
-                        <span className="text-xs font-bold text-blue-400 shrink-0 bg-blue-500/10 px-2 py-0.5 rounded">
+                        <span className="text-xs font-bold text-sky-400 shrink-0 bg-blue-500/10 px-2 py-0.5 rounded">
                           {h.score}/100
                         </span>
                       </button>
@@ -206,7 +206,7 @@ const ResumeAnalyzer = () => {
                   {/* Rating Header info */}
                   <div className="glass-card p-8 rounded-xl border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="text-left space-y-2">
-                      <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">
+                      <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-sky-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">
                         AI Score Report
                       </div>
                       <h2 className="text-xl font-bold text-white tracking-tight">{analysis.fileName}</h2>
@@ -218,7 +218,7 @@ const ResumeAnalyzer = () => {
                     {/* Circular Score Rating Meter */}
                     <div className="relative w-24 h-24 flex items-center justify-center bg-[#0C0D10] border border-white/[0.06] rounded-xl shrink-0">
                       <div className="text-center">
-                        <span className="text-3xl font-extrabold text-blue-400">{analysis.score}</span>
+                        <span className="text-3xl font-extrabold text-sky-400">{analysis.score}</span>
                         <p className="text-[8px] text-zinc-400 uppercase tracking-wider font-bold mt-0.5">Score</p>
                       </div>
                     </div>
@@ -265,13 +265,13 @@ const ResumeAnalyzer = () => {
                     {/* Missing Skills tags */}
                     {analysis.missingSkills && analysis.missingSkills.length > 0 && (
                       <div className="space-y-2">
-                        <h4 className="font-bold text-xs text-blue-400 tracking-tight uppercase flex items-center gap-2">
+                        <h4 className="font-bold text-xs text-sky-400 tracking-tight uppercase flex items-center gap-2">
                           <ListTodo className="h-4.5 w-4.5" />
                           Recommended Placement Skills to Add
                         </h4>
                         <div className="flex flex-wrap gap-2 pt-1">
                           {analysis.missingSkills.map((sk, idx) => (
-                            <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1 rounded-xl uppercase">
+                            <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-sky-300 text-[10px] font-bold px-3 py-1 rounded-xl uppercase">
                               {sk}
                             </span>
                           ))}

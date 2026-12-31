@@ -40,7 +40,7 @@ const SubjectCoding = () => {
 
   if (!question) {
     return (
-      <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="h-12 w-12 text-zinc-600 mx-auto mb-3" />
           <h2 className="text-xl font-semibold text-zinc-300 mb-2">No problem selected</h2>
@@ -164,7 +164,7 @@ const SubjectCoding = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col h-screen">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex flex-col h-screen">
       {/* Top Bar */}
       <div className="h-12 shrink-0 border-b border-white/[0.06] bg-[#0C0D10]/20 px-6 flex items-center justify-between">
         <button onClick={() => navigate(-1)} className="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5">
@@ -233,7 +233,7 @@ const SubjectCoding = () => {
               <div className="space-y-2">
                 <button
                   onClick={() => setShowExplanation(!showExplanation)}
-                  className="flex items-center gap-2 text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                  className="flex items-center gap-2 text-xs text-sky-400 hover:text-sky-300 transition-colors"
                 >
                   <Info className="h-3.5 w-3.5" />
                   {showExplanation ? 'Hide Explanation' : 'Show Explanation'}
@@ -245,7 +245,7 @@ const SubjectCoding = () => {
                     className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]"
                   >
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      <span className="text-blue-400 font-semibold">Explanation: </span>
+                      <span className="text-sky-400 font-semibold">Explanation: </span>
                       {question.explanation}
                     </p>
                   </motion.div>
@@ -326,7 +326,7 @@ const SubjectCoding = () => {
                 <div className="space-y-3">
                   {isRunning ? (
                     <div className="flex items-center gap-2 text-zinc-400">
-                      <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
+                      <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
                       Running execution...
                     </div>
                   ) : runResult ? (
@@ -366,14 +366,14 @@ const SubjectCoding = () => {
                 <div className="space-y-3">
                   {isSubmitting ? (
                     <div className="flex items-center gap-2 text-zinc-400">
-                      <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
+                      <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
                       Evaluating solutions...
                     </div>
                   ) : submitResult ? (
                     <div className="space-y-4">
                       <div className="flex justify-between items-center bg-[#0C0D10] p-2.5 rounded-lg border border-white/[0.06]">
                         <span className="font-semibold">Submission Score:</span>
-                        <span className="font-bold text-blue-400 text-sm">
+                        <span className="font-bold text-sky-400 text-sm">
                           {submitResult.score}% passed ({submitResult.passedCount}/{submitResult.totalTestCases} cases)
                         </span>
                       </div>

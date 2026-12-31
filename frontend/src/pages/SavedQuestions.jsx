@@ -24,7 +24,7 @@ const SavedQuestions = () => {
   }, [bookmarks, filter]);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Saved Questions" />
@@ -79,7 +79,7 @@ const SavedQuestions = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 uppercase font-semibold">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-sky-300 border border-blue-500/20 uppercase font-semibold">
                             {item.type}
                           </span>
                           {item.source && (
@@ -105,7 +105,7 @@ const SavedQuestions = () => {
 
                     <button
                       onClick={() => setExpandedId(isOpen ? null : item._id)}
-                      className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                      className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1"
                     >
                       {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                       {isOpen ? 'Hide Answer' : 'Show Answer / Explanation'}
@@ -113,8 +113,8 @@ const SavedQuestions = () => {
 
                     {isOpen && (
                       <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs text-zinc-300 space-y-1.5 leading-relaxed">
-                        {item.answer && <p><span className="font-semibold text-blue-300">Answer: </span>{item.answer}</p>}
-                        {item.explanation && <p><span className="font-semibold text-blue-300">Explanation: </span>{item.explanation}</p>}
+                        {item.answer && <p><span className="font-semibold text-sky-300">Answer: </span>{item.answer}</p>}
+                        {item.explanation && <p><span className="font-semibold text-sky-300">Explanation: </span>{item.explanation}</p>}
                       </div>
                     )}
                   </div>

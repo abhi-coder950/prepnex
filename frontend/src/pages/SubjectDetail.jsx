@@ -268,10 +268,10 @@ const SubjectDetail = () => {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-xl font-semibold text-zinc-300 mb-2">Subject not found</h2>
-          <Link to="/hub" className="text-blue-400 text-sm hover:underline">Back to Course Library</Link>
+          <Link to="/hub" className="text-sky-400 text-sm hover:underline">Back to Course Library</Link>
         </div>
       </div>
     );
@@ -377,7 +377,7 @@ const SubjectDetail = () => {
               </div>
               <button
                 onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
-                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                className="text-xs text-sky-400 hover:text-sky-300 transition-colors"
               >
                 {isExpanded ? 'Hide Explanation' : 'Show Explanation'}
               </button>
@@ -394,7 +394,7 @@ const SubjectDetail = () => {
               >
                 <div className="mt-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
                   <p className="text-xs text-zinc-400 leading-relaxed">
-                    <span className="text-blue-400 font-semibold">Explanation: </span>
+                    <span className="text-sky-400 font-semibold">Explanation: </span>
                     {q.explanation}
                   </p>
                 </div>
@@ -434,7 +434,7 @@ const SubjectDetail = () => {
         </div>
         <button
           onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
-          className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+          className="text-xs text-sky-400 hover:text-sky-300 transition-colors"
         >
           {isExpanded ? 'Hide Answer' : 'Show Answer'}
         </button>
@@ -448,7 +448,7 @@ const SubjectDetail = () => {
             >
               <div className="mt-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  <span className="text-blue-400 font-semibold">Answer: </span>
+                  <span className="text-sky-400 font-semibold">Answer: </span>
                   {q.answer}
                 </p>
               </div>
@@ -472,7 +472,7 @@ const SubjectDetail = () => {
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25'
                       : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
@@ -504,7 +504,7 @@ const SubjectDetail = () => {
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25'
                       : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
@@ -575,7 +575,7 @@ const SubjectDetail = () => {
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25'
                       : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
@@ -631,7 +631,7 @@ const SubjectDetail = () => {
                   </div>
                   <button
                     onClick={() => navigate('/aptitude/quiz/quantitative')}
-                    className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all"
+                    className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sky-400 text-xs font-medium hover:bg-blue-500/15 transition-all"
                   >
                     Start Test
                   </button>
@@ -665,7 +665,7 @@ const SubjectDetail = () => {
                   </span>
                   <button
                     onClick={() => navigate('/coding/subject', { state: { question: q } })}
-                    className="ml-auto px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5"
+                    className="ml-auto px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sky-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5"
                   >
                     <Code className="h-3.5 w-3.5" /> Solve Now
                   </button>
@@ -681,7 +681,7 @@ const SubjectDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+    <div className="min-h-screen bg-transparent text-zinc-100">
       {/* Header */}
       <div className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -748,7 +748,7 @@ const SubjectDetail = () => {
                 <button
                   onClick={() => handleGenerateWithAI(activeTab)}
                   disabled={aiLoading}
-                  className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sky-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {aiLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                   {aiLoading ? 'Generating...' : 'Generate Fresh with AI'}

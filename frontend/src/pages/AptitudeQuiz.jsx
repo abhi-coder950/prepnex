@@ -182,7 +182,7 @@ const AptitudeQuiz = () => {
 
   if (!meta) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-4">
           <p className="text-sm text-zinc-300">Mock test category not found.</p>
           <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
@@ -193,7 +193,7 @@ const AptitudeQuiz = () => {
 
   if (loadingQuiz) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 rounded-xl bg-blue-600 animate-pulse mx-auto" />
           <p className="text-xs text-zinc-400">Loading {meta.title} Mock Test...</p>
@@ -204,7 +204,7 @@ const AptitudeQuiz = () => {
 
   if (quizError || questions.length === 0) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-4">
           <p className="text-sm text-zinc-300">{quizError || 'Unable to load quiz questions.'}</p>
           <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
@@ -217,7 +217,7 @@ const AptitudeQuiz = () => {
   const currentQuestion = questions[currentIdx];
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={`${meta.title} — Quiz`} />
@@ -240,7 +240,7 @@ const AptitudeQuiz = () => {
                     <ArrowLeft className="h-5 w-5" />
                   </Link>
                   <div>
-                    <span className="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1.5 rounded-lg uppercase">
+                    <span className="text-xs font-bold bg-blue-500/10 text-sky-400 px-3 py-1.5 rounded-lg uppercase">
                       {meta.title}
                     </span>
                   </div>
@@ -255,7 +255,7 @@ const AptitudeQuiz = () => {
                   <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${
                     timeLeft <= 60
                       ? 'text-red-400 bg-red-500/5 border-red-500/15'
-                      : 'text-blue-400 bg-white/[0.03] border-white/[0.08]'
+                      : 'text-sky-400 bg-white/[0.03] border-white/[0.08]'
                   }`}>
                     <Clock className="h-4 w-4" />
                     <span className="font-mono text-sm font-bold">{formatTime(timeLeft)}</span>
@@ -284,7 +284,7 @@ const AptitudeQuiz = () => {
                         isCurrent
                           ? 'bg-blue-600 text-white shadow-lg shadow-indigo-600/30'
                           : isAnswered
-                            ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                            ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25'
                             : 'bg-[#111216] text-zinc-500 border border-white/[0.06] hover:border-white/15'
                       }`}
                     >
@@ -299,7 +299,7 @@ const AptitudeQuiz = () => {
                 <div className="glass-card p-8 rounded-xl space-y-6">
                   <div className="flex items-start justify-between gap-4">
                     <p className="text-zinc-200 font-medium text-base leading-relaxed flex-1">
-                      <span className="text-blue-400 font-bold mr-2">Q{currentIdx + 1}.</span>
+                      <span className="text-sky-400 font-bold mr-2">Q{currentIdx + 1}.</span>
                       {currentQuestion.question}
                     </p>
                     <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border shrink-0 ${getDifficultyColor(currentQuestion.difficulty)}`}>
@@ -376,7 +376,7 @@ const AptitudeQuiz = () => {
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative">
                   <div className="text-left">
-                    <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md">
+                    <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-sky-400 px-2.5 py-1 rounded-md">
                       {result.isTimeout ? 'Time Up' : 'Test Completed'}
                     </span>
                     <h2 className="text-2xl font-bold text-white mt-3">{meta.title}</h2>
@@ -440,7 +440,7 @@ const AptitudeQuiz = () => {
               {/* Question Breakdown */}
               <div className="space-y-4">
                 <h3 className="font-bold text-white text-base flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-blue-400" />
+                  <BarChart3 className="h-5 w-5 text-sky-400" />
                   Question Breakdown
                 </h3>
 

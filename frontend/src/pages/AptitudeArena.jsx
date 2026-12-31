@@ -181,7 +181,7 @@ const AptitudeArena = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Aptitude Assessment Arena" />
@@ -205,7 +205,7 @@ const AptitudeArena = () => {
               {/* Quick Stats */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="glass-card px-5 py-4 rounded-2xl flex items-center gap-4">
-                  <div className="bg-blue-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-blue-400">
+                  <div className="bg-blue-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-sky-400">
                     <Hash className="h-5 w-5" />
                   </div>
                   <div>
@@ -286,14 +286,14 @@ const AptitudeArena = () => {
             <div className="space-y-6">
               <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-blue-500/20">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1.5 rounded-lg uppercase">
+                  <span className="text-xs font-bold bg-blue-500/10 text-sky-400 px-3 py-1.5 rounded-lg uppercase">
                     {category}
                   </span>
                   <span className="text-xs text-zinc-400 font-semibold">
                     Question {currentIdx + 1} of {questions.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-blue-400 bg-white/[0.03] px-4 py-2 rounded-xl border border-white/[0.08]">
+                <div className="flex items-center gap-2 text-sky-400 bg-white/[0.03] px-4 py-2 rounded-xl border border-white/[0.08]">
                   <Clock className="h-4 w-4" />
                   <span className="font-mono text-sm font-bold">{formatTime(timeLeft)}</span>
                 </div>
@@ -372,7 +372,7 @@ const AptitudeArena = () => {
                 <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none" />
 
                 <div className="text-left">
-                  <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md">
+                  <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-sky-400 px-2.5 py-1 rounded-md">
                     Test Completed
                   </span>
                   <h2 className="text-2xl font-bold text-white mt-3">{result.category}</h2>
@@ -383,7 +383,7 @@ const AptitudeArena = () => {
 
                 <div className="flex items-center gap-4 bg-[#0C0D10] border border-white/[0.06] p-4 rounded-2xl shrink-0">
                   <div className="text-center">
-                    <span className="text-4xl font-extrabold text-blue-400">{result.score}%</span>
+                    <span className="text-4xl font-extrabold text-sky-400">{result.score}%</span>
                     <p className="text-[9px] text-zinc-400 uppercase tracking-wider font-bold mt-1">Final Score</p>
                   </div>
                 </div>

@@ -335,7 +335,7 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
 
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
@@ -354,7 +354,10 @@ const Dashboard = () => {
           <section className="bg-[#111216] border border-white/[0.08] rounded-xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="min-w-0">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-zinc-50">
-                Welcome back, {user?.name?.split(' ')[0] || 'Student'}
+                Welcome back,{' '}
+                <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+                  {user?.name?.split(' ')[0] || 'Student'}
+                </span>
               </h2>
               <p className="text-sm text-zinc-400 mt-1 max-w-lg">
                 Your live placement readiness summary across aptitude, coding, resume review, and interviews.
@@ -424,7 +427,7 @@ const Dashboard = () => {
 
                   <div className="mt-3">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-semibold tracking-[-0.02em] text-zinc-50 tabular-nums leading-none">
+                      <span className="text-2xl font-semibold tracking-[-0.02em] text-sky-300 tabular-nums leading-none">
                         {card.value}
                       </span>
                       {card.unit && (
@@ -561,7 +564,7 @@ const Dashboard = () => {
                   className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0E0F12] hover:bg-[#14171E] border border-white/[0.07] hover:border-blue-500/25 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="h-4 w-4 text-zinc-400 group-hover:text-blue-400 transition-colors shrink-0" strokeWidth={1.75} />
+                    <Icon className="h-4 w-4 text-zinc-400 group-hover:text-sky-400 transition-colors shrink-0" strokeWidth={1.75} />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-zinc-200 truncate">{item.label}</p>
                       <p className="text-[11px] text-zinc-500 truncate">{item.desc}</p>

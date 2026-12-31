@@ -67,11 +67,11 @@ const SidebarNav = ({ collapsed, onNavigate }) => (
                 {({ isActive }) => (
                   <>
                     {isActive && !collapsed && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-blue-400" />
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-sky-400" />
                     )}
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        isActive ? 'text-blue-400' : 'text-zinc-500'
+                        isActive ? 'text-sky-400' : 'text-zinc-500'
                       }`}
                       strokeWidth={1.75}
                     />

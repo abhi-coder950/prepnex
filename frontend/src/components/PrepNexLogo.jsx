@@ -40,19 +40,13 @@ export const PrepNexMark = ({ className = 'w-6 h-6 rounded-[6px]', svgClassName 
   >
     <svg viewBox="0 0 24 24" fill="none" className={svgClassName}>
       <path
-        d="M6.5 18.5V7C6.5 6.17 7.17 5.5 8 5.5H13.6C16.05 5.5 18 7.35 18 9.65C18 11.95 16.05 13.8 13.6 13.8H9.5"
-        stroke="white"
-        strokeWidth="2.1"
+        d="M7.5 18V6.5H13.4C15.95 6.5 17.75 8.12 17.75 10.35C17.75 12.58 15.95 14.2 13.4 14.2H7.5"
+        stroke="#FFFFFF"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M12.5 18.5L18.2 12.8M18.2 12.8H14.8M18.2 12.8V16.2"
-        stroke="#7DD3FC"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <circle cx="16.25" cy="17.5" r="1.65" fill="#7DD3FC" />
     </svg>
   </div>
 );

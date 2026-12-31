@@ -6,9 +6,9 @@ import { COURSES } from '../data/courseData';
 import BackButton from '../components/BackButton';
 
 const colorMap = {
-  indigo: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400', hover: 'hover:border-blue-500/30' },
+  indigo: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-sky-400', hover: 'hover:border-blue-500/30' },
   violet: { bg: 'bg-white/[0.04]', border: 'border-white/[0.08]', text: 'text-zinc-300', hover: 'hover:border-violet-500/40' },
-  blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400', hover: 'hover:border-blue-500/40' },
+  blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-sky-400', hover: 'hover:border-blue-500/40' },
   cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', text: 'text-cyan-400', hover: 'hover:border-cyan-500/40' },
   emerald: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400', hover: 'hover:border-emerald-500/40' },
   orange: { bg: 'bg-orange-500/10', border: 'border-orange-500/20', text: 'text-orange-400', hover: 'hover:border-orange-500/40' },
@@ -56,7 +56,7 @@ const PrepNexHub = () => {
   }, [searchQuery, selectedFilter]);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+    <div className="min-h-screen bg-transparent text-zinc-100">
       {/* Header */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-transparent" />
@@ -70,8 +70,8 @@ const PrepNexHub = () => {
             className="text-center mb-8"
           >
             <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-full mb-4">
-              <Sparkles className="h-4 w-4 text-blue-400" />
-              <span className="text-blue-300 text-xs font-semibold">Course Library</span>
+              <Sparkles className="h-4 w-4 text-sky-400" />
+              <span className="text-sky-300 text-xs font-semibold">Course Library</span>
             </div>
               <h1 className="text-3xl sm:text-4xl font-bold mb-3">
               <span className="text-zinc-50">Course Library</span>
@@ -89,10 +89,10 @@ const PrepNexHub = () => {
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-                  <Building2 className="h-5 w-5 text-blue-400" />
+                  <Building2 className="h-5 w-5 text-sky-400" />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
+                  <h3 className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
                     Company-Specific Prep Packs
                   </h3>
                   <p className="text-xs text-zinc-400">
@@ -100,7 +100,7 @@ const PrepNexHub = () => {
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-blue-400 flex items-center gap-1 shrink-0">
+              <span className="text-xs font-semibold text-sky-400 flex items-center gap-1 shrink-0">
                 Explore Packs <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -138,7 +138,7 @@ const PrepNexHub = () => {
                 onClick={() => setSelectedFilter(filter.id)}
                 className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
                   selectedFilter === filter.id
-                    ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                    ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25'
                     : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                 }`}
               >
@@ -178,7 +178,7 @@ const PrepNexHub = () => {
                       {course.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-blue-300 transition-colors">
+                      <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-sky-300 transition-colors">
                         {course.shortName}
                       </h3>
                       <p className="text-[11px] text-zinc-500 line-clamp-1">{course.name}</p>

@@ -141,7 +141,7 @@ export default function TopicPage() {
 
   if (!course || !topic) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex">
         <Sidebar />
         <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
           <Navbar title="Topic Not Found" />
@@ -225,7 +225,7 @@ export default function TopicPage() {
   const isCoding = filteredQuestions[currentQ]?.isCoding;
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={meta.title} />
@@ -314,7 +314,7 @@ export default function TopicPage() {
                         let optClass = 'bg-white/5 border-white/[0.09] hover:border-indigo-500/50 hover:bg-white/[0.03]';
                         if (showAnswer && isCorrect) optClass = 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
                         else if (showAnswer && isSelected && !isCorrect) optClass = 'bg-red-500/10 border-red-500/30 text-red-300';
-                        else if (isSelected) optClass = 'bg-blue-500/10 border-blue-500/25 text-blue-300';
+                        else if (isSelected) optClass = 'bg-blue-500/10 border-blue-500/25 text-sky-300';
 
                         return (
                           <button key={i} onClick={() => handleAnswer(opt)} disabled={showAnswer}
@@ -353,9 +353,9 @@ export default function TopicPage() {
                   {showAnswer && filteredQuestions[currentQ]?.explanation && (
                     <div className="mt-6 p-4 rounded-xl bg-white/[0.03] border border-blue-500/20">
                       <div className="flex items-start gap-2">
-                        <Lightbulb className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                        <Lightbulb className="w-4 h-4 text-sky-400 mt-0.5 shrink-0" />
                         <div>
-                          <p className="text-xs font-bold text-blue-300 mb-1">Explanation</p>
+                          <p className="text-xs font-bold text-sky-300 mb-1">Explanation</p>
                           <p className="text-sm text-zinc-300 leading-relaxed">{filteredQuestions[currentQ].explanation}</p>
                         </div>
                       </div>
@@ -385,13 +385,13 @@ export default function TopicPage() {
           {activeTab === 'practice' && practiceComplete && (
             <div className="glass-card rounded-2xl border border-white/[0.06] p-8 text-center">
               <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-6">
-                <Trophy className="h-8 w-8 text-blue-400" />
+                <Trophy className="h-8 w-8 text-sky-400" />
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">Practice Complete!</h2>
               <p className="text-zinc-400 mb-6">You answered {score} out of {attempted} questions correctly.</p>
               <div className="flex items-center justify-center gap-4">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-blue-400">{attempted > 0 ? Math.round((score / attempted) * 100) : 0}%</p>
+                  <p className="text-3xl font-bold text-sky-400">{attempted > 0 ? Math.round((score / attempted) * 100) : 0}%</p>
                   <p className="text-xs text-zinc-500">Accuracy</p>
                 </div>
                 <div className="w-px h-12 bg-white/10"></div>
@@ -516,7 +516,7 @@ export default function TopicPage() {
             <div className="space-y-4">
               <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                 <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-blue-400" /> Learning Resources
+                  <BookOpen className="w-5 h-5 text-sky-400" /> Learning Resources
                 </h3>
                 <div className="space-y-3">
                   <button onClick={() => setActiveTab('practice')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all group text-left">
@@ -540,14 +540,14 @@ export default function TopicPage() {
                     <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-amber-400 shrink-0" />
                   </button>
                   <button onClick={() => navigate('/aptitude')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/15 transition-all group text-left">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-blue-500/15 text-blue-300 border-blue-500/25">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-blue-500/15 text-sky-300 border-blue-500/25">
                       <Brain className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-white group-hover:text-blue-300 truncate">Aptitude & Reasoning Arena</p>
-                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-blue-500/15 text-blue-300 border-blue-500/25">article</span>
+                      <p className="text-sm font-medium text-white group-hover:text-sky-300 truncate">Aptitude & Reasoning Arena</p>
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-blue-500/15 text-sky-300 border-blue-500/25">article</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-blue-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-sky-400 shrink-0" />
                   </button>
                   <button onClick={() => navigate('/interview')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all group text-left">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-pink-500/20 text-pink-300 border-pink-500/30">
@@ -574,11 +574,11 @@ export default function TopicPage() {
 
               <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                 <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-blue-400" /> Your Progress
+                  <BarChart3 className="w-5 h-5 text-sky-400" /> Your Progress
                 </h3>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="text-center p-4 rounded-xl bg-white/5">
-                    <p className="text-2xl font-bold text-blue-400">{attempted}</p>
+                    <p className="text-2xl font-bold text-sky-400">{attempted}</p>
                     <p className="text-xs text-zinc-500 mt-1">Questions Attempted</p>
                   </div>
                   <div className="text-center p-4 rounded-xl bg-white/5">

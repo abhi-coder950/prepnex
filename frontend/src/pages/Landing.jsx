@@ -425,9 +425,12 @@ const Landing = () => {
       {/* Capabilities Grid */}
       <section id="features" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
         <div className="max-w-xl mb-12">
-          <p className="text-xs font-medium text-blue-400 mb-2">Platform</p>
+          <p className="text-xs font-medium text-sky-400 mb-2">Platform</p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-zinc-50">
-            Everything required to clear placement rounds.
+            Everything required to clear{' '}
+            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+              placement rounds.
+            </span>
           </h2>
           <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
             Built as a single cohesive environment so you stop jumping between disconnected
@@ -469,7 +472,7 @@ const Landing = () => {
             { value: 'Voice', label: 'STAR interview evaluation' },
           ].map((stat) => (
             <div key={stat.label}>
-              <p className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-zinc-50 tabular-nums">
+              <p className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] bg-gradient-to-r from-zinc-50 to-sky-300 bg-clip-text text-transparent tabular-nums">
                 {stat.value}
               </p>
               <p className="text-xs text-zinc-500 mt-1">{stat.label}</p>
@@ -481,9 +484,12 @@ const Landing = () => {
       {/* How It Works */}
       <section id="workflow" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
         <div className="max-w-xl mb-12">
-          <p className="text-xs font-medium text-blue-400 mb-2">Workflow</p>
+          <p className="text-xs font-medium text-sky-400 mb-2">Workflow</p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-zinc-50">
-            Structured from day one to offer letter.
+            Structured from day one to{' '}
+            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+              offer letter.
+            </span>
           </h2>
         </div>
 
@@ -544,7 +550,10 @@ const Landing = () => {
       <section className="border-t border-white/[0.06] bg-[#0B0C0F]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-zinc-50">
-            Start preparing with clarity.
+            Start preparing{' '}
+            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+              with clarity.
+            </span>
           </h2>
           <p className="mt-3 text-sm text-zinc-400 max-w-md mx-auto">
             Create a free student account and unlock aptitude drills, coding practice,

@@ -347,7 +347,7 @@ const CodingArena = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden flex flex-col h-screen">
         <Navbar title="Interactive Coding Practice" />
@@ -362,7 +362,7 @@ const CodingArena = () => {
                   <p className="text-xs text-zinc-400 mt-1">
                     Practice placement coding challenges. Get immediate evaluation.
                     {dataSource === 'local' && (
-                      <span className="ml-2 text-blue-400 font-semibold">(Offline — {questions.length} problems)</span>
+                      <span className="ml-2 text-sky-400 font-semibold">(Offline — {questions.length} problems)</span>
                     )}
                   </p>
                 </div>
@@ -395,7 +395,7 @@ const CodingArena = () => {
                     <button
                       key={d}
                       onClick={() => setFilterDifficulty(d)}
-                      className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase transition-colors ${filterDifficulty === d ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25' : 'text-zinc-500 hover:text-zinc-300'}`}
+                      className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase transition-colors ${filterDifficulty === d ? 'bg-blue-500/15 text-sky-300 border border-blue-500/25' : 'text-zinc-500 hover:text-zinc-300'}`}
                     >
                       {d === 'All' ? 'All' : d}
                     </button>
@@ -440,7 +440,7 @@ const CodingArena = () => {
                         onClick={() => selectQuestion(q._id)}
                         className="w-full bg-[#111216] hover:bg-slate-800/80 border border-white/[0.06] py-2 mt-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 group transition-all"
                       >
-                        <Code className="h-4 w-4 text-blue-400" />
+                        <Code className="h-4 w-4 text-sky-400" />
                         Solve Challenge
                       </button>
                     </div>
@@ -615,7 +615,7 @@ const CodingArena = () => {
                       <div className="space-y-3">
                         {isRunning ? (
                           <div className="flex items-center gap-2 text-zinc-400">
-                            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
+                            <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
                             Running execution...
                           </div>
                         ) : runResult ? (
@@ -655,14 +655,14 @@ const CodingArena = () => {
                       <div className="space-y-3">
                         {isSubmitting ? (
                           <div className="flex items-center gap-2 text-zinc-400">
-                            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
+                            <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
                             Evaluating solutions...
                           </div>
                         ) : submitResult ? (
                           <div className="space-y-4">
                             <div className="flex justify-between items-center bg-[#0C0D10] p-2.5 rounded-lg border border-white/[0.06]">
                               <span className="font-semibold">Submission Score:</span>
-                              <span className="font-bold text-blue-400 text-sm">
+                              <span className="font-bold text-sky-400 text-sm">
                                 {submitResult.score}% passed ({submitResult.passedCount}/{submitResult.totalTestCases} cases)
                               </span>
                             </div>

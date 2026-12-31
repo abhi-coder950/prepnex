@@ -9,7 +9,7 @@ import courseRoadmaps from '../data/courseRoadmaps';
 const categories = ['All', 'Engineering', 'Computer', 'Commerce', 'Management', 'Science', 'Arts', 'ITI', 'Other'];
 
 const categoryColors = {
-  Engineering: 'bg-blue-500/15 text-blue-300 border-blue-500/25',
+  Engineering: 'bg-blue-500/15 text-sky-300 border-blue-500/25',
   Computer: 'bg-purple-500/20 text-zinc-200 border-purple-500/30',
   Commerce: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
   Management: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
@@ -51,7 +51,7 @@ export default function PlacementPrep() {
     course.topics?.reduce((sum, t) => sum + (t.estimatedHours || 0), 0) || 0;
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Placement Preparation" />
@@ -122,7 +122,7 @@ export default function PlacementPrep() {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">
+                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
                     {course.name}
                   </h3>
 
@@ -146,7 +146,7 @@ export default function PlacementPrep() {
                       e.stopPropagation();
                       navigate(`/placement/course/${course.id}`);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-blue-500/10 text-blue-300 font-medium text-sm hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 border border-blue-500/20 hover:border-indigo-500/50"
+                    className="w-full py-2.5 rounded-xl bg-blue-500/10 text-sky-300 font-medium text-sm hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 border border-blue-500/20 hover:border-indigo-500/50"
                   >
                     Start Preparing
                     <ChevronRight className="w-4 h-4" />

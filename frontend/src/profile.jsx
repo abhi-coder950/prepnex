@@ -154,7 +154,7 @@ const SearchableDropdown = ({ label, icon: Icon, value, onChange, options, place
               <button
                 key={opt}
                 onMouseDown={(e) => { e.preventDefault(); handleSelect(opt); }}
-                className={`w-full text-left px-4 py-2 text-xs transition-colors ${opt === value ? 'bg-blue-500/15 text-blue-300' : 'text-zinc-300 hover:bg-blue-500/10 hover:text-blue-300'}`}
+                className={`w-full text-left px-4 py-2 text-xs transition-colors ${opt === value ? 'bg-blue-500/15 text-sky-300' : 'text-zinc-300 hover:bg-blue-500/10 hover:text-sky-300'}`}
               >
                 {opt}
               </button>
@@ -243,9 +243,9 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex items-center justify-center">
         <div className="flex items-center gap-3 text-zinc-400">
-          <Loader2 className="h-6 w-6 animate-spin text-blue-400" />
+          <Loader2 className="h-6 w-6 animate-spin text-sky-400" />
           <span className="text-sm font-medium">Loading profile...</span>
         </div>
       </div>
@@ -254,9 +254,9 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex items-center justify-center">
         <div className="glass-card p-10 rounded-xl text-center max-w-sm mx-auto space-y-5">
-          <div className="bg-blue-500/10 w-16 h-16 rounded-2xl flex items-center justify-center text-blue-400 mx-auto">
+          <div className="bg-blue-500/10 w-16 h-16 rounded-2xl flex items-center justify-center text-sky-400 mx-auto">
             <User className="h-8 w-8" />
           </div>
           <h2 className="text-xl font-bold text-white">Not Logged In</h2>
@@ -594,7 +594,7 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="My Profile" />
@@ -642,7 +642,7 @@ const Profile = () => {
                   <Mail className="h-3.5 w-3.5" /> {user.email}
                 </p>
                 <div className="flex items-center gap-2 mt-3 justify-center sm:justify-start flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
+                  <span className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-sky-300 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
                     <ShieldCheck className="h-3 w-3" /> {user.role || 'Student'}
                   </span>
                   {form.academicDetails.course && (
@@ -664,7 +664,7 @@ const Profile = () => {
                     </button>
                   </div>
                 ) : (
-                  <button onClick={handleEnterEditMode} className="px-4 py-2 text-xs font-semibold text-blue-300 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:bg-blue-500/15 transition-colors flex items-center gap-1.5">
+                  <button onClick={handleEnterEditMode} className="px-4 py-2 text-xs font-semibold text-sky-300 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:bg-blue-500/15 transition-colors flex items-center gap-1.5">
                     <Edit3 className="h-3.5 w-3.5" /> Edit Profile
                   </button>
                 )}
@@ -702,7 +702,7 @@ const Profile = () => {
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <User className="h-4 w-4 text-blue-400" /> Personal Information
+              <User className="h-4 w-4 text-sky-400" /> Personal Information
             </h3>
             <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
@@ -765,7 +765,7 @@ const Profile = () => {
                     { label: 'University', icon: GraduationCap, value: form.university || '—' },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3 bg-[#0C0D10]/20 px-4 py-3 rounded-xl border border-white/[0.06]">
-                      <item.icon className="h-4 w-4 text-blue-400 shrink-0" />
+                      <item.icon className="h-4 w-4 text-sky-400 shrink-0" />
                       <div>
                         <p className="text-[10px] text-zinc-400 uppercase font-bold">{item.label}</p>
                         <p className="text-xs font-semibold text-white">{item.value}</p>
@@ -775,12 +775,12 @@ const Profile = () => {
                   {(form.linkedinUrl || form.githubUrl) && (
                     <div className="flex items-center gap-4 col-span-full">
                       {form.linkedinUrl && (
-                        <a href={form.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                        <a href={form.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 transition-colors">
                           <Linkedin className="h-4 w-4" /> LinkedIn
                         </a>
                       )}
                       {form.githubUrl && (
-                        <a href={form.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                        <a href={form.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 transition-colors">
                           <Github className="h-4 w-4" /> GitHub
                         </a>
                       )}
@@ -794,7 +794,7 @@ const Profile = () => {
           {/* Bio */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <FileText className="h-4 w-4 text-blue-400" /> Bio
+              <FileText className="h-4 w-4 text-sky-400" /> Bio
             </h3>
             <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
@@ -814,7 +814,7 @@ const Profile = () => {
           {/* Academic Details */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-blue-400" /> Academic Details
+              <GraduationCap className="h-4 w-4 text-sky-400" /> Academic Details
             </h3>
             {editMode ? (
               <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
@@ -858,16 +858,16 @@ const Profile = () => {
           {/* Skills */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <Code className="h-4 w-4 text-blue-400" /> Technical Skills
+              <Code className="h-4 w-4 text-sky-400" /> Technical Skills
             </h3>
             <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
                 <div className="space-y-3">
                   <div className="flex flex-wrap gap-2">
                     {form.skills.map((skill, idx) => (
-                      <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase flex items-center gap-1.5">
+                      <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-sky-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase flex items-center gap-1.5">
                         {skill}
-                        <button onClick={() => removeSkill(skill)} className="text-blue-400 hover:text-red-400 transition-colors">
+                        <button onClick={() => removeSkill(skill)} className="text-sky-400 hover:text-red-400 transition-colors">
                           <X className="h-3 w-3" />
                         </button>
                       </span>
@@ -882,14 +882,14 @@ const Profile = () => {
                         placeholder="Type a skill and press Enter..."
                         className="flex-1 bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2 px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30"
                       />
-                      <button onClick={() => addSkill(skillInput)} className="px-4 py-2 bg-blue-500/15 border border-blue-500/25 text-blue-300 rounded-xl text-xs font-semibold hover:bg-blue-500/30 transition-colors flex items-center gap-1">
+                      <button onClick={() => addSkill(skillInput)} className="px-4 py-2 bg-blue-500/15 border border-blue-500/25 text-sky-300 rounded-xl text-xs font-semibold hover:bg-blue-500/30 transition-colors flex items-center gap-1">
                         <Plus className="h-3.5 w-3.5" /> Add
                       </button>
                     </div>
                     {showSkillDropdown && filteredSkills.length > 0 && (
                       <div className="absolute z-20 mt-1 w-full bg-[#111216] border border-white/[0.09] rounded-xl max-h-48 overflow-y-auto shadow-xl">
                         {filteredSkills.slice(0, 10).map(skill => (
-                          <button key={skill} onClick={() => addSkill(skill)} className="w-full text-left px-4 py-2 text-xs text-zinc-300 hover:bg-blue-500/10 hover:text-blue-300 transition-colors">
+                          <button key={skill} onClick={() => addSkill(skill)} className="w-full text-left px-4 py-2 text-xs text-zinc-300 hover:bg-blue-500/10 hover:text-sky-300 transition-colors">
                             {skill}
                           </button>
                         ))}
@@ -900,7 +900,7 @@ const Profile = () => {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {form.skills.length > 0 ? form.skills.map((skill, idx) => (
-                    <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase">
+                    <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-sky-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase">
                       {skill}
                     </span>
                   )) : <p className="text-xs text-zinc-500">No skills added yet.</p>}
@@ -997,16 +997,16 @@ const Profile = () => {
           {/* Progress Summary */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-blue-400" /> Preparation Progress
+              <BarChart3 className="h-4 w-4 text-sky-400" /> Preparation Progress
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-card p-5 rounded-2xl text-left">
-                <div className="bg-blue-500/10 border border-blue-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-blue-400 mb-3">
+                <div className="bg-blue-500/10 border border-blue-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-sky-400 mb-3">
                   <BookOpen className="h-4 w-4" />
                 </div>
                 <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">Aptitude Tests</p>
                 <p className="text-sm font-semibold text-white">Start practicing</p>
-                <Link to="/aptitude" className="text-[10px] text-blue-400 font-semibold mt-1 inline-block hover:underline">Go to Aptitude Arena →</Link>
+                <Link to="/aptitude" className="text-[10px] text-sky-400 font-semibold mt-1 inline-block hover:underline">Go to Aptitude Arena →</Link>
               </div>
               <div className="glass-card p-5 rounded-2xl text-left">
                 <div className="bg-white/[0.04] border border-white/[0.08] w-9 h-9 rounded-lg flex items-center justify-center text-zinc-300 mb-3">

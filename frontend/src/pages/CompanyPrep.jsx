@@ -176,7 +176,7 @@ const CompanyPrep = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Company-Specific Prep Packs" />
@@ -187,7 +187,7 @@ const CompanyPrep = () => {
           <div className="glass-card rounded-2xl border border-white/[0.06] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-                <Building2 className="h-5 w-5 text-blue-400" />
+                <Building2 className="h-5 w-5 text-sky-400" />
               </div>
               <div>
                 <h1 className="text-lg font-bold text-white">Company-Specific Prep Packs</h1>
@@ -199,7 +199,7 @@ const CompanyPrep = () => {
             <button
               onClick={handleGenerate}
               disabled={aiLoading}
-              className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
+              className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sky-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
             >
               {aiLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
               {aiLoading ? 'Generating...' : 'Generate Fresh with AI'}
@@ -242,7 +242,7 @@ const CompanyPrep = () => {
               >
                 <span>{c.name}</span>
                 {!c.hasLocalPack && (
-                  <Sparkles className="h-3 w-3 text-blue-400/80" />
+                  <Sparkles className="h-3 w-3 text-sky-400/80" />
                 )}
               </button>
             ))}
@@ -251,7 +251,7 @@ const CompanyPrep = () => {
               <button
                 type="button"
                 onClick={() => handleGenerateFullPack(searchQuery.trim())}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/25 flex items-center gap-2"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-500/10 border border-blue-500/25 text-sky-300 hover:bg-blue-500/25 flex items-center gap-2"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Generate AI Prep Pack for &ldquo;{searchQuery.trim()}&rdquo;
@@ -294,7 +294,7 @@ const CompanyPrep = () => {
 
           {aiLoading && aptitudeList.length === 0 && codingList.length === 0 && interviewList.length === 0 && (
             <div className="glass-card rounded-2xl border border-white/[0.06] p-12 text-center space-y-3">
-              <Loader2 className="h-8 w-8 animate-spin text-blue-400 mx-auto" />
+              <Loader2 className="h-8 w-8 animate-spin text-sky-400 mx-auto" />
               <p className="text-sm text-zinc-200 font-medium">Generating {selectedCompany.name} Prep Pack with Gemini AI...</p>
               <p className="text-xs text-zinc-500">Creating fresh Aptitude, Coding, and Interview questions.</p>
             </div>
@@ -379,7 +379,7 @@ const CompanyPrep = () => {
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-sm font-semibold text-white">{q.title}</h3>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">{q.difficulty}</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-sky-300 border border-blue-500/20">{q.difficulty}</span>
                         <BookmarkButton
                           active={isBookmarked(itemKey)}
                           onClick={() => toggleBookmark({
@@ -401,7 +401,7 @@ const CompanyPrep = () => {
                         <div><span className="text-zinc-500">Output: </span>{q.sampleOutput}</div>
                       </div>
                     )}
-                    {q.explanation && <p className="text-xs text-blue-300/90"><span className="font-semibold">Approach: </span>{q.explanation}</p>}
+                    {q.explanation && <p className="text-xs text-sky-300/90"><span className="font-semibold">Approach: </span>{q.explanation}</p>}
                   </div>
                 );
               })}

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 const categoryColors = {
-  Engineering: 'bg-blue-500/15 text-blue-300 border-blue-500/25',
+  Engineering: 'bg-blue-500/15 text-sky-300 border-blue-500/25',
   Computer: 'bg-purple-500/20 text-zinc-200 border-purple-500/30',
   Commerce: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
   Management: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
@@ -179,7 +179,7 @@ export default function CoursePrep() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+      <div className="min-h-screen bg-transparent text-zinc-100 flex">
         <Sidebar />
         <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
           <Navbar title="Course Not Found" />
@@ -207,7 +207,7 @@ export default function CoursePrep() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex">
       <Sidebar />
       <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={course.name || 'Course Prep'} />
@@ -245,10 +245,10 @@ export default function CoursePrep() {
           <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Target className="h-4 w-4 text-blue-400" />
+                <Target className="h-4 w-4 text-sky-400" />
                 Course Progress
               </h3>
-              <span className="text-sm font-semibold text-blue-300">
+              <span className="text-sm font-semibold text-sky-300">
                 {completedTopics.length}/{course.topics?.length || 0} completed
               </span>
             </div>
@@ -263,7 +263,7 @@ export default function CoursePrep() {
 
           <section className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-blue-400" />
+              <BookOpen className="h-4 w-4 text-sky-400" />
               Course Topics
             </h3>
 
@@ -290,7 +290,7 @@ export default function CoursePrep() {
                           {isCompleted ? (
                             <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                           ) : (
-                            <Circle className="h-5 w-5 text-zinc-600 hover:text-blue-400 transition-colors" />
+                            <Circle className="h-5 w-5 text-zinc-600 hover:text-sky-400 transition-colors" />
                           )}
                         </button>
 
@@ -321,7 +321,7 @@ export default function CoursePrep() {
                               </div>
                               <button
                                 onClick={() => navigate(`/placement/course/${courseId}/topic/${topic.id}`)}
-                                className="shrink-0 px-4 py-2 rounded-xl bg-blue-500/10 text-blue-300 font-medium text-xs hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center gap-1.5 border border-blue-500/20 hover:border-indigo-500/50"
+                                className="shrink-0 px-4 py-2 rounded-xl bg-blue-500/10 text-sky-300 font-medium text-xs hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center gap-1.5 border border-blue-500/20 hover:border-indigo-500/50"
                               >
                                 Practice
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export default function CoursePrep() {
 
           <section className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-blue-400" />
+              <BarChart3 className="h-4 w-4 text-sky-400" />
               Quick Actions
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -354,10 +354,10 @@ export default function CoursePrep() {
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center shadow-lg mb-3`}>
                       <ActionIcon className="h-6 w-6 text-white" />
                     </div>
-                    <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
+                    <h4 className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors">
                       {action.label}
                     </h4>
-                    <div className="flex items-center gap-1 text-xs text-zinc-500 mt-1 group-hover:text-blue-400 transition-colors">
+                    <div className="flex items-center gap-1 text-xs text-zinc-500 mt-1 group-hover:text-sky-400 transition-colors">
                       Go to section
                       <ChevronRight className="h-3 w-3" />
                     </div>
