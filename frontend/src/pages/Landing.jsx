@@ -180,9 +180,9 @@ const Landing = () => {
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-24">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-xs font-medium tracking-wider uppercase text-slate-400 mb-4">
+            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 rounded-full border border-white/[0.09] bg-white/[0.03] text-xs font-medium text-slate-300">
               Placement Preparation OS
-            </p>
+            </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.04em] leading-[1.06] text-zinc-50">
               The focused workspace for{' '}
