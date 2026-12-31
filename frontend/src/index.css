@@ -52,7 +52,7 @@
   }
 
   .saas-card-hover:hover {
-    @apply bg-[#14161B] border-white/[0.14];
+    @apply bg-[#14161B] border-blue-500/25;
   }
 
   .saas-input {

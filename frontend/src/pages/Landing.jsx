@@ -174,7 +174,7 @@ const Landing = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 65% 45% at 50% 0%, rgba(59, 130, 246, 0.08), transparent 70%)',
+              'radial-gradient(ellipse 60% 42% at 50% 6%, rgba(56, 189, 248, 0.11), rgba(99, 102, 241, 0.06) 45%, transparent 72%), radial-gradient(ellipse 55% 38% at 50% 68%, rgba(59, 130, 246, 0.09), rgba(16, 185, 129, 0.04) 55%, transparent 78%)',
           }}
         />
 
@@ -218,7 +218,7 @@ const Landing = () => {
                 'AI Doubt Solver',
               ].map((item) => (
                 <span key={item} className="inline-flex items-center gap-1.5">
-                  <Check className="h-3 w-3 text-blue-400" strokeWidth={2.25} />
+                  <Check className="h-3 w-3 text-emerald-400/90" strokeWidth={2.25} />
                   {item}
                 </span>
               ))}
@@ -295,7 +295,8 @@ const Landing = () => {
                         Synced across Aptitude, Coding, and Resume Review
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 text-[11px] font-medium text-emerald-400 tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 text-[11px] font-medium text-emerald-400 tabular-nums">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       78% ready
                     </span>
                   </div>
@@ -412,7 +413,7 @@ const Landing = () => {
             return (
               <div
                 key={feature.title}
-                className="p-6 border-r border-b border-white/[0.07] bg-[#09090B] hover:bg-[#0E0F12] transition-colors duration-150"
+                className="p-6 border-r border-b border-white/[0.07] bg-[#09090B] hover:bg-[#0E1015] hover:border-blue-500/20 transition-colors duration-150"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-8 h-8 rounded-lg border border-white/[0.08] bg-[#111216] flex items-center justify-center">
@@ -462,7 +463,7 @@ const Landing = () => {
           {WORKFLOW_STEPS.map((item) => (
             <div
               key={item.step}
-              className="p-6 rounded-xl border border-white/[0.08] bg-[#111216] flex flex-col"
+              className="p-6 rounded-xl border border-white/[0.08] hover:border-blue-500/25 bg-[#111216] transition-colors duration-150 flex flex-col"
             >
               <span className="text-xs font-mono text-zinc-500 mb-4">{item.step}</span>
               <h3 className="text-[15px] font-medium text-zinc-100">{item.title}</h3>
@@ -498,7 +499,7 @@ const Landing = () => {
             return (
               <div
                 key={item.title}
-                className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.07] bg-[#0E0F12]"
+                className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.07] hover:border-blue-500/25 bg-[#0E0F12] transition-colors duration-150"
               >
                 <Icon className="h-4 w-4 text-blue-400 mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>

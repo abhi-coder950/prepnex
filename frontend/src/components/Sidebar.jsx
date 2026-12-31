@@ -57,15 +57,18 @@ const SidebarNav = ({ collapsed, onNavigate }) => (
                 onClick={onNavigate}
                 title={collapsed ? item.name : undefined}
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors duration-150 ${
+                  `relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors duration-150 ${
                     isActive
-                      ? 'bg-white/[0.08] text-zinc-50'
+                      ? 'bg-blue-500/[0.09] text-zinc-50'
                       : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
                   } ${collapsed ? 'justify-center px-0' : ''}`
                 }
               >
                 {({ isActive }) => (
                   <>
+                    {isActive && !collapsed && (
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-blue-400" />
+                    )}
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
                         isActive ? 'text-blue-400' : 'text-zinc-500'

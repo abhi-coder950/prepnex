@@ -384,7 +384,7 @@ const Dashboard = () => {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-blue-500 transition-all duration-700 ease-out"
+                    className="text-emerald-400/90 transition-all duration-700 ease-out"
                     strokeWidth="2.75"
                     strokeDasharray={`${displayStats.readinessScore}, 100`}
                     strokeLinecap="round"
@@ -412,7 +412,7 @@ const Dashboard = () => {
                 <Link
                   key={card.label}
                   to={card.to}
-                  className="group bg-[#111216] hover:bg-[#15171C] border border-white/[0.08] hover:border-white/[0.14] rounded-xl p-4 sm:p-5 transition-colors flex flex-col justify-between min-h-[116px]"
+                  className="group bg-[#111216] hover:bg-[#14171E] border border-white/[0.08] hover:border-blue-500/25 rounded-xl p-4 sm:p-5 transition-colors flex flex-col justify-between min-h-[116px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
@@ -558,7 +558,7 @@ const Dashboard = () => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0E0F12] hover:bg-[#14161B] border border-white/[0.07] hover:border-white/[0.14] transition-colors"
+                  className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0E0F12] hover:bg-[#14171E] border border-white/[0.07] hover:border-blue-500/25 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <Icon className="h-4 w-4 text-zinc-400 group-hover:text-blue-400 transition-colors shrink-0" strokeWidth={1.75} />
