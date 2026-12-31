@@ -107,62 +107,65 @@ const Landing = () => {
       {/* ============================================ */}
       {/* HERO SECTION                                 */}
       {/* ============================================ */}
-      <section className="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-12 md:pb-24 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 flex-1">
+      <div className="font-hero relative w-full flex flex-col">
+        <section className="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-10 md:pb-16 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 flex-1 w-full">
 
-        {/* Background glow blobs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-        <div className="absolute bottom-0 left-0 w-[25rem] h-[25rem] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+          {/* Background glow blobs */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none -z-10" />
+          <div className="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+          <div className="absolute bottom-0 left-0 w-[25rem] h-[25rem] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-        {/* Grid texture overlay */}
-        <div className="absolute inset-0 grid-pattern pointer-events-none opacity-40 -z-10" />
+          {/* Grid texture overlay */}
+          <div className="absolute inset-0 grid-pattern pointer-events-none opacity-40 -z-10" />
 
-        {/* Floating particles (CSS-only decorative dots) */}
-        <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-          <div className="absolute top-[15%] left-[10%] w-1.5 h-1.5 bg-indigo-400/30 rounded-full animate-pulse-glow" />
-          <div className="absolute top-[25%] right-[15%] w-1 h-1 bg-cyan-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '1s' }} />
-          <div className="absolute top-[60%] left-[20%] w-1 h-1 bg-violet-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '2s' }} />
-          <div className="absolute top-[70%] right-[25%] w-1.5 h-1.5 bg-pink-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '0.5s' }} />
-          <div className="absolute top-[40%] left-[60%] w-1 h-1 bg-emerald-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-        </div>
-
-        {/* Left: Text Content */}
-        <div className="flex-1 text-center lg:text-left relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4 md:mb-6">
-            <Sparkles className="h-4 w-4 text-indigo-400" />
-            <span className="text-indigo-300 text-xs font-semibold">PrepNex — Practice. Prepare. Perform.</span>
+          {/* Floating particles (CSS-only decorative dots) */}
+          <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+            <div className="absolute top-[15%] left-[10%] w-1.5 h-1.5 bg-indigo-400/30 rounded-full animate-pulse-glow" />
+            <div className="absolute top-[25%] right-[15%] w-1 h-1 bg-cyan-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-[60%] left-[20%] w-1 h-1 bg-violet-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '2s' }} />
+            <div className="absolute top-[70%] right-[25%] w-1.5 h-1.5 bg-pink-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '0.5s' }} />
+            <div className="absolute top-[40%] left-[60%] w-1 h-1 bg-emerald-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
           </div>
 
-          {/* Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 md:mb-6">
-            Crack Your Campus{' '}
-            <br className="hidden sm:block" />
-            Placement with{' '}
-            <span className="text-gradient">Smart Prep.</span>
-          </h1>
+          {/* Left: Text Content */}
+          <div className="flex-1 text-center lg:text-left relative z-10">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4 md:mb-6">
+              <Sparkles className="h-4 w-4 text-indigo-400" />
+              <span className="text-indigo-300 text-xs font-semibold">PrepNex — Practice. Prepare. Perform.</span>
+            </div>
 
-          {/* Subheadline */}
-          <p className="text-slate-400 text-sm sm:text-lg mb-5 md:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            One platform for aptitude, coding challenges, AI-powered doubt solving, voice-based mock interviews, company-specific prep packs, and resume review. Built for BCA, B.Tech & MCA students.
-          </p>
+            {/* Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white mb-4 md:mb-6">
+              Crack Your Campus{' '}
+              <br className="hidden sm:block" />
+              Placement with{' '}
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500">
+                Smart Prep.
+              </span>
+            </h1>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 md:mb-10">
-            <Link
-              to={user ? '/dashboard' : '/register'}
-              className="btn-gradient px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group w-full sm:w-auto justify-center"
-            >
-              {user ? 'Go to Dashboard' : 'Start Preparing Free'}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to={user ? '/dashboard' : '/login'}
-              className="bg-slate-900/60 hover:bg-slate-800/60 border border-white/10 px-7 py-3.5 rounded-xl text-sm font-semibold transition-colors w-full sm:w-auto text-center flex items-center justify-center gap-2"
-            >
-              {user ? 'Open Course Library' : 'Login to Dashboard'}
-            </Link>
-          </div>
+            {/* Subheadline */}
+            <p className="text-slate-400 text-sm sm:text-lg mb-5 md:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              One platform for aptitude, coding challenges, AI-powered doubt solving, voice-based mock interviews, company-specific prep packs, and resume review. Built for ambitious students and freshers across every stream.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 md:mb-10">
+              <Link
+                to={user ? '/dashboard' : '/register'}
+                className="hero-cta-primary text-white px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 group w-full sm:w-auto justify-center"
+              >
+                {user ? 'Go to Dashboard' : 'Start Preparing Free'}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to={user ? '/dashboard' : '/login'}
+                className="bg-slate-900/60 hover:bg-slate-800/60 border border-white/10 px-7 py-3.5 rounded-xl text-sm font-semibold transition-colors w-full sm:w-auto text-center flex items-center justify-center gap-2"
+              >
+                {user ? 'Open Course Library' : 'Login to Dashboard'}
+              </Link>
+            </div>
 
           {/* Trust chips */}
           <div className="flex flex-wrap items-center gap-3 justify-center lg:justify-start">
@@ -259,7 +262,41 @@ const Landing = () => {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+
+        {/* Infinite Scrolling Placement Skills Marquee */}
+        <div className="w-full border-t border-white/5 bg-slate-950/50 py-4 relative overflow-hidden marquee-container">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#070A13] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#070A13] to-transparent z-10" />
+          <div className="marquee-mask overflow-hidden">
+            <div className="marquee-track items-center gap-8">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex items-center gap-8 shrink-0 pr-8" aria-hidden={dup === 1}>
+                  {[
+                    'Aptitude & Reasoning',
+                    'DSA & Algorithms',
+                    'Coding Sandbox',
+                    'SQL & Databases',
+                    'AI Doubt Solver',
+                    'Voice Mock Interviews',
+                    'AI Resume Analyzer',
+                    'Core CS Fundamentals',
+                    'HR & Behavioral Prep',
+                    'Technical Interviews'
+                  ].map((skill, idx) => (
+                    <div key={`${dup}-${idx}`} className="flex items-center gap-8 shrink-0">
+                      <span className="text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors whitespace-nowrap tracking-wide">
+                        {skill}
+                      </span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-60 shrink-0" />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* ============================================ */}
       {/* COMPLETE PREPARATION SUITE / FEATURES        */}
