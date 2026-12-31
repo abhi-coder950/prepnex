@@ -99,7 +99,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-x-hidden">
       <div className="w-full max-w-[440px] mb-5 flex items-center justify-between">
         <Link
           to="/"
@@ -115,7 +115,11 @@ const Register = () => {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold text-zinc-50 tracking-[-0.02em]">
-              Create account
+              Create your{' '}
+              <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+                PrepNex
+              </span>{' '}
+              account
             </h1>
             <p className="text-xs text-zinc-400 mt-1">
               {step === 1 ? 'Step 1 of 2 · Account credentials' : 'Step 2 of 2 · Academic details'}

@@ -43,18 +43,28 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex flex-col lg:flex-row">
       {/* Left Minimal Brand Panel */}
-      <div className="hidden lg:flex w-[44%] bg-[#0E0F12] border-r border-white/[0.06] flex-col justify-between p-12 relative">
-        <div className="flex items-center justify-between">
+      <div className="hidden lg:flex w-[44%] bg-[#0E0F12]/90 border-r border-white/[0.06] flex-col justify-between p-12 relative overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 55% at 30% 45%, rgba(56, 189, 248, 0.09), rgba(99, 102, 241, 0.045) 50%, transparent 78%)',
+          }}
+        />
+        <div className="flex items-center justify-between relative z-10">
           <Link to="/">
             <PrepNexLogo size="md" />
           </Link>
         </div>
 
-        <div className="max-w-sm space-y-6">
+        <div className="max-w-sm space-y-6 relative z-10">
           <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-zinc-50">
-            Focused preparation for every placement round.
+            Focused preparation for{' '}
+            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+              every placement round.
+            </span>
           </h2>
           <p className="text-sm text-zinc-400 leading-relaxed">
             One structured workspace for aptitude drills, coding challenges, AI resume
@@ -68,14 +78,14 @@ const Login = () => {
               'Cross-module placement readiness score',
             ].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
-                <Check className="h-3.5 w-3.5 text-blue-400 shrink-0" strokeWidth={2.25} />
+                <Check className="h-3.5 w-3.5 text-sky-400 shrink-0" strokeWidth={2.25} />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="text-xs text-zinc-600">Practice. Prepare. Perform.</p>
+        <p className="text-xs text-zinc-600 relative z-10">Practice. Prepare. Perform.</p>
       </div>
 
       {/* Right Form Panel */}
@@ -96,7 +106,10 @@ const Login = () => {
         <div className="w-full max-w-[400px] space-y-6 bg-[#111216] p-6 sm:p-7 rounded-xl border border-white/[0.08]">
           <div>
             <h1 className="text-xl font-semibold text-zinc-50 tracking-[-0.02em]">
-              Sign in to PrepNex
+              Sign in to{' '}
+              <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+                PrepNex
+              </span>
             </h1>
             <p className="text-xs text-zinc-400 mt-1">
               Enter your credentials to access your workspace.
