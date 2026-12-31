@@ -1,12 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="pn-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E1B4B" />
-      <stop offset="100%" stop-color="#1D4ED8" />
+    <linearGradient id="pn-tile" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="55%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#070A12" />
+    </linearGradient>
+    <linearGradient id="pn-top-sheen" x1="32" y1="0" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="pn-bowl" x1="20" y1="14" x2="48" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="pn-stem" x1="17" y1="50" x2="38" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="48%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="8" fill="url(#pn-bg)" />
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="white" stroke-opacity="0.16" stroke-width="1.5" />
-  <path d="M10.5 23V9.5H17.5C20.54 9.5 22.75 11.46 22.75 14.15C22.75 16.84 20.54 18.8 17.5 18.8H10.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="20.75" cy="22.5" r="2" fill="#7DD3FC" />
+
+  <!-- Container -->
+  <rect width="64" height="64" rx="16" fill="url(#pn-tile)" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="white" stroke-opacity="0.12" stroke-width="1.5" />
+  <path d="M16 1.5H48C56.01 1.5 62.5 7.99 62.5 16V24H1.5V16C1.5 7.99 7.99 1.5 16 1.5Z" fill="url(#pn-top-sheen)" />
+
+  <!-- Back layered ribbon: lower arch / bowl -->
+  <path
+    d="M27 32.5H36.2C40.15 32.5 43.25 29.75 43.25 26C43.25 22.25 40.15 19.5 36.2 19.5H27"
+    stroke="url(#pn-bowl)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.92"
+  />
+
+  <!-- Soft depth fold between ribbons -->
+  <path
+    d="M23.5 19.5V39"
+    stroke="#070A12"
+    stroke-width="10.5"
+    stroke-linecap="round"
+    opacity="0.45"
+  />
+
+  <!-- Front layered ribbon: bold vertical stem sweeping into top bar -->
+  <path
+    d="M21 48.5V20C21 16.96 23.46 14.5 26.5 14.5H36.5"
+    stroke="url(#pn-stem)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp specular edge highlight on front ribbon -->
+  <path
+    d="M21 42V20C21 16.96 23.46 14.5 26.5 14.5H35.5"
+    stroke="#FFFFFF"
+    stroke-opacity="0.28"
+    stroke-width="1.25"
+    stroke-linecap="round"
+  />
 </svg>
