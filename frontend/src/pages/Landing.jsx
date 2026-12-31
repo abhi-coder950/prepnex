@@ -28,7 +28,10 @@ import {
   Building2,
   Flame,
   Menu,
-  X
+  X,
+  Database,
+  Cpu,
+  Layers
 } from 'lucide-react';
 
 const Landing = () => {
@@ -107,24 +110,23 @@ const Landing = () => {
       {/* ============================================ */}
       {/* HERO SECTION                                 */}
       {/* ============================================ */}
-      <div className="font-hero relative w-full max-w-full overflow-x-hidden flex flex-col">
+      <div className="font-hero relative w-full max-w-full overflow-x-hidden flex flex-col bg-gradient-to-b from-[#070B14] via-[#0B1120] to-[#070B14]">
+        {/* Layered radial ambient glows */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-[36rem] h-[36rem] bg-blue-600/12 rounded-full blur-[130px]" />
+        <div className="pointer-events-none absolute top-16 right-[-6rem] w-[32rem] h-[32rem] bg-emerald-500/12 rounded-full blur-[120px]" />
+        <div className="pointer-events-none absolute top-1/2 right-[8%] w-[26rem] h-[26rem] bg-cyan-500/10 rounded-full blur-[110px]" />
+        {/* Faint masked grid pattern fading toward edges */}
+        <div className="pointer-events-none absolute inset-0 hero-bg-grid opacity-80" />
+
         <section className="relative max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pt-6 sm:pt-8 md:pt-16 pb-8 sm:pb-10 md:pb-16 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-16 flex-1 w-full">
-
-          {/* Background glow blobs */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none -z-10" />
-          <div className="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-          <div className="absolute bottom-0 left-0 w-[25rem] h-[25rem] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-
-          {/* Grid texture overlay */}
-          <div className="absolute inset-0 grid-pattern pointer-events-none opacity-40 -z-10" />
 
           {/* Floating particles (CSS-only decorative dots) */}
           <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-            <div className="absolute top-[15%] left-[10%] w-1.5 h-1.5 bg-indigo-400/30 rounded-full animate-pulse-glow" />
-            <div className="absolute top-[25%] right-[15%] w-1 h-1 bg-cyan-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '1s' }} />
-            <div className="absolute top-[60%] left-[20%] w-1 h-1 bg-violet-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '2s' }} />
-            <div className="absolute top-[70%] right-[25%] w-1.5 h-1.5 bg-pink-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '0.5s' }} />
-            <div className="absolute top-[40%] left-[60%] w-1 h-1 bg-emerald-400/20 rounded-full animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+            <div className="absolute top-[15%] left-[10%] w-1.5 h-1.5 bg-blue-400/30 rounded-full animate-pulse-glow" />
+            <div className="absolute top-[25%] right-[15%] w-1 h-1 bg-cyan-400/30 rounded-full animate-pulse-glow" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-[60%] left-[20%] w-1 h-1 bg-emerald-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '2s' }} />
+            <div className="absolute top-[70%] right-[25%] w-1.5 h-1.5 bg-cyan-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '0.5s' }} />
+            <div className="absolute top-[40%] left-[60%] w-1 h-1 bg-emerald-400/25 rounded-full animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
           </div>
 
           {/* Left: Text Content */}
@@ -186,77 +188,88 @@ const Landing = () => {
 
         {/* Right: Mock Platform Dashboard Card */}
         <div className="flex-1 w-full max-w-lg lg:max-w-none animate-float relative z-10">
-          <div className="glass-card p-6 rounded-3xl relative overflow-hidden shadow-2xl shadow-indigo-500/5">
+          <div className="bg-slate-900/70 backdrop-blur-md p-5 sm:p-6 rounded-3xl relative overflow-hidden border border-slate-700/60 shadow-2xl shadow-cyan-950/30 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-cyan-500/15">
+            {/* Subtle top glow edge */}
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
             {/* Window chrome */}
-            <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-5">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-red-500/80 rounded-full" />
                 <span className="w-3 h-3 bg-yellow-500/80 rounded-full" />
                 <span className="w-3 h-3 bg-green-500/80 rounded-full" />
               </div>
-              <span className="text-[10px] text-slate-500 tracking-wider font-bold uppercase">PrepNex Dashboard</span>
+              <span className="text-[10px] text-slate-400 tracking-wider font-bold uppercase">PrepNex Dashboard</span>
             </div>
 
             {/* Mock dashboard items */}
             <div className="space-y-3">
               {/* Row 1: Stats */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="bg-slate-950/40 p-3 rounded-xl border border-white/5 text-center">
-                  <p className="text-lg font-bold text-indigo-400">85%</p>
-                  <p className="text-[9px] text-slate-500 uppercase font-bold">Aptitude Score</p>
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
+                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-blue-400">85%</p>
+                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Aptitude Score</p>
+                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-full rounded-full bg-blue-400" style={{ width: '85%' }} />
+                  </div>
                 </div>
-                <div className="bg-slate-950/40 p-3 rounded-xl border border-white/5 text-center">
-                  <p className="text-lg font-bold text-emerald-400">12/15</p>
-                  <p className="text-[9px] text-slate-500 uppercase font-bold">Problems Solved</p>
+                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
+                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400">12/15</p>
+                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Problems Solved</p>
+                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-full rounded-full bg-emerald-400" style={{ width: '80%' }} />
+                  </div>
                 </div>
-                <div className="bg-slate-950/40 p-3 rounded-xl border border-white/5 text-center">
-                  <p className="text-lg font-bold text-cyan-400">92</p>
-                  <p className="text-[9px] text-slate-500 uppercase font-bold">Resume Score</p>
+                <div className="bg-slate-950/55 p-3 rounded-xl border border-slate-800/80 text-center">
+                  <p className="text-xl sm:text-2xl font-extrabold tracking-tight text-cyan-400">92</p>
+                  <p className="text-[9px] text-slate-400 uppercase font-semibold tracking-wide mt-0.5">Resume Score</p>
+                  <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-full rounded-full bg-cyan-400" style={{ width: '92%' }} />
+                  </div>
                 </div>
               </div>
 
               {/* Row 2: Module Cards */}
-              <div className="bg-slate-950/40 p-4 rounded-xl border border-white/5 flex items-center justify-between">
+              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <BookOpen className="h-5 w-5 text-indigo-400" />
+                  <BookOpen className="h-5 w-5 text-blue-400" />
                   <div className="text-left">
-                    <p className="text-xs font-semibold">Quantitative Assessment</p>
-                    <p className="text-[10px] text-slate-500">10 Questions &bull; 10 Minutes</p>
+                    <p className="text-xs font-semibold text-slate-100">Quantitative Assessment</p>
+                    <p className="text-[10px] text-slate-400">10 Questions &bull; 10 Minutes</p>
                   </div>
                 </div>
-                <span className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded">Ready</span>
+                <span className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md">Ready</span>
               </div>
 
-              <div className="bg-slate-950/40 p-4 rounded-xl border border-white/5 flex items-center justify-between">
+              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <Code className="h-5 w-5 text-purple-400" />
+                  <Code className="h-5 w-5 text-emerald-400" />
                   <div className="text-left">
-                    <p className="text-xs font-semibold">Interactive Coding Sandbox</p>
-                    <p className="text-[10px] text-slate-500">C++, Java, Python, JavaScript</p>
+                    <p className="text-xs font-semibold text-slate-100">Interactive Coding Sandbox</p>
+                    <p className="text-[10px] text-slate-400">C++, Java, Python, JavaScript</p>
                   </div>
                 </div>
-                <span className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded">Active</span>
+                <span className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md">Active</span>
               </div>
 
-              <div className="bg-slate-950/40 p-4 rounded-xl border border-white/5 flex items-center justify-between">
+              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-cyan-400" />
                   <div className="text-left">
-                    <p className="text-xs font-semibold">AI Resume Analyzer</p>
-                    <p className="text-[10px] text-slate-500">Scores, suggestions &amp; missing skills</p>
+                    <p className="text-xs font-semibold text-slate-100">AI Resume Analyzer</p>
+                    <p className="text-[10px] text-slate-400">Scores, suggestions &amp; missing skills</p>
                   </div>
                 </div>
-                <span className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-bold px-2 py-0.5 rounded">AI Powered</span>
+                <span className="bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-[10px] font-bold px-2.5 py-0.5 rounded-md">AI Powered</span>
               </div>
 
               {/* Row 3: Progress bar */}
-              <div className="bg-slate-950/40 p-4 rounded-xl border border-white/5">
+              <div className="bg-slate-950/45 p-4 rounded-xl border border-slate-800/70">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs font-semibold">Placement Readiness</p>
-                  <p className="text-xs font-bold text-indigo-400">72%</p>
+                  <p className="text-xs font-semibold text-slate-200">Placement Readiness</p>
+                  <p className="text-xs font-extrabold text-emerald-400">72%</p>
                 </div>
-                <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
-                  <div className="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full rounded-full" style={{ width: '72%' }} />
+                <div className="w-full bg-slate-800/90 h-2 rounded-full overflow-hidden">
+                  <div className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 h-full rounded-full" style={{ width: '72%' }} />
                 </div>
               </div>
             </div>
@@ -264,31 +277,56 @@ const Landing = () => {
         </div>
         </section>
 
-        {/* Infinite Scrolling Placement Skills Marquee */}
-        <div className="w-full max-w-full border-t border-white/5 bg-slate-950/50 py-3 sm:py-4 relative overflow-hidden overflow-x-hidden marquee-container">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#070A13] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#070A13] to-transparent z-10" />
-          <div className="marquee-mask overflow-x-hidden">
-            <div className="marquee-track items-center gap-5 sm:gap-8">
+        {/* Infinite Scrolling 2-Row Placement Skills Marquee */}
+        <div className="w-full max-w-full border-t border-white/5 bg-[#070B14]/70 py-5 sm:py-6 relative overflow-hidden overflow-x-hidden space-y-3 sm:space-y-3.5">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#070B14] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#070B14] to-transparent z-10" />
+
+          {/* Row 1: Right to Left */}
+          <div className="marquee-row marquee-mask overflow-x-hidden">
+            <div className="marquee-track items-center gap-3 sm:gap-4">
               {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-5 sm:gap-8 shrink-0 pr-5 sm:pr-8" aria-hidden={dup === 1}>
+                <div key={`r1-${dup}`} className="flex items-center gap-3 sm:gap-4 shrink-0 pr-3 sm:pr-4" aria-hidden={dup === 1}>
                   {[
-                    'Aptitude & Reasoning',
-                    'DSA & Algorithms',
-                    'Coding Sandbox',
-                    'SQL & Databases',
-                    'AI Doubt Solver',
-                    'Voice Mock Interviews',
-                    'AI Resume Analyzer',
-                    'Core CS Fundamentals',
-                    'HR & Behavioral Prep',
-                    'Technical Interviews'
-                  ].map((skill, idx) => (
-                    <div key={`${dup}-${idx}`} className="flex items-center gap-5 sm:gap-8 shrink-0">
-                      <span className="text-[11px] sm:text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors whitespace-nowrap tracking-wide">
-                        {skill}
-                      </span>
-                      <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-60 shrink-0" />
+                    { icon: Brain, label: 'Aptitude & Reasoning', accent: 'text-emerald-400' },
+                    { icon: Cpu, label: 'DSA & Algorithms', accent: 'text-cyan-400' },
+                    { icon: Code, label: 'Coding Sandbox', accent: 'text-emerald-400' },
+                    { icon: Database, label: 'SQL & Databases', accent: 'text-cyan-400' },
+                    { icon: Sparkles, label: 'AI Doubt Solver', accent: 'text-emerald-400' },
+                    { icon: Layers, label: 'System Design', accent: 'text-cyan-400' }
+                  ].map((item, idx) => (
+                    <div
+                      key={`r1-${dup}-${idx}`}
+                      className="flex items-center gap-2.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-slate-900/65 border border-slate-700/50 text-slate-300 hover:text-white hover:border-cyan-500/40 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <item.icon className={`h-4 w-4 ${item.accent} shrink-0`} />
+                      <span className="text-sm sm:text-base font-medium tracking-tight">{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Row 2: Left to Right */}
+          <div className="marquee-row marquee-mask overflow-x-hidden">
+            <div className="marquee-track-reverse items-center gap-3 sm:gap-4">
+              {[0, 1].map((dup) => (
+                <div key={`r2-${dup}`} className="flex items-center gap-3 sm:gap-4 shrink-0 pr-3 sm:pr-4" aria-hidden={dup === 1}>
+                  {[
+                    { icon: Mic, label: 'Voice Mock Interviews', accent: 'text-cyan-400' },
+                    { icon: FileText, label: 'AI Resume Analyzer', accent: 'text-emerald-400' },
+                    { icon: BookOpen, label: 'Core CS Fundamentals', accent: 'text-cyan-400' },
+                    { icon: Users, label: 'HR & Behavioral Prep', accent: 'text-emerald-400' },
+                    { icon: MessageSquare, label: 'Technical Interviews', accent: 'text-cyan-400' },
+                    { icon: TrendingUp, label: 'Placement Readiness', accent: 'text-emerald-400' }
+                  ].map((item, idx) => (
+                    <div
+                      key={`r2-${dup}-${idx}`}
+                      className="flex items-center gap-2.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-slate-900/65 border border-slate-700/50 text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <item.icon className={`h-4 w-4 ${item.accent} shrink-0`} />
+                      <span className="text-sm sm:text-base font-medium tracking-tight">{item.label}</span>
                     </div>
                   ))}
                 </div>
