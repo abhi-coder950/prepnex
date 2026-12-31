@@ -6,8 +6,8 @@ import { COURSES } from '../data/courseData';
 import BackButton from '../components/BackButton';
 
 const colorMap = {
-  indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', text: 'text-indigo-400', hover: 'hover:border-indigo-500/40' },
-  violet: { bg: 'bg-violet-500/10', border: 'border-violet-500/20', text: 'text-violet-400', hover: 'hover:border-violet-500/40' },
+  indigo: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400', hover: 'hover:border-blue-500/30' },
+  violet: { bg: 'bg-white/[0.04]', border: 'border-white/[0.08]', text: 'text-zinc-300', hover: 'hover:border-violet-500/40' },
   blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400', hover: 'hover:border-blue-500/40' },
   cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', text: 'text-cyan-400', hover: 'hover:border-cyan-500/40' },
   emerald: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400', hover: 'hover:border-emerald-500/40' },
@@ -56,10 +56,10 @@ const PrepNexHub = () => {
   }, [searchQuery, selectedFilter]);
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       {/* Header */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/5" />
+        <div className="absolute inset-0 bg-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <div className="mb-4">
             <BackButton fallbackTo="/dashboard" label="Back" />
@@ -69,14 +69,14 @@ const PrepNexHub = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-8"
           >
-            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full mb-4">
-              <Sparkles className="h-4 w-4 text-indigo-400" />
-              <span className="text-indigo-300 text-xs font-semibold">Course Library</span>
+            <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-full mb-4">
+              <Sparkles className="h-4 w-4 text-blue-400" />
+              <span className="text-blue-300 text-xs font-semibold">Course Library</span>
             </div>
               <h1 className="text-3xl sm:text-4xl font-bold mb-3">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">Course Library</span>
+              <span className="text-zinc-50">Course Library</span>
             </h1>
-            <p className="text-slate-400 text-sm max-w-lg mx-auto">
+            <p className="text-zinc-400 text-sm max-w-lg mx-auto">
               Explore courses across all disciplines. Practice questions, access notes, and prepare for placements.
             </p>
           </motion.div>
@@ -85,22 +85,22 @@ const PrepNexHub = () => {
           <div className="max-w-4xl mx-auto mb-6">
             <Link
               to="/hub/companies"
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-card border border-indigo-500/25 hover:border-indigo-500/45 rounded-2xl px-5 py-4 transition-all group"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-card border border-blue-500/20 hover:border-indigo-500/45 rounded-2xl px-5 py-4 transition-all group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
-                  <Building2 className="h-5 w-5 text-indigo-400" />
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                  <Building2 className="h-5 w-5 text-blue-400" />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
                     Company-Specific Prep Packs
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     TCS NQT, Infosys, Wipro, Accenture & Cognizant — Aptitude, Coding & Interview + AI Generator
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-indigo-400 flex items-center gap-1 shrink-0">
+              <span className="text-xs font-semibold text-blue-400 flex items-center gap-1 shrink-0">
                 Explore Packs <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -114,13 +114,13 @@ const PrepNexHub = () => {
             className="max-w-2xl mx-auto mb-6"
           >
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-500" />
               <input
                 type="text"
                 placeholder="Search courses, subjects, or topics..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 bg-slate-900/60 border border-white/10 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all"
+                className="w-full pl-12 pr-4 py-3.5 bg-[#111216] border border-white/[0.09] rounded-xl text-sm text-zinc-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all"
               />
             </div>
           </motion.div>
@@ -138,8 +138,8 @@ const PrepNexHub = () => {
                 onClick={() => setSelectedFilter(filter.id)}
                 className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
                   selectedFilter === filter.id
-                    ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                    : 'bg-slate-900/40 text-slate-400 border border-white/5 hover:border-white/10'
+                    ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                    : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                 }`}
               >
                 {filter.label}
@@ -153,7 +153,7 @@ const PrepNexHub = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
         {/* Stats */}
         <div className="flex items-center justify-between mb-6">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             <span className="text-white font-semibold">{filteredCourses.length}</span> courses available
           </p>
         </div>
@@ -178,20 +178,20 @@ const PrepNexHub = () => {
                       {course.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-indigo-300 transition-colors">
+                      <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-blue-300 transition-colors">
                         {course.shortName}
                       </h3>
-                      <p className="text-[11px] text-slate-500 line-clamp-1">{course.name}</p>
+                      <p className="text-[11px] text-zinc-500 line-clamp-1">{course.name}</p>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                  <p className="text-xs text-zinc-400 line-clamp-2 mb-4 leading-relaxed">
                     {course.description}
                   </p>
 
                   {/* Meta */}
-                  <div className="flex items-center gap-3 mb-4 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-3 mb-4 text-[11px] text-zinc-500">
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
                       <span>{course.duration}</span>
@@ -210,7 +210,7 @@ const PrepNexHub = () => {
                       </span>
                     ))}
                     {course.branches.length > 3 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-slate-400">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-zinc-400">
                         +{course.branches.length - 3}
                       </span>
                     )}
@@ -229,9 +229,9 @@ const PrepNexHub = () => {
 
         {filteredCourses.length === 0 && (
           <div className="text-center py-16">
-            <Search className="h-12 w-12 text-slate-600 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-slate-300 mb-2">No courses found</h3>
-            <p className="text-sm text-slate-500">Try adjusting your search or filter criteria</p>
+            <Search className="h-12 w-12 text-zinc-600 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-zinc-300 mb-2">No courses found</h3>
+            <p className="text-sm text-zinc-500">Try adjusting your search or filter criteria</p>
           </div>
         )}
       </div>

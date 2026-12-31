@@ -1,54 +1,41 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Award, BookOpen, Clock } from 'lucide-react';
 
 const Navbar = ({ title }) => {
   const { user } = useAuth();
-  
-  const formatDate = () => {
-    return new Date().toLocaleDateString('en-US', {
+
+  const formatDate = () =>
+    new Date().toLocaleDateString('en-US', {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
-      year: 'numeric'
     });
-  };
 
   return (
-    <header className="fixed top-0 right-0 left-0 lg:left-64 z-10 h-16 glass-card border-b border-slate-800/80 flex items-center justify-between pl-16 pr-4 lg:px-8 text-slate-300">
-      {/* Title / Section Name */}
-      <div className="min-w-0">
-        <h1 className="font-semibold text-base sm:text-lg text-slate-100 truncate">{title}</h1>
-        <p className="text-[10px] text-slate-400 font-medium truncate">{formatDate()}</p>
+    <header className="fixed top-0 right-0 left-0 lg:left-60 z-20 h-14 bg-[#09090B]/90 backdrop-blur-md border-b border-white/[0.06] flex items-center justify-between pl-14 pr-4 lg:px-8">
+      <div className="flex items-center gap-3 min-w-0">
+        <h1 className="font-medium text-sm text-zinc-100 truncate tracking-[-0.01em]">
+          {title}
+        </h1>
+        <span className="hidden sm:inline-block w-px h-3.5 bg-white/[0.08]" />
+        <span className="hidden sm:inline-block text-xs text-zinc-500 truncate">
+          {formatDate()}
+        </span>
       </div>
 
-      {/* Quick Stats Banner (Only for students) */}
       {user && user.role === 'student' && (
-        <div className="hidden md:flex items-center gap-6">
-          {/* CGPA badge */}
-          {user.academicDetails?.cgpa > 0 && (
-            <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
-              <Award className="h-4 w-4 text-emerald-400" />
-              <div className="text-left">
-                <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold leading-none">CGPA</p>
-                <p className="text-xs font-semibold text-emerald-400 leading-tight">
-                  {user.academicDetails.cgpa.toFixed(2)}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Academic Path */}
+        <div className="hidden md:flex items-center gap-2">
           {user.academicDetails?.course && (
-            <div className="flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 rounded-lg">
-              <BookOpen className="h-4 w-4 text-indigo-400" />
-              <div className="text-left">
-                <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold leading-none">Batch</p>
-                <p className="text-xs font-semibold text-indigo-300 leading-tight">
-                  {user.academicDetails.course} ({user.academicDetails.graduationYear || '2026'})
-                </p>
-              </div>
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-zinc-400 bg-white/[0.03] border border-white/[0.07]">
+              <span className="text-zinc-200">{user.academicDetails.course}</span>
+              <span className="text-zinc-600">·</span>
+              <span className="tabular-nums">{user.academicDetails.graduationYear || '2026'}</span>
+            </span>
+          )}
+          {user.academicDetails?.cgpa > 0 && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-zinc-400 bg-white/[0.03] border border-white/[0.07] tabular-nums">
+              CGPA <span className="text-zinc-100 font-semibold">{user.academicDetails.cgpa.toFixed(2)}</span>
+            </span>
           )}
         </div>
       )}

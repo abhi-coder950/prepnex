@@ -176,22 +176,22 @@ const CompanyPrep = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Company-Specific Prep Packs" />
         <main className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
           <BackButton fallbackTo="/hub" label="Back" />
 
           {/* Header */}
-          <div className="glass-card rounded-2xl border border-white/5 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="glass-card rounded-2xl border border-white/[0.06] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
-                <Building2 className="h-5 w-5 text-indigo-400" />
+              <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                <Building2 className="h-5 w-5 text-blue-400" />
               </div>
               <div>
                 <h1 className="text-lg font-bold text-white">Company-Specific Prep Packs</h1>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400">
                   Search any recruiter or pick from 20+ top companies — powered by Gemini AI.
                 </p>
               </div>
@@ -199,7 +199,7 @@ const CompanyPrep = () => {
             <button
               onClick={handleGenerate}
               disabled={aiLoading}
-              className="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
+              className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
             >
               {aiLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
               {aiLoading ? 'Generating...' : 'Generate Fresh with AI'}
@@ -209,13 +209,13 @@ const CompanyPrep = () => {
           {/* Search Bar for Any Company */}
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search any company (e.g., Zoho, Amazon, Capgemini, Razorpay)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10 focus:border-indigo-500/50 text-xs sm:text-sm text-slate-100 placeholder-slate-500 outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#111216] border border-white/[0.09] focus:border-indigo-500/50 text-xs sm:text-sm text-zinc-100 placeholder-slate-500 outline-none"
               />
             </div>
             <button
@@ -236,13 +236,13 @@ const CompanyPrep = () => {
                 onClick={() => handleGenerateFullPack(c.name)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
                   selectedCompany.id === c.id
-                    ? 'bg-indigo-600/20 border-indigo-500/40 text-white'
-                    : 'bg-slate-900/50 border-white/5 text-slate-400 hover:text-slate-200 hover:border-white/15'
+                    ? 'bg-blue-500/10 border-blue-500/30 text-white'
+                    : 'bg-[#111216] border-white/[0.06] text-zinc-400 hover:text-zinc-200 hover:border-white/15'
                 }`}
               >
                 <span>{c.name}</span>
                 {!c.hasLocalPack && (
-                  <Sparkles className="h-3 w-3 text-indigo-400/80" />
+                  <Sparkles className="h-3 w-3 text-blue-400/80" />
                 )}
               </button>
             ))}
@@ -251,7 +251,7 @@ const CompanyPrep = () => {
               <button
                 type="button"
                 onClick={() => handleGenerateFullPack(searchQuery.trim())}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 flex items-center gap-2"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/25 flex items-center gap-2"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Generate AI Prep Pack for &ldquo;{searchQuery.trim()}&rdquo;
@@ -259,12 +259,12 @@ const CompanyPrep = () => {
             )}
           </div>
 
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             <span className="text-white font-semibold">{selectedCompany.name}</span> — {selectedCompany.tagline}
           </p>
 
           {/* Tabs */}
-          <div className="flex flex-wrap gap-2 border-b border-white/5 pb-3">
+          <div className="flex flex-wrap gap-2 border-b border-white/[0.06] pb-3">
             {[
               { id: 'aptitude', label: `Aptitude (${aptitudeList.length})`, icon: BookOpen },
               { id: 'coding', label: `Coding (${codingList.length})`, icon: Code },
@@ -277,8 +277,8 @@ const CompanyPrep = () => {
                   onClick={() => { setTab(t.id); setAiError(''); }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all ${
                     tab === t.id
-                      ? 'bg-indigo-600/20 text-white border border-indigo-500/30'
-                      : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                      ? 'bg-blue-500/10 text-white border border-blue-500/25'
+                      : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -293,10 +293,10 @@ const CompanyPrep = () => {
           )}
 
           {aiLoading && aptitudeList.length === 0 && codingList.length === 0 && interviewList.length === 0 && (
-            <div className="glass-card rounded-2xl border border-white/5 p-12 text-center space-y-3">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-400 mx-auto" />
-              <p className="text-sm text-slate-200 font-medium">Generating {selectedCompany.name} Prep Pack with Gemini AI...</p>
-              <p className="text-xs text-slate-500">Creating fresh Aptitude, Coding, and Interview questions.</p>
+            <div className="glass-card rounded-2xl border border-white/[0.06] p-12 text-center space-y-3">
+              <Loader2 className="h-8 w-8 animate-spin text-blue-400 mx-auto" />
+              <p className="text-sm text-zinc-200 font-medium">Generating {selectedCompany.name} Prep Pack with Gemini AI...</p>
+              <p className="text-xs text-zinc-500">Creating fresh Aptitude, Coding, and Interview questions.</p>
             </div>
           )}
 
@@ -309,9 +309,9 @@ const CompanyPrep = () => {
                 const correct = isSub && picked === q.answer;
                 const itemKey = `company:${selectedCompany.id}:mcq:${q.id}`;
                 return (
-                  <div key={q.id} className="glass-card rounded-xl border border-white/5 p-5 space-y-3">
+                  <div key={q.id} className="glass-card rounded-xl border border-white/[0.06] p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm text-slate-200 font-medium">{q.question}</p>
+                      <p className="text-sm text-zinc-200 font-medium">{q.question}</p>
                       <BookmarkButton
                         active={isBookmarked(itemKey)}
                         onClick={() => toggleBookmark({
@@ -339,8 +339,8 @@ const CompanyPrep = () => {
                               : isSub && idx === picked && !correct
                                 ? 'bg-red-500/15 border-red-500/30 text-red-300'
                                 : picked === idx
-                                  ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-200'
-                                  : 'bg-slate-900/40 border-white/5 text-slate-400 hover:border-white/15'
+                                  ? 'bg-blue-500/15 border-blue-500/30 text-zinc-200'
+                                  : 'bg-[#0E0F12] border-white/[0.06] text-zinc-400 hover:border-white/15'
                           }`}
                         >
                           <span className="font-bold mr-2">{String.fromCharCode(65 + idx)}.</span>{opt}
@@ -351,7 +351,7 @@ const CompanyPrep = () => {
                       <button
                         disabled={picked === undefined}
                         onClick={() => setSubmitted(p => ({ ...p, [q.id]: true }))}
-                        className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold disabled:opacity-40"
+                        className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold disabled:opacity-40"
                       >
                         Check Answer
                       </button>
@@ -361,7 +361,7 @@ const CompanyPrep = () => {
                           {correct ? <CheckCircle className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
                           {correct ? 'Correct!' : `Correct Answer: ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`}
                         </p>
-                        {q.explanation && <p className="text-slate-400">{q.explanation}</p>}
+                        {q.explanation && <p className="text-zinc-400">{q.explanation}</p>}
                       </div>
                     )}
                   </div>
@@ -375,11 +375,11 @@ const CompanyPrep = () => {
               {codingList.map(q => {
                 const itemKey = `company:${selectedCompany.id}:coding:${q.id}`;
                 return (
-                  <div key={q.id} className="glass-card rounded-xl border border-white/5 p-5 space-y-2">
+                  <div key={q.id} className="glass-card rounded-xl border border-white/[0.06] p-5 space-y-2">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-sm font-semibold text-white">{q.title}</h3>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">{q.difficulty}</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">{q.difficulty}</span>
                         <BookmarkButton
                           active={isBookmarked(itemKey)}
                           onClick={() => toggleBookmark({
@@ -394,14 +394,14 @@ const CompanyPrep = () => {
                         />
                       </div>
                     </div>
-                    <p className="text-xs text-slate-400">{q.description}</p>
+                    <p className="text-xs text-zinc-400">{q.description}</p>
                     {(q.sampleInput || q.sampleOutput) && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-slate-950/50 border border-white/5 rounded-lg p-3 font-mono text-slate-300 overflow-x-auto">
-                        <div><span className="text-slate-500">Input: </span>{q.sampleInput}</div>
-                        <div><span className="text-slate-500">Output: </span>{q.sampleOutput}</div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-[#0C0D10] border border-white/[0.06] rounded-lg p-3 font-mono text-zinc-300 overflow-x-auto">
+                        <div><span className="text-zinc-500">Input: </span>{q.sampleInput}</div>
+                        <div><span className="text-zinc-500">Output: </span>{q.sampleOutput}</div>
                       </div>
                     )}
-                    {q.explanation && <p className="text-xs text-indigo-300/90"><span className="font-semibold">Approach: </span>{q.explanation}</p>}
+                    {q.explanation && <p className="text-xs text-blue-300/90"><span className="font-semibold">Approach: </span>{q.explanation}</p>}
                   </div>
                 );
               })}
@@ -413,9 +413,9 @@ const CompanyPrep = () => {
               {interviewList.map(q => {
                 const itemKey = `company:${selectedCompany.id}:interview:${q.id}`;
                 return (
-                  <div key={q.id} className="glass-card rounded-xl border border-white/5 p-5 space-y-2">
+                  <div key={q.id} className="glass-card rounded-xl border border-white/[0.06] p-5 space-y-2">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm text-slate-200 font-medium">{q.question}</p>
+                      <p className="text-sm text-zinc-200 font-medium">{q.question}</p>
                       <BookmarkButton
                         active={isBookmarked(itemKey)}
                         onClick={() => toggleBookmark({
@@ -428,7 +428,7 @@ const CompanyPrep = () => {
                         })}
                       />
                     </div>
-                    <div className="p-3 rounded-lg bg-slate-900/50 border border-white/5 text-xs text-slate-400 leading-relaxed">
+                    <div className="p-3 rounded-lg bg-[#111216] border border-white/[0.06] text-xs text-zinc-400 leading-relaxed">
                       {q.answer}
                     </div>
                   </div>

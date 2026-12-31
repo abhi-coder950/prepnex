@@ -35,10 +35,10 @@ const SavedQuestions = lazy(() => import("./pages/SavedQuestions"));
 
 // Loading fallback
 const PageLoader = () => (
-  <div className="min-h-screen bg-[#070A13] flex items-center justify-center">
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 animate-pulse" />
-      <p className="text-xs text-slate-500">Loading PrepNex...</p>
+  <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
+    <div className="flex items-center gap-2.5 text-zinc-400">
+      <div className="w-4 h-4 rounded-full border-2 border-white/15 border-t-zinc-200 animate-spin" />
+      <span className="text-xs font-medium">Loading…</span>
     </div>
   </div>
 );

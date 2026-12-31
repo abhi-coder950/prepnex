@@ -141,16 +141,16 @@ export default function TopicPage() {
 
   if (!course || !topic) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
         <Sidebar />
-        <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+        <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
           <Navbar title="Topic Not Found" />
           <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-center py-24">
-            <div className="glass-card p-12 rounded-3xl border border-white/5 max-w-md mx-auto">
+            <div className="glass-card p-12 rounded-xl border border-white/[0.06] max-w-md mx-auto">
               <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-white mb-3">Topic Not Found</h2>
-              <p className="text-slate-400 text-sm mb-8">The topic you're looking for doesn't exist.</p>
-              <button onClick={() => navigate('/placement')} className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all inline-flex items-center gap-2">
+              <p className="text-zinc-400 text-sm mb-8">The topic you're looking for doesn't exist.</p>
+              <button onClick={() => navigate('/placement')} className="px-6 py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all inline-flex items-center gap-2">
                 <ArrowLeft className="h-4 w-4" /> Back to Placement
               </button>
             </div>
@@ -225,21 +225,21 @@ export default function TopicPage() {
   const isCoding = filteredQuestions[currentQ]?.isCoding;
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={meta.title} />
         <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
-          <Link to={`/placement/course/${courseId}`} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+          <Link to={`/placement/course/${courseId}`} className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back to {course.name}
           </Link>
 
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/30 via-slate-900/60 to-[#070A13] border border-white/5 p-8">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+          <div className="relative overflow-hidden rounded-xl bg-[#111216] border border-white/[0.08]">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none"></div>
             <div className="relative">
               <h1 className="text-3xl font-bold text-white mb-2">{meta.title}</h1>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-2xl">{meta.description || topic.description}</p>
-              <div className="flex items-center gap-4 mt-4 text-sm text-slate-400">
+              <p className="text-zinc-400 text-sm leading-relaxed max-w-2xl">{meta.description || topic.description}</p>
+              <div className="flex items-center gap-4 mt-4 text-sm text-zinc-400">
                 <div className="flex items-center gap-1.5"><BookOpen className="w-4 h-4" /><span>{questions.length} questions</span></div>
                 <div className="flex items-center gap-1.5"><Clock className="w-4 h-4" /><span>{topic.estimatedHours || 0}h estimated</span></div>
                 <div className="flex items-center gap-1.5"><Target className="w-4 h-4" /><span>{attempted} attempted</span></div>
@@ -248,7 +248,7 @@ export default function TopicPage() {
             </div>
           </div>
 
-          <div className="glass-card p-4 rounded-2xl border border-white/5">
+          <div className="glass-card p-4 rounded-2xl border border-white/[0.06]">
             <div className="flex items-center gap-2">
               {[
                 { id: 'practice', label: 'Practice Mode', icon: Play },
@@ -259,7 +259,7 @@ export default function TopicPage() {
                 return (
                   <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      activeTab === tab.id ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      activeTab === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-indigo-500/25' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}>
                     <TabIcon className="w-4 h-4" />{tab.label}
                   </button>
@@ -271,22 +271,22 @@ export default function TopicPage() {
           {activeTab === 'practice' && !practiceComplete && (
             <div className="space-y-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <Filter className="w-4 h-4 text-slate-400" />
+                <Filter className="w-4 h-4 text-zinc-400" />
                 {['all', 'easy', 'medium', 'hard'].map((d) => (
                   <button key={d} onClick={() => { setDifficulty(d); setCurrentQ(0); setSelected(null); setShowAnswer(false); setPracticeComplete(false); }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                      difficulty === d ? 'bg-indigo-600 text-white' : 'bg-white/5 text-slate-400 hover:bg-white/10 border border-white/5'
+                      difficulty === d ? 'bg-blue-600 text-white' : 'bg-white/5 text-zinc-400 hover:bg-white/10 border border-white/[0.06]'
                     }`}>
                     {d === 'all' ? 'All' : d.charAt(0).toUpperCase() + d.slice(1)}
                   </button>
                 ))}
-                <span className="text-xs text-slate-500 ml-2">{filteredQuestions.length} questions</span>
+                <span className="text-xs text-zinc-500 ml-2">{filteredQuestions.length} questions</span>
               </div>
 
               {filteredQuestions.length > 0 && (
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
                       Question {currentQ + 1} of {filteredQuestions.length}
                     </span>
                     <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase border ${difficultyColors[filteredQuestions[currentQ]?.difficulty] || difficultyColors.easy}`}>
@@ -295,14 +295,14 @@ export default function TopicPage() {
                   </div>
 
                   <div className="w-full h-2 bg-slate-800/60 rounded-full overflow-hidden mb-6">
-                    <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all" style={{ width: `${((currentQ + 1) / filteredQuestions.length) * 100}%` }}></div>
+                    <div className="h-full bg-blue-600 rounded-full transition-all" style={{ width: `${((currentQ + 1) / filteredQuestions.length) * 100}%` }}></div>
                   </div>
 
                   <h3 className="text-lg font-semibold text-white mb-6 leading-relaxed">{filteredQuestions[currentQ]?.question}</h3>
 
                   {filteredQuestions[currentQ]?.description && (
-                    <div className="bg-slate-950/50 border border-white/5 rounded-xl p-4 mb-6">
-                      <pre className="text-sm text-slate-300 whitespace-pre-wrap font-mono">{filteredQuestions[currentQ].description}</pre>
+                    <div className="bg-[#0C0D10] border border-white/[0.06] rounded-xl p-4 mb-6">
+                      <pre className="text-sm text-zinc-300 whitespace-pre-wrap font-mono">{filteredQuestions[currentQ].description}</pre>
                     </div>
                   )}
 
@@ -311,19 +311,19 @@ export default function TopicPage() {
                       {filteredQuestions[currentQ].options.map((opt, i) => {
                         const isSelected = selected === opt;
                         const isCorrect = opt === filteredQuestions[currentQ]?.correctAnswer;
-                        let optClass = 'bg-white/5 border-white/10 hover:border-indigo-500/50 hover:bg-indigo-500/5';
+                        let optClass = 'bg-white/5 border-white/[0.09] hover:border-indigo-500/50 hover:bg-white/[0.03]';
                         if (showAnswer && isCorrect) optClass = 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
                         else if (showAnswer && isSelected && !isCorrect) optClass = 'bg-red-500/10 border-red-500/30 text-red-300';
-                        else if (isSelected) optClass = 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300';
+                        else if (isSelected) optClass = 'bg-blue-500/10 border-blue-500/25 text-blue-300';
 
                         return (
                           <button key={i} onClick={() => handleAnswer(opt)} disabled={showAnswer}
                             className={`w-full text-left p-4 rounded-xl border transition-all ${optClass} ${showAnswer ? 'cursor-default' : 'cursor-pointer'}`}>
                             <div className="flex items-center gap-3">
-                              <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">
+                              <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/[0.09] flex items-center justify-center text-xs font-bold text-zinc-400 shrink-0">
                                 {String.fromCharCode(65 + i)}
                               </span>
-                              <span className="text-sm text-slate-200">{opt}</span>
+                              <span className="text-sm text-zinc-200">{opt}</span>
                               {showAnswer && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-400 ml-auto shrink-0" />}
                               {showAnswer && isSelected && !isCorrect && <AlertCircle className="w-5 h-5 text-red-400 ml-auto shrink-0" />}
                             </div>
@@ -335,28 +335,28 @@ export default function TopicPage() {
 
                   {isCoding && (
                     <div className="space-y-3">
-                      <div className="bg-slate-950/50 border border-white/5 rounded-xl p-4">
-                        <p className="text-xs text-slate-400 mb-2">Test Cases:</p>
+                      <div className="bg-[#0C0D10] border border-white/[0.06] rounded-xl p-4">
+                        <p className="text-xs text-zinc-400 mb-2">Test Cases:</p>
                         {filteredQuestions[currentQ]?.testCases?.map((tc, i) => (
-                          <div key={i} className="text-xs text-slate-300 mb-1">
-                            <span className="text-slate-500">Input:</span> {tc.input || '(none)'} → <span className="text-slate-500">Expected:</span> {tc.expectedOutput}
+                          <div key={i} className="text-xs text-zinc-300 mb-1">
+                            <span className="text-zinc-500">Input:</span> {tc.input || '(none)'} → <span className="text-zinc-500">Expected:</span> {tc.expectedOutput}
                           </div>
                         ))}
                       </div>
                       <button onClick={() => navigate('/coding', { state: { questionId: filteredQuestions[currentQ]?.id } })}
-                        className="w-full py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all flex items-center justify-center gap-2">
+                        className="w-full py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all flex items-center justify-center gap-2">
                         <Code className="w-4 h-4" /> Open in Coding Arena
                       </button>
                     </div>
                   )}
 
                   {showAnswer && filteredQuestions[currentQ]?.explanation && (
-                    <div className="mt-6 p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/20">
+                    <div className="mt-6 p-4 rounded-xl bg-white/[0.03] border border-blue-500/20">
                       <div className="flex items-start gap-2">
-                        <Lightbulb className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                        <Lightbulb className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                         <div>
-                          <p className="text-xs font-bold text-indigo-300 mb-1">Explanation</p>
-                          <p className="text-sm text-slate-300 leading-relaxed">{filteredQuestions[currentQ].explanation}</p>
+                          <p className="text-xs font-bold text-blue-300 mb-1">Explanation</p>
+                          <p className="text-sm text-zinc-300 leading-relaxed">{filteredQuestions[currentQ].explanation}</p>
                         </div>
                       </div>
                     </div>
@@ -364,7 +364,7 @@ export default function TopicPage() {
 
                   {showAnswer && (
                     <button onClick={nextQuestion}
-                      className="mt-6 w-full py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all flex items-center justify-center gap-2">
+                      className="mt-6 w-full py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all flex items-center justify-center gap-2">
                       {currentQ < filteredQuestions.length - 1 ? 'Next Question' : 'View Results'}
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -373,43 +373,43 @@ export default function TopicPage() {
               )}
 
               {filteredQuestions.length === 0 && (
-                <div className="glass-card p-12 rounded-2xl border border-white/5 text-center">
-                  <BookOpen className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+                <div className="glass-card p-12 rounded-2xl border border-white/[0.06] text-center">
+                  <BookOpen className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-white mb-2">No questions available</h3>
-                  <p className="text-slate-400 text-sm">Try selecting a different difficulty level.</p>
+                  <p className="text-zinc-400 text-sm">Try selecting a different difficulty level.</p>
                 </div>
               )}
             </div>
           )}
 
           {activeTab === 'practice' && practiceComplete && (
-            <div className="glass-card rounded-2xl border border-white/5 p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-6">
-                <Trophy className="h-8 w-8 text-indigo-400" />
+            <div className="glass-card rounded-2xl border border-white/[0.06] p-8 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-6">
+                <Trophy className="h-8 w-8 text-blue-400" />
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">Practice Complete!</h2>
-              <p className="text-slate-400 mb-6">You answered {score} out of {attempted} questions correctly.</p>
+              <p className="text-zinc-400 mb-6">You answered {score} out of {attempted} questions correctly.</p>
               <div className="flex items-center justify-center gap-4">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-indigo-400">{attempted > 0 ? Math.round((score / attempted) * 100) : 0}%</p>
-                  <p className="text-xs text-slate-500">Accuracy</p>
+                  <p className="text-3xl font-bold text-blue-400">{attempted > 0 ? Math.round((score / attempted) * 100) : 0}%</p>
+                  <p className="text-xs text-zinc-500">Accuracy</p>
                 </div>
                 <div className="w-px h-12 bg-white/10"></div>
                 <div className="text-center">
                   <p className="text-3xl font-bold text-emerald-400">{score}</p>
-                  <p className="text-xs text-slate-500">Correct</p>
+                  <p className="text-xs text-zinc-500">Correct</p>
                 </div>
                 <div className="w-px h-12 bg-white/10"></div>
                 <div className="text-center">
                   <p className="text-3xl font-bold text-red-400">{attempted - score}</p>
-                  <p className="text-xs text-slate-500">Incorrect</p>
+                  <p className="text-xs text-zinc-500">Incorrect</p>
                 </div>
               </div>
               <div className="flex items-center justify-center gap-3 mt-8">
-                <button onClick={resetPractice} className="px-6 py-3 rounded-xl bg-white/5 text-white font-medium text-sm hover:bg-white/10 transition-all flex items-center gap-2 border border-white/10">
+                <button onClick={resetPractice} className="px-6 py-3 rounded-xl bg-white/5 text-white font-medium text-sm hover:bg-white/10 transition-all flex items-center gap-2 border border-white/[0.09]">
                   <RotateCcw className="w-4 h-4" /> Practice Again
                 </button>
-                <button onClick={() => { setActiveTab('mocktest'); startMockTest(); }} className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all flex items-center gap-2">
+                <button onClick={() => { setActiveTab('mocktest'); startMockTest(); }} className="px-6 py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all flex items-center gap-2">
                   <Zap className="w-4 h-4" /> Take Mock Test
                 </button>
               </div>
@@ -417,13 +417,13 @@ export default function TopicPage() {
           )}
 
           {activeTab === 'mocktest' && !mockTestActive && mockScore === null && (
-            <div className="glass-card rounded-2xl border border-white/5 p-8 text-center">
+            <div className="glass-card rounded-2xl border border-white/[0.06] p-8 text-center">
               <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-6">
                 <Zap className="h-8 w-8 text-amber-400" />
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">Mock Test</h2>
-              <p className="text-slate-400 mb-2 text-sm">Test your knowledge with a timed mock test.</p>
-              <p className="text-slate-500 text-xs mb-6">{Math.min(10, filteredQuestions.length)} questions · {Math.min(10, filteredQuestions.length)} minutes</p>
+              <p className="text-zinc-400 mb-2 text-sm">Test your knowledge with a timed mock test.</p>
+              <p className="text-zinc-500 text-xs mb-6">{Math.min(10, filteredQuestions.length)} questions · {Math.min(10, filteredQuestions.length)} minutes</p>
               <button onClick={startMockTest} className="px-8 py-3 rounded-xl bg-amber-600 text-white font-medium text-sm hover:bg-amber-500 transition-all inline-flex items-center gap-2">
                 <Play className="w-4 h-4" /> Start Mock Test
               </button>
@@ -432,8 +432,8 @@ export default function TopicPage() {
 
           {activeTab === 'mocktest' && mockTestActive && (
             <div className="space-y-4">
-              <div className="glass-card p-4 rounded-2xl border border-white/5 flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <div className="glass-card p-4 rounded-2xl border border-white/[0.06] flex items-center justify-between">
+                <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
                   Question {currentQ + 1} of {mockQuestions.length}
                 </span>
                 <div className="flex items-center gap-2">
@@ -444,7 +444,7 @@ export default function TopicPage() {
                 </div>
               </div>
 
-              <div className="glass-card rounded-2xl border border-white/5 p-6">
+              <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                 <div className="w-full h-2 bg-slate-800/60 rounded-full overflow-hidden mb-6">
                   <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all" style={{ width: `${((currentQ + 1) / mockQuestions.length) * 100}%` }}></div>
                 </div>
@@ -453,17 +453,17 @@ export default function TopicPage() {
                   {mockQuestions[currentQ]?.options?.map((opt, i) => {
                     const isSelected = selected === opt;
                     const isCorrect = opt === mockQuestions[currentQ]?.correctAnswer;
-                    let optClass = 'bg-white/5 border-white/10 hover:border-amber-500/50 hover:bg-amber-500/5';
+                    let optClass = 'bg-white/5 border-white/[0.09] hover:border-amber-500/50 hover:bg-amber-500/5';
                     if (showAnswer && isCorrect) optClass = 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
                     else if (showAnswer && isSelected && !isCorrect) optClass = 'bg-red-500/10 border-red-500/30 text-red-300';
                     return (
                       <button key={i} onClick={() => handleMockAnswer(opt)} disabled={showAnswer}
                         className={`w-full text-left p-4 rounded-xl border transition-all ${optClass} ${showAnswer ? 'cursor-default' : 'cursor-pointer'}`}>
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">
+                          <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/[0.09] flex items-center justify-center text-xs font-bold text-zinc-400 shrink-0">
                             {String.fromCharCode(65 + i)}
                           </span>
-                          <span className="text-sm text-slate-200">{opt}</span>
+                          <span className="text-sm text-zinc-200">{opt}</span>
                         </div>
                       </button>
                     );
@@ -480,7 +480,7 @@ export default function TopicPage() {
           )}
 
           {activeTab === 'mocktest' && mockScore !== null && (
-            <div className="glass-card rounded-2xl border border-white/5 p-8 text-center">
+            <div className="glass-card rounded-2xl border border-white/[0.06] p-8 text-center">
               <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-6">
                 <Trophy className="h-8 w-8 text-amber-400" />
               </div>
@@ -488,24 +488,24 @@ export default function TopicPage() {
               <div className="flex items-center justify-center gap-4 mt-4 mb-6">
                 <div className="text-center">
                   <p className="text-3xl font-bold text-amber-400">{mockScore.total > 0 ? Math.round((mockScore.correct / mockScore.total) * 100) : 0}%</p>
-                  <p className="text-xs text-slate-500">Score</p>
+                  <p className="text-xs text-zinc-500">Score</p>
                 </div>
                 <div className="w-px h-12 bg-white/10"></div>
                 <div className="text-center">
                   <p className="text-3xl font-bold text-emerald-400">{mockScore.correct}</p>
-                  <p className="text-xs text-slate-500">Correct</p>
+                  <p className="text-xs text-zinc-500">Correct</p>
                 </div>
                 <div className="w-px h-12 bg-white/10"></div>
                 <div className="text-center">
                   <p className="text-3xl font-bold text-red-400">{mockScore.total - mockScore.correct}</p>
-                  <p className="text-xs text-slate-500">Incorrect</p>
+                  <p className="text-xs text-zinc-500">Incorrect</p>
                 </div>
               </div>
               <div className="flex items-center justify-center gap-3">
-                <button onClick={() => { setMockScore(null); startMockTest(); }} className="px-6 py-3 rounded-xl bg-white/5 text-white font-medium text-sm hover:bg-white/10 transition-all flex items-center gap-2 border border-white/10">
+                <button onClick={() => { setMockScore(null); startMockTest(); }} className="px-6 py-3 rounded-xl bg-white/5 text-white font-medium text-sm hover:bg-white/10 transition-all flex items-center gap-2 border border-white/[0.09]">
                   <RotateCcw className="w-4 h-4" /> Retake
                 </button>
-                <button onClick={() => setActiveTab('practice')} className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all flex items-center gap-2">
+                <button onClick={() => setActiveTab('practice')} className="px-6 py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all flex items-center gap-2">
                   <Play className="w-4 h-4" /> Practice Mode
                 </button>
               </div>
@@ -514,9 +514,9 @@ export default function TopicPage() {
 
           {activeTab === 'resources' && (
             <div className="space-y-4">
-              <div className="glass-card rounded-2xl border border-white/5 p-6">
+              <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                 <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-indigo-400" /> Learning Resources
+                  <BookOpen className="w-5 h-5 text-blue-400" /> Learning Resources
                 </h3>
                 <div className="space-y-3">
                   <button onClick={() => setActiveTab('practice')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all group text-left">
@@ -527,7 +527,7 @@ export default function TopicPage() {
                       <p className="text-sm font-medium text-white group-hover:text-emerald-300 truncate">Practice Question Bank</p>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-emerald-500/20 text-emerald-300 border-emerald-500/30">practice</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-emerald-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-emerald-400 shrink-0" />
                   </button>
                   <button onClick={() => { setActiveTab('mocktest'); startMockTest(); }} className="w-full flex items-center gap-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all group text-left">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-amber-500/20 text-amber-300 border-amber-500/30">
@@ -537,17 +537,17 @@ export default function TopicPage() {
                       <p className="text-sm font-medium text-white group-hover:text-amber-300 truncate">Mock Test Series</p>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-amber-500/20 text-amber-300 border-amber-500/30">mock test</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-amber-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-amber-400 shrink-0" />
                   </button>
-                  <button onClick={() => navigate('/aptitude')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all group text-left">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-indigo-500/20 text-indigo-300 border-indigo-500/30">
+                  <button onClick={() => navigate('/aptitude')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/15 transition-all group text-left">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-blue-500/15 text-blue-300 border-blue-500/25">
                       <Brain className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-white group-hover:text-indigo-300 truncate">Aptitude & Reasoning Arena</p>
-                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-indigo-500/20 text-indigo-300 border-indigo-500/30">article</span>
+                      <p className="text-sm font-medium text-white group-hover:text-blue-300 truncate">Aptitude & Reasoning Arena</p>
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-blue-500/15 text-blue-300 border-blue-500/25">article</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-indigo-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-blue-400 shrink-0" />
                   </button>
                   <button onClick={() => navigate('/interview')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all group text-left">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-pink-500/20 text-pink-300 border-pink-500/30">
@@ -557,7 +557,7 @@ export default function TopicPage() {
                       <p className="text-sm font-medium text-white group-hover:text-pink-300 truncate">Interview Questions Bank</p>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-pink-500/20 text-pink-300 border-pink-500/30">interview</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-pink-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-pink-400 shrink-0" />
                   </button>
                   <button onClick={() => navigate('/resume')} className="w-full flex items-center gap-4 p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20 hover:bg-cyan-500/20 transition-all group text-left">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center border bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
@@ -567,27 +567,27 @@ export default function TopicPage() {
                       <p className="text-sm font-medium text-white group-hover:text-cyan-300 truncate">Resume Analyzer & PYQ</p>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border mt-1 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">notes</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-cyan-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-cyan-400 shrink-0" />
                   </button>
                 </div>
               </div>
 
-              <div className="glass-card rounded-2xl border border-white/5 p-6">
+              <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                 <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-indigo-400" /> Your Progress
+                  <BarChart3 className="w-5 h-5 text-blue-400" /> Your Progress
                 </h3>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="text-center p-4 rounded-xl bg-white/5">
-                    <p className="text-2xl font-bold text-indigo-400">{attempted}</p>
-                    <p className="text-xs text-slate-500 mt-1">Questions Attempted</p>
+                    <p className="text-2xl font-bold text-blue-400">{attempted}</p>
+                    <p className="text-xs text-zinc-500 mt-1">Questions Attempted</p>
                   </div>
                   <div className="text-center p-4 rounded-xl bg-white/5">
                     <p className="text-2xl font-bold text-emerald-400">{score}</p>
-                    <p className="text-xs text-slate-500 mt-1">Correct Answers</p>
+                    <p className="text-xs text-zinc-500 mt-1">Correct Answers</p>
                   </div>
                   <div className="text-center p-4 rounded-xl bg-white/5">
                     <p className="text-2xl font-bold text-amber-400">{attempted > 0 ? Math.round((score / attempted) * 100) : 0}%</p>
-                    <p className="text-xs text-slate-500 mt-1">Accuracy Rate</p>
+                    <p className="text-xs text-zinc-500 mt-1">Accuracy Rate</p>
                   </div>
                 </div>
               </div>

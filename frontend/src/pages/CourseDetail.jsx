@@ -6,8 +6,8 @@ import { COURSES } from '../data/courseData';
 import BackButton from '../components/BackButton';
 
 const colorMap = {
-  indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', text: 'text-indigo-400' },
-  violet: { bg: 'bg-violet-500/10', border: 'border-violet-500/20', text: 'text-violet-400' },
+  indigo: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400' },
+  violet: { bg: 'bg-white/[0.04]', border: 'border-white/[0.08]', text: 'text-zinc-300' },
   blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/20', text: 'text-blue-400' },
   cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', text: 'text-cyan-400' },
   emerald: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400' },
@@ -27,10 +27,10 @@ const CourseDetail = () => {
   const course = COURSES.find(c => c.id === courseId);
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#070A13] flex items-center justify-center">
+      <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-slate-300 mb-2">Course not found</h2>
-          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Course Library</Link>
+          <h2 className="text-xl font-semibold text-zinc-300 mb-2">Course not found</h2>
+          <Link to="/hub" className="text-blue-400 text-sm hover:underline">Back to Course Library</Link>
         </div>
       </div>
     );
@@ -58,7 +58,7 @@ const CourseDetail = () => {
   }, [course, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       {/* Header */}
       <div className="relative overflow-hidden">
         <div className={`absolute inset-0 bg-gradient-to-br ${colors.bg} via-transparent to-transparent opacity-50`} />
@@ -66,10 +66,10 @@ const CourseDetail = () => {
           {/* Breadcrumb */}
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <BackButton fallbackTo="/hub" label="Back" />
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Link to="/hub" className="hover:text-slate-300 transition-colors">PrepNex Course Library</Link>
+            <div className="flex items-center gap-2 text-xs text-zinc-500">
+              <Link to="/hub" className="hover:text-zinc-300 transition-colors">PrepNex Course Library</Link>
               <ChevronRight className="h-3 w-3" />
-              <span className="text-slate-300">{course.shortName}</span>
+              <span className="text-zinc-300">{course.shortName}</span>
             </div>
           </div>
 
@@ -79,8 +79,8 @@ const CourseDetail = () => {
             </div>
             <div className="flex-1">
               <h1 className="text-2xl sm:text-3xl font-bold mb-2">{course.name}</h1>
-              <p className="text-sm text-slate-400 mb-4 max-w-2xl">{course.description}</p>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+              <p className="text-sm text-zinc-400 mb-4 max-w-2xl">{course.description}</p>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-500">
                 <div className="flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" />
                   <span>{course.duration}</span>
@@ -112,20 +112,20 @@ const CourseDetail = () => {
         {/* Search */}
         <div className="mb-6">
           <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
             <input
               type="text"
               placeholder="Search subjects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-white/10 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/50 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#111216] border border-white/[0.09] rounded-xl text-sm text-zinc-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/50 transition-all"
             />
           </div>
         </div>
 
         {/* All Subjects Grid */}
         <div className="mb-8">
-          <h2 className="text-sm font-semibold text-slate-300 mb-4">
+          <h2 className="text-sm font-semibold text-zinc-300 mb-4">
             All Subjects — {allSubjects.length} Available
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -138,18 +138,18 @@ const CourseDetail = () => {
               >
                 <Link
                   to={`/hub/course/${courseId}/semester/${subject.semester}/subject/${encodeURIComponent(subject.name)}`}
-                  className="block glass-card p-5 rounded-2xl border border-white/5 hover:border-indigo-500/30 transition-all duration-300 hover:scale-[1.02] group h-full"
+                  className="block glass-card p-5 rounded-2xl border border-white/[0.06] hover:border-blue-500/25 transition-all duration-300 hover:scale-[1.02] group h-full"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className={`w-10 h-10 rounded-xl ${colors.bg} border ${colors.border} flex items-center justify-center ${colors.text}`}>
                       <BookOpen className="h-5 w-5" />
                     </div>
-                    <ArrowRight className="h-4 w-4 text-slate-600 group-hover:text-indigo-400 transition-colors" />
+                    <ArrowRight className="h-4 w-4 text-zinc-600 group-hover:text-blue-400 transition-colors" />
                   </div>
-                  <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-indigo-300 transition-colors">
+                  <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-blue-300 transition-colors">
                     {subject.name}
                   </h3>
-                  <p className="text-[10px] text-slate-500 mb-3">Semester {subject.semester}</p>
+                  <p className="text-[10px] text-zinc-500 mb-3">Semester {subject.semester}</p>
                   <div className="flex flex-wrap gap-1.5">
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       Practice
@@ -168,8 +168,8 @@ const CourseDetail = () => {
         </div>
 
         {/* Course Overview */}
-        <div className="glass-card rounded-2xl border border-white/5 p-6">
-          <h2 className="text-sm font-semibold text-slate-300 mb-4">Course Overview</h2>
+        <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
+          <h2 className="text-sm font-semibold text-zinc-300 mb-4">Course Overview</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { label: 'Total Subjects', value: allSubjects.length, icon: BookOpen },
@@ -177,10 +177,10 @@ const CourseDetail = () => {
               { label: 'Duration', value: course.duration, icon: Clock },
               { label: 'Total Semesters', value: course.totalSemesters, icon: BookOpen },
             ].map((stat, i) => (
-              <div key={i} className="text-center p-4 rounded-xl bg-slate-900/40 border border-white/5">
-                <stat.icon className="h-5 w-5 text-indigo-400 mx-auto mb-2" />
+              <div key={i} className="text-center p-4 rounded-xl bg-[#0E0F12] border border-white/[0.06]">
+                <stat.icon className="h-5 w-5 text-blue-400 mx-auto mb-2" />
                 <p className="text-lg font-bold text-white">{stat.value}</p>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider">{stat.label}</p>
+                <p className="text-[10px] text-zinc-500 uppercase tracking-wider">{stat.label}</p>
               </div>
             ))}
           </div>

@@ -182,9 +182,9 @@ const AptitudeQuiz = () => {
 
   if (!meta) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-4">
-          <p className="text-sm text-slate-300">Mock test category not found.</p>
+          <p className="text-sm text-zinc-300">Mock test category not found.</p>
           <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
         </div>
       </div>
@@ -193,10 +193,10 @@ const AptitudeQuiz = () => {
 
   if (loadingQuiz) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 animate-pulse mx-auto" />
-          <p className="text-xs text-slate-400">Loading {meta.title} Mock Test...</p>
+          <div className="w-10 h-10 rounded-xl bg-blue-600 animate-pulse mx-auto" />
+          <p className="text-xs text-zinc-400">Loading {meta.title} Mock Test...</p>
         </div>
       </div>
     );
@@ -204,9 +204,9 @@ const AptitudeQuiz = () => {
 
   if (quizError || questions.length === 0) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-4">
-          <p className="text-sm text-slate-300">{quizError || 'Unable to load quiz questions.'}</p>
+          <p className="text-sm text-zinc-300">{quizError || 'Unable to load quiz questions.'}</p>
           <BackButton fallbackTo="/aptitude" label="Back to Aptitude" />
         </div>
       </div>
@@ -217,9 +217,9 @@ const AptitudeQuiz = () => {
   const currentQuestion = questions[currentIdx];
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={`${meta.title} — Quiz`} />
 
         <main className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto">
@@ -231,31 +231,31 @@ const AptitudeQuiz = () => {
                 <BackButton fallbackTo="/aptitude" label="Back" />
               </div>
               {/* Quiz Header Bar */}
-              <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-indigo-500/20">
+              <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-blue-500/20">
                 <div className="flex items-center gap-4">
                   <Link
                     to="/aptitude"
-                    className="text-slate-400 hover:text-slate-200 transition-colors"
+                    className="text-zinc-400 hover:text-zinc-200 transition-colors"
                   >
                     <ArrowLeft className="h-5 w-5" />
                   </Link>
                   <div>
-                    <span className="text-xs font-bold bg-indigo-500/10 text-indigo-400 px-3 py-1.5 rounded-lg uppercase">
+                    <span className="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1.5 rounded-lg uppercase">
                       {meta.title}
                     </span>
                   </div>
-                  <span className="text-xs text-slate-400 font-semibold">
+                  <span className="text-xs text-zinc-400 font-semibold">
                     {currentIdx + 1} / {questions.length}
                   </span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-[10px] text-slate-500 font-semibold">
+                  <span className="text-[10px] text-zinc-500 font-semibold">
                     {answeredCount} answered
                   </span>
                   <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${
                     timeLeft <= 60
                       ? 'text-red-400 bg-red-500/5 border-red-500/15'
-                      : 'text-indigo-400 bg-indigo-500/5 border-indigo-500/15'
+                      : 'text-blue-400 bg-white/[0.03] border-white/[0.08]'
                   }`}>
                     <Clock className="h-4 w-4" />
                     <span className="font-mono text-sm font-bold">{formatTime(timeLeft)}</span>
@@ -264,7 +264,7 @@ const AptitudeQuiz = () => {
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#111216] h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-indigo-500 h-full transition-all duration-300"
                   style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
@@ -282,10 +282,10 @@ const AptitudeQuiz = () => {
                       onClick={() => setCurrentIdx(idx)}
                       className={`w-8 h-8 rounded-lg text-[11px] font-bold transition-all ${
                         isCurrent
-                          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                          ? 'bg-blue-600 text-white shadow-lg shadow-indigo-600/30'
                           : isAnswered
-                            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                            : 'bg-slate-900/60 text-slate-500 border border-white/5 hover:border-white/15'
+                            ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                            : 'bg-[#111216] text-zinc-500 border border-white/[0.06] hover:border-white/15'
                       }`}
                     >
                       {idx + 1}
@@ -296,10 +296,10 @@ const AptitudeQuiz = () => {
 
               {/* Question Card */}
               {currentQuestion && (
-                <div className="glass-card p-8 rounded-3xl space-y-6">
+                <div className="glass-card p-8 rounded-xl space-y-6">
                   <div className="flex items-start justify-between gap-4">
-                    <p className="text-slate-200 font-medium text-base leading-relaxed flex-1">
-                      <span className="text-indigo-400 font-bold mr-2">Q{currentIdx + 1}.</span>
+                    <p className="text-zinc-200 font-medium text-base leading-relaxed flex-1">
+                      <span className="text-blue-400 font-bold mr-2">Q{currentIdx + 1}.</span>
                       {currentQuestion.question}
                     </p>
                     <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border shrink-0 ${getDifficultyColor(currentQuestion.difficulty)}`}>
@@ -317,14 +317,14 @@ const AptitudeQuiz = () => {
                           onClick={() => handleSelect(currentQuestion.id, oIdx)}
                           className={`w-full text-left px-5 py-4 rounded-xl border text-sm font-medium transition-all flex items-center gap-4 ${
                             isSelected
-                              ? 'bg-indigo-600/10 border-indigo-500 text-indigo-200'
-                              : 'border-white/5 bg-slate-950/20 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 hover:border-white/10'
+                              ? 'bg-blue-500/10 border-indigo-500 text-zinc-200'
+                              : 'border-white/[0.06] bg-[#0C0D10]/20 text-zinc-400 hover:text-zinc-200 hover:bg-[#0C0D10] hover:border-white/[0.09]'
                           }`}
                         >
                           <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold border shrink-0 ${
                             isSelected
                               ? 'bg-indigo-500 border-indigo-400 text-white'
-                              : 'border-slate-700 text-slate-500'
+                              : 'border-white/[0.1] text-zinc-500'
                           }`}>
                             {String.fromCharCode(65 + oIdx)}
                           </span>
@@ -341,7 +341,7 @@ const AptitudeQuiz = () => {
                 <button
                   onClick={() => setCurrentIdx(prev => Math.max(0, prev - 1))}
                   disabled={currentIdx === 0}
-                  className="bg-slate-900/60 border border-white/10 px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-slate-800/60 disabled:opacity-40 transition-colors flex items-center gap-2"
+                  className="bg-[#111216] border border-white/[0.09] px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-slate-800/60 disabled:opacity-40 transition-colors flex items-center gap-2"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
@@ -371,16 +371,16 @@ const AptitudeQuiz = () => {
           {quizState === 'submitted' && result && (
             <div className="space-y-8">
               {/* Score Card */}
-              <div className="glass-card p-8 rounded-3xl relative overflow-hidden border-indigo-500/20">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="glass-card p-8 rounded-xl relative overflow-hidden border-blue-500/20">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none" />
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative">
                   <div className="text-left">
-                    <span className="text-[10px] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 px-2.5 py-1 rounded-md">
+                    <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md">
                       {result.isTimeout ? 'Time Up' : 'Test Completed'}
                     </span>
                     <h2 className="text-2xl font-bold text-white mt-3">{meta.title}</h2>
-                    <p className="text-xs text-slate-400 mt-1.5">
+                    <p className="text-xs text-zinc-400 mt-1.5">
                       You answered {result.correct} out of {result.total} questions correctly.
                     </p>
                   </div>
@@ -408,11 +408,11 @@ const AptitudeQuiz = () => {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="text-center bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-xl">
                         <p className="text-lg font-bold text-emerald-400">{result.correct}</p>
-                        <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold">Correct</p>
+                        <p className="text-[9px] text-zinc-400 uppercase tracking-wider font-bold">Correct</p>
                       </div>
                       <div className="text-center bg-red-500/10 border border-red-500/20 px-4 py-2 rounded-xl">
                         <p className="text-lg font-bold text-red-400">{result.total - result.correct}</p>
-                        <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold">Incorrect</p>
+                        <p className="text-[9px] text-zinc-400 uppercase tracking-wider font-bold">Incorrect</p>
                       </div>
                     </div>
                   </div>
@@ -430,7 +430,7 @@ const AptitudeQuiz = () => {
                 </button>
                 <Link
                   to="/aptitude"
-                  className="bg-slate-900 border border-white/10 px-5 py-3 rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center gap-2"
+                  className="bg-[#111216] border border-white/[0.09] px-5 py-3 rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center gap-2"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back to Categories
@@ -440,7 +440,7 @@ const AptitudeQuiz = () => {
               {/* Question Breakdown */}
               <div className="space-y-4">
                 <h3 className="font-bold text-white text-base flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-indigo-400" />
+                  <BarChart3 className="h-5 w-5 text-blue-400" />
                   Question Breakdown
                 </h3>
 
@@ -456,38 +456,38 @@ const AptitudeQuiz = () => {
                       >
                         <div className="flex justify-between items-start gap-4">
                           <div className="text-left flex-1">
-                            <p className="text-slate-200 font-medium text-sm leading-relaxed">
+                            <p className="text-zinc-200 font-medium text-sm leading-relaxed">
                               <span className="font-bold mr-1">{idx + 1}.</span>
                               {item.question}
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs font-semibold">
                               <div className="flex items-center gap-2">
-                                <span className="text-slate-500">Your Answer:</span>
+                                <span className="text-zinc-500">Your Answer:</span>
                                 {item.selectedOption !== undefined ? (
                                   <span className={`flex items-center gap-1.5 ${item.isCorrect ? 'text-emerald-400' : 'text-red-400'}`}>
                                     {item.isCorrect ? <CheckCircle className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
                                     {item.options[item.selectedOption]}
                                   </span>
                                 ) : (
-                                  <span className="text-slate-500 italic">Skipped</span>
+                                  <span className="text-zinc-500 italic">Skipped</span>
                                 )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-slate-500">Correct:</span>
+                                <span className="text-zinc-500">Correct:</span>
                                 <span className="text-emerald-400 font-medium">{item.correctAnswer || item.options?.[item.correctOption]}</span>
                               </div>
                             </div>
                           </div>
                           <button
                             onClick={() => toggleExplanation(item.id)}
-                            className="bg-slate-900 border border-white/5 p-1.5 rounded-lg text-slate-400 hover:text-slate-200 text-xs font-semibold shrink-0"
+                            className="bg-[#111216] border border-white/[0.06] p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 text-xs font-semibold shrink-0"
                           >
                             {isExpanded ? 'Hide' : 'Why?'}
                           </button>
                         </div>
                         {isExpanded && item.explanation && (
-                          <div className="mt-4 pt-4 border-t border-white/5 text-xs text-slate-400 leading-relaxed text-left bg-slate-950/20 p-3.5 rounded-xl">
-                            <p className="font-bold text-slate-300 mb-1">Explanation:</p>
+                          <div className="mt-4 pt-4 border-t border-white/[0.06] text-xs text-zinc-400 leading-relaxed text-left bg-[#0C0D10]/20 p-3.5 rounded-xl">
+                            <p className="font-bold text-zinc-300 mb-1">Explanation:</p>
                             {item.explanation}
                           </div>
                         )}

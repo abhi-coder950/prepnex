@@ -268,10 +268,10 @@ const SubjectDetail = () => {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#070A13] flex items-center justify-center">
+      <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-slate-300 mb-2">Subject not found</h2>
-          <Link to="/hub" className="text-indigo-400 text-sm hover:underline">Back to Course Library</Link>
+          <h2 className="text-xl font-semibold text-zinc-300 mb-2">Subject not found</h2>
+          <Link to="/hub" className="text-blue-400 text-sm hover:underline">Back to Course Library</Link>
         </div>
       </div>
     );
@@ -292,10 +292,10 @@ const SubjectDetail = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.03 }}
-          className="glass-card rounded-xl border border-white/5 p-4 hover:border-white/10 transition-all"
+          className="glass-card rounded-xl border border-white/[0.06] p-4 hover:border-white/[0.09] transition-all"
         >
           <div className="flex items-start justify-between gap-3 mb-3">
-            <p className="text-sm text-slate-200 font-medium flex-1">{q.question}</p>
+            <p className="text-sm text-zinc-200 font-medium flex-1">{q.question}</p>
             <div className="flex items-center gap-2 shrink-0">
               <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium`}>
                 {q.difficulty}
@@ -319,7 +319,7 @@ const SubjectDetail = () => {
 
           <div className="space-y-2 mb-3">
             {(q.options || []).map((opt, i) => {
-              let optionStyle = 'bg-slate-900/30 border-white/5 text-slate-400';
+              let optionStyle = 'bg-[#111216]/30 border-white/[0.06] text-zinc-400';
               if (isSubmitted) {
                 if (i === q.answer) {
                   optionStyle = 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300';
@@ -327,7 +327,7 @@ const SubjectDetail = () => {
                   optionStyle = 'bg-red-500/10 border-red-500/20 text-red-300';
                 }
               } else if (selectedOpt === i) {
-                optionStyle = 'bg-indigo-600/10 border-indigo-500 text-indigo-200';
+                optionStyle = 'bg-blue-500/10 border-indigo-500 text-zinc-200';
               }
               return (
                 <button
@@ -343,7 +343,7 @@ const SubjectDetail = () => {
                         ? 'bg-red-500/20 text-red-400'
                         : selectedOpt === i && !isSubmitted
                           ? 'bg-indigo-500 text-white'
-                          : 'bg-slate-800 text-slate-500'
+                          : 'bg-slate-800 text-zinc-500'
                   }`}>
                     {isSubmitted && i === q.answer ? <CheckCircle className="h-3 w-3" /> : String.fromCharCode(65 + i)}
                   </span>
@@ -363,8 +363,8 @@ const SubjectDetail = () => {
               disabled={selectedOpt === undefined}
               className={`text-xs font-semibold px-4 py-2 rounded-lg transition-all ${
                 selectedOpt !== undefined
-                  ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'bg-blue-600 hover:bg-blue-500 text-white'
+                  : 'bg-slate-800 text-zinc-500 cursor-not-allowed'
               }`}
             >
               Submit Answer
@@ -377,7 +377,7 @@ const SubjectDetail = () => {
               </div>
               <button
                 onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
-                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
               >
                 {isExpanded ? 'Hide Explanation' : 'Show Explanation'}
               </button>
@@ -392,9 +392,9 @@ const SubjectDetail = () => {
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="mt-3 p-3 rounded-lg bg-indigo-500/5 border border-indigo-500/10">
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    <span className="text-indigo-400 font-semibold">Explanation: </span>
+                <div className="mt-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    <span className="text-blue-400 font-semibold">Explanation: </span>
                     {q.explanation}
                   </p>
                 </div>
@@ -411,10 +411,10 @@ const SubjectDetail = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.03 }}
-        className="glass-card rounded-xl border border-white/5 p-4 hover:border-white/10 transition-all"
+        className="glass-card rounded-xl border border-white/[0.06] p-4 hover:border-white/[0.09] transition-all"
       >
         <div className="flex items-start justify-between gap-3 mb-3">
-          <p className="text-sm text-slate-200 font-medium flex-1">{q.question}</p>
+          <p className="text-sm text-zinc-200 font-medium flex-1">{q.question}</p>
           <div className="flex items-center gap-2 shrink-0">
             <span className={`text-[10px] px-2 py-0.5 rounded-full ${diff.bg} ${diff.text} border ${diff.border} font-medium`}>
               {q.difficulty}
@@ -434,7 +434,7 @@ const SubjectDetail = () => {
         </div>
         <button
           onClick={() => setExpandedQuestion(isExpanded ? null : q.id)}
-          className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+          className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
         >
           {isExpanded ? 'Hide Answer' : 'Show Answer'}
         </button>
@@ -446,9 +446,9 @@ const SubjectDetail = () => {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden"
             >
-              <div className="mt-3 p-3 rounded-lg bg-indigo-500/5 border border-indigo-500/10">
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <span className="text-indigo-400 font-semibold">Answer: </span>
+              <div className="mt-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  <span className="text-blue-400 font-semibold">Answer: </span>
                   {q.answer}
                 </p>
               </div>
@@ -465,29 +465,29 @@ const SubjectDetail = () => {
         return (
           <div>
             <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <span className="text-xs text-slate-500">Difficulty:</span>
+              <span className="text-xs text-zinc-500">Difficulty:</span>
               {['all', 'easy', 'medium', 'hard'].map(d => (
                 <button
                   key={d}
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                      : 'bg-slate-900/40 text-slate-400 border border-white/5 hover:border-white/10'
+                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
                   {d === 'all' ? 'All' : d.charAt(0).toUpperCase() + d.slice(1)}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-slate-500 mb-4">{practiceQuestions.length} questions found</p>
+            <p className="text-xs text-zinc-500 mb-4">{practiceQuestions.length} questions found</p>
             <div className="space-y-3">
               {practiceQuestions.map((q, i) => renderQuestionCard(q, i))}
             </div>
             {practiceQuestions.length === 0 && (
               <div className="text-center py-12">
-                <Target className="h-10 w-10 text-slate-600 mx-auto mb-3" />
-                <p className="text-sm text-slate-400">No practice questions available for this filter</p>
+                <Target className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
+                <p className="text-sm text-zinc-400">No practice questions available for this filter</p>
               </div>
             )}
           </div>
@@ -497,29 +497,29 @@ const SubjectDetail = () => {
         return (
           <div>
             <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <span className="text-xs text-slate-500">Difficulty:</span>
+              <span className="text-xs text-zinc-500">Difficulty:</span>
               {['all', 'easy', 'medium', 'hard'].map(d => (
                 <button
                   key={d}
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                      : 'bg-slate-900/40 text-slate-400 border border-white/5 hover:border-white/10'
+                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
                   {d === 'all' ? 'All' : d.charAt(0).toUpperCase() + d.slice(1)}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-slate-500 mb-4">{importantQuestions.length} important questions</p>
+            <p className="text-xs text-zinc-500 mb-4">{importantQuestions.length} important questions</p>
             <div className="space-y-3">
               {importantQuestions.map((q, i) => renderQuestionCard(q, i))}
             </div>
             {importantQuestions.length === 0 && (
               <div className="text-center py-12">
-                <Award className="h-10 w-10 text-slate-600 mx-auto mb-3" />
-                <p className="text-sm text-slate-400">No important questions available for this filter</p>
+                <Award className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
+                <p className="text-sm text-zinc-400">No important questions available for this filter</p>
               </div>
             )}
           </div>
@@ -534,16 +534,16 @@ const SubjectDetail = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                className="glass-card rounded-xl border border-white/5 p-5 hover:border-white/10 transition-all"
+                className="glass-card rounded-xl border border-white/[0.06] p-5 hover:border-white/[0.09] transition-all"
               >
                 <div className="flex items-start gap-3 mb-3">
                   <div className="w-8 h-8 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center shrink-0">
                     <MessageSquare className="h-4 w-4 text-pink-400" />
                   </div>
-                  <p className="text-sm text-slate-200 font-medium">{item.question}</p>
+                  <p className="text-sm text-zinc-200 font-medium">{item.question}</p>
                 </div>
-                <div className="ml-11 p-3 rounded-lg bg-slate-900/40 border border-white/5">
-                  <p className="text-xs text-slate-400 leading-relaxed">{item.answer}</p>
+                <div className="ml-11 p-3 rounded-lg bg-[#0E0F12] border border-white/[0.06]">
+                  <p className="text-xs text-zinc-400 leading-relaxed">{item.answer}</p>
                 </div>
                 <div className="ml-11 mt-2">
                   <span className={`text-[10px] px-2 py-0.5 rounded-full ${
@@ -557,8 +557,8 @@ const SubjectDetail = () => {
               </motion.div>
             )) : (
               <div className="text-center py-12">
-                <MessageSquare className="h-10 w-10 text-slate-600 mx-auto mb-3" />
-                <p className="text-sm text-slate-400">Interview questions for this course will be available soon</p>
+                <MessageSquare className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
+                <p className="text-sm text-zinc-400">Interview questions for this course will be available soon</p>
               </div>
             )}
           </div>
@@ -568,29 +568,29 @@ const SubjectDetail = () => {
         return (
           <div>
             <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <span className="text-xs text-slate-500">Difficulty:</span>
+              <span className="text-xs text-zinc-500">Difficulty:</span>
               {['all', 'easy', 'medium', 'hard'].map(d => (
                 <button
                   key={d}
                   onClick={() => setSelectedDifficulty(d)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                     selectedDifficulty === d
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                      : 'bg-slate-900/40 text-slate-400 border border-white/5 hover:border-white/10'
+                      ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                      : 'bg-[#0E0F12] text-zinc-400 border border-white/[0.06] hover:border-white/[0.09]'
                   }`}
                 >
                   {d === 'all' ? 'All' : d.charAt(0).toUpperCase() + d.slice(1)}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-slate-500 mb-4">{mcqs.length} MCQs found</p>
+            <p className="text-xs text-zinc-500 mb-4">{mcqs.length} MCQs found</p>
             <div className="space-y-3">
               {mcqs.map((q, i) => renderQuestionCard(q, i, true))}
             </div>
             {mcqs.length === 0 && (
               <div className="text-center py-12">
-                <CheckCircle className="h-10 w-10 text-slate-600 mx-auto mb-3" />
-                <p className="text-sm text-slate-400">No MCQs available for this filter</p>
+                <CheckCircle className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
+                <p className="text-sm text-zinc-400">No MCQs available for this filter</p>
               </div>
             )}
           </div>
@@ -605,12 +605,12 @@ const SubjectDetail = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="glass-card rounded-xl border border-white/5 p-5 hover:border-white/10 transition-all group"
+                className="glass-card rounded-xl border border-white/[0.06] p-5 hover:border-white/[0.09] transition-all group"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <h3 className="font-semibold text-white text-sm mb-1">{test.title}</h3>
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mb-3">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500 mb-3">
                       <span>{test.totalQuestions} Questions</span>
                       <span>{test.duration}</span>
                       <span className={`px-2 py-0.5 rounded-full ${
@@ -623,7 +623,7 @@ const SubjectDetail = () => {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {test.topics.map((topic, j) => (
-                        <span key={j} className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-slate-400">
+                        <span key={j} className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-zinc-400">
                           {topic}
                         </span>
                       ))}
@@ -631,7 +631,7 @@ const SubjectDetail = () => {
                   </div>
                   <button
                     onClick={() => navigate('/aptitude/quiz/quantitative')}
-                    className="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all"
+                    className="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all"
                   >
                     Start Test
                   </button>
@@ -650,7 +650,7 @@ const SubjectDetail = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                className="glass-card rounded-xl border border-white/5 p-5 hover:border-white/10 transition-all"
+                className="glass-card rounded-xl border border-white/[0.06] p-5 hover:border-white/[0.09] transition-all"
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <h3 className="font-semibold text-white text-sm">{q.title}</h3>
@@ -658,14 +658,14 @@ const SubjectDetail = () => {
                     {q.difficulty}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mb-3">{q.description.substring(0, 120)}...</p>
+                <p className="text-xs text-zinc-400 mb-3">{q.description.substring(0, 120)}...</p>
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-slate-400">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/50 text-zinc-400">
                     Multiple Languages
                   </span>
                   <button
                     onClick={() => navigate('/coding/subject', { state: { question: q } })}
-                    className="ml-auto px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all flex items-center gap-1.5"
+                    className="ml-auto px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5"
                   >
                     <Code className="h-3.5 w-3.5" /> Solve Now
                   </button>
@@ -681,24 +681,24 @@ const SubjectDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       {/* Header */}
-      <div className="relative overflow-hidden border-b border-white/5">
+      <div className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <BackButton fallbackTo={`/hub/course/${courseId}`} label="Back" />
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Link to="/hub" className="hover:text-slate-300 transition-colors">Course Library</Link>
+            <div className="flex items-center gap-2 text-xs text-zinc-500">
+              <Link to="/hub" className="hover:text-zinc-300 transition-colors">Course Library</Link>
               <ChevronRight className="h-3 w-3" />
-              <Link to={`/hub/course/${courseId}`} className="hover:text-slate-300 transition-colors">{course.shortName}</Link>
+              <Link to={`/hub/course/${courseId}`} className="hover:text-zinc-300 transition-colors">{course.shortName}</Link>
               <ChevronRight className="h-3 w-3" />
-              <span className="text-slate-300">{subjectName}</span>
+              <span className="text-zinc-300">{subjectName}</span>
             </div>
           </div>
 
           <h1 className="text-xl sm:text-2xl font-bold mb-1">{subjectName}</h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-500">
             {course.shortName} — {practiceQuestions.length + mcqs.length + interviewQuestions.length} Questions Available
           </p>
         </div>
@@ -725,13 +725,13 @@ const SubjectDetail = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
                       activeTab === tab.id
-                        ? 'bg-indigo-600/15 text-white border border-indigo-500/20'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                        ? 'bg-blue-500/10 text-white border border-blue-500/20'
+                        : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
                     <span className="flex-1 text-left">{tab.label}</span>
-                    <span className="text-[10px] text-slate-500">{count}</span>
+                    <span className="text-[10px] text-zinc-500">{count}</span>
                   </button>
                 );
               })}
@@ -741,14 +741,14 @@ const SubjectDetail = () => {
           {/* Main Content */}
           <div className="flex-1 min-w-0">
             <div className="mb-4 flex items-center justify-between gap-3 flex-wrap">
-              <h2 className="text-sm font-semibold text-slate-300">
+              <h2 className="text-sm font-semibold text-zinc-300">
                 {TABS.find(t => t.id === activeTab)?.label}
               </h2>
               {['practice', 'important', 'interview', 'mcqs', 'mock', 'coding'].includes(activeTab) && (
                 <button
                   onClick={() => handleGenerateWithAI(activeTab)}
                   disabled={aiLoading}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {aiLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                   {aiLoading ? 'Generating...' : 'Generate Fresh with AI'}

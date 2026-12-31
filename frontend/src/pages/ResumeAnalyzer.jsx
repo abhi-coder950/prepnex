@@ -98,9 +98,9 @@ const ResumeAnalyzer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="AI Resume Reviewer" />
 
         <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-left space-y-8">
@@ -109,26 +109,26 @@ const ResumeAnalyzer = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left: Drop zone upload container */}
             <div className="lg:col-span-1 space-y-6">
-              <div className="glass-card p-6 rounded-3xl space-y-6">
+              <div className="glass-card p-6 rounded-xl space-y-6">
                 <div className="text-left">
                   <h3 className="font-bold text-white text-base">Upload Document</h3>
-                  <p className="text-[10px] text-slate-400 mt-1">Provide a PDF, TXT, or Word resume below.</p>
+                  <p className="text-[10px] text-zinc-400 mt-1">Provide a PDF, TXT, or Word resume below.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* File input label area */}
-                  <label className="border border-dashed border-white/10 hover:border-indigo-500/30 bg-slate-950/20 p-8 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all group">
+                  <label className="border border-dashed border-white/[0.09] hover:border-blue-500/25 bg-[#0C0D10]/20 p-8 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all group">
                     <input
                       type="file"
                       onChange={handleFileChange}
                       accept=".pdf,.txt,.docx,.doc"
                       className="hidden"
                     />
-                    <Upload className="h-8 w-8 text-slate-500 group-hover:text-indigo-400 mb-3 transition-colors" />
-                    <span className="text-xs font-semibold text-slate-300">
+                    <Upload className="h-8 w-8 text-zinc-500 group-hover:text-blue-400 mb-3 transition-colors" />
+                    <span className="text-xs font-semibold text-zinc-300">
                       {file ? file.name : 'Select Resume File'}
                     </span>
-                    <span className="text-[9px] text-slate-500 mt-1">PDF, TXT or DOCX up to 5MB</span>
+                    <span className="text-[9px] text-zinc-500 mt-1">PDF, TXT or DOCX up to 5MB</span>
                   </label>
 
                   {/* Inline Error Message */}
@@ -160,9 +160,9 @@ const ResumeAnalyzer = () => {
               </div>
 
               {/* Upload History list */}
-              <div className="glass-card p-6 rounded-3xl space-y-4">
+              <div className="glass-card p-6 rounded-xl space-y-4">
                 <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                  <History className="h-4.5 w-4.5 text-indigo-400" />
+                  <History className="h-4.5 w-4.5 text-blue-400" />
                   Review History
                 </h3>
 
@@ -176,23 +176,23 @@ const ResumeAnalyzer = () => {
                       <button
                         key={h._id}
                         onClick={() => { setAnalysis(h); setError(''); }}
-                        className="w-full text-left p-3 rounded-xl bg-slate-950/20 hover:bg-slate-950/40 border border-white/5 hover:border-white/10 transition-all flex items-center justify-between gap-3 group"
+                        className="w-full text-left p-3 rounded-xl bg-[#0C0D10]/20 hover:bg-[#0C0D10] border border-white/[0.06] hover:border-white/[0.09] transition-all flex items-center justify-between gap-3 group"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-slate-200 truncate group-hover:text-indigo-300 transition-colors">
+                          <p className="text-xs font-semibold text-zinc-200 truncate group-hover:text-blue-300 transition-colors">
                             {h.fileName}
                           </p>
-                          <p className="text-[9px] text-slate-500 mt-0.5">
+                          <p className="text-[9px] text-zinc-500 mt-0.5">
                             {new Date(h.analyzedAt).toLocaleDateString()}
                           </p>
                         </div>
-                        <span className="text-xs font-bold text-indigo-400 shrink-0 bg-indigo-500/10 px-2 py-0.5 rounded">
+                        <span className="text-xs font-bold text-blue-400 shrink-0 bg-blue-500/10 px-2 py-0.5 rounded">
                           {h.score}/100
                         </span>
                       </button>
                     ))
                   ) : (
-                    <div className="text-slate-500 italic text-[10px] py-4 text-center">No uploads recorded.</div>
+                    <div className="text-zinc-500 italic text-[10px] py-4 text-center">No uploads recorded.</div>
                   )}
                 </div>
               </div>
@@ -204,22 +204,22 @@ const ResumeAnalyzer = () => {
                 <div className="space-y-6 animate-fade-in">
 
                   {/* Rating Header info */}
-                  <div className="glass-card p-8 rounded-3xl border-indigo-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+                  <div className="glass-card p-8 rounded-xl border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="text-left space-y-2">
-                      <div className="inline-flex items-center gap-1.5 bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">
+                      <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">
                         AI Score Report
                       </div>
                       <h2 className="text-xl font-bold text-white tracking-tight">{analysis.fileName}</h2>
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-zinc-400 leading-relaxed">
                         Analysis evaluated your resume against benchmark criteria (Structure, technical keynotes, and placement profiles).
                       </p>
                     </div>
 
                     {/* Circular Score Rating Meter */}
-                    <div className="relative w-24 h-24 flex items-center justify-center bg-slate-950/40 border border-white/5 rounded-3xl shrink-0">
+                    <div className="relative w-24 h-24 flex items-center justify-center bg-[#0C0D10] border border-white/[0.06] rounded-xl shrink-0">
                       <div className="text-center">
-                        <span className="text-3xl font-extrabold text-indigo-400">{analysis.score}</span>
-                        <p className="text-[8px] text-slate-400 uppercase tracking-wider font-bold mt-0.5">Score</p>
+                        <span className="text-3xl font-extrabold text-blue-400">{analysis.score}</span>
+                        <p className="text-[8px] text-zinc-400 uppercase tracking-wider font-bold mt-0.5">Score</p>
                       </div>
                     </div>
                   </div>
@@ -233,13 +233,13 @@ const ResumeAnalyzer = () => {
                         <CheckCircle2 className="h-4.5 w-4.5" />
                         Key Strengths
                       </h4>
-                      <ul className="space-y-2.5 text-xs text-slate-300">
+                      <ul className="space-y-2.5 text-xs text-zinc-300">
                         {analysis.keyStrengths?.map((s, idx) => (
                           <li key={idx} className="flex gap-2 items-start leading-relaxed">
                             <span className="text-emerald-500 mt-1 shrink-0">&#8226;</span>
                             <span>{s}</span>
                           </li>
-                        )) || <li className="italic text-slate-500">None logged</li>}
+                        )) || <li className="italic text-zinc-500">None logged</li>}
                       </ul>
                     </div>
 
@@ -249,13 +249,13 @@ const ResumeAnalyzer = () => {
                         <AlertTriangle className="h-4.5 w-4.5" />
                         Required Actions
                       </h4>
-                      <ul className="space-y-2.5 text-xs text-slate-300">
+                      <ul className="space-y-2.5 text-xs text-zinc-300">
                         {analysis.improvements?.map((imp, idx) => (
                           <li key={idx} className="flex gap-2 items-start leading-relaxed">
                             <span className="text-yellow-500 mt-1 shrink-0">&#8226;</span>
                             <span>{imp}</span>
                           </li>
-                        )) || <li className="italic text-slate-500">None logged</li>}
+                        )) || <li className="italic text-zinc-500">None logged</li>}
                       </ul>
                     </div>
                   </div>
@@ -265,13 +265,13 @@ const ResumeAnalyzer = () => {
                     {/* Missing Skills tags */}
                     {analysis.missingSkills && analysis.missingSkills.length > 0 && (
                       <div className="space-y-2">
-                        <h4 className="font-bold text-xs text-indigo-400 tracking-tight uppercase flex items-center gap-2">
+                        <h4 className="font-bold text-xs text-blue-400 tracking-tight uppercase flex items-center gap-2">
                           <ListTodo className="h-4.5 w-4.5" />
                           Recommended Placement Skills to Add
                         </h4>
                         <div className="flex flex-wrap gap-2 pt-1">
                           {analysis.missingSkills.map((sk, idx) => (
-                            <span key={idx} className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[10px] font-bold px-3 py-1 rounded-xl uppercase">
+                            <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1 rounded-xl uppercase">
                               {sk}
                             </span>
                           ))}
@@ -280,9 +280,9 @@ const ResumeAnalyzer = () => {
                     )}
 
                     {/* Summary feedback markdown */}
-                    <div className="space-y-2 pt-2 border-t border-white/5">
-                      <h4 className="font-bold text-xs text-slate-300 uppercase">AI Review Summary</h4>
-                      <div className="text-xs text-slate-400 leading-relaxed whitespace-pre-wrap bg-slate-950/20 p-4 rounded-xl border border-white/5">
+                    <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                      <h4 className="font-bold text-xs text-zinc-300 uppercase">AI Review Summary</h4>
+                      <div className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap bg-[#0C0D10]/20 p-4 rounded-xl border border-white/[0.06]">
                         {analysis.rawFeedback}
                       </div>
                     </div>
@@ -290,10 +290,10 @@ const ResumeAnalyzer = () => {
 
                 </div>
               ) : (
-                <div className="h-full border border-dashed border-white/5 rounded-3xl flex flex-col items-center justify-center p-12 text-slate-500 min-h-[400px]">
+                <div className="h-full border border-dashed border-white/[0.06] rounded-xl flex flex-col items-center justify-center p-12 text-zinc-500 min-h-[400px]">
                   <FileDown className="h-12 w-12 text-slate-700 mb-4" />
-                  <p className="text-sm font-semibold text-slate-400">No Assessment Loaded</p>
-                  <p className="text-xs text-slate-500 mt-1 max-w-xs text-center">
+                  <p className="text-sm font-semibold text-zinc-400">No Assessment Loaded</p>
+                  <p className="text-xs text-zinc-500 mt-1 max-w-xs text-center">
                     Select a resume from the review history or upload a document to get an automated grading report.
                   </p>
                 </div>

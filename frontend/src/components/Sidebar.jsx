@@ -5,111 +5,84 @@ import PrepNexLogo from './PrepNexLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Code, BookOpen, MessageSquare, FileText,
-  LogOut, ShieldCheck, ChevronDown, GraduationCap, Menu, X,
-  Search, User, Globe, Home, Building2, Bookmark
+  LogOut, ShieldCheck, Menu, X, User, Globe, Home,
+  Building2, Bookmark, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 
 const NAV_SECTIONS = [
   {
-    label: 'Overview',
+    label: 'Workspace',
     items: [
-      { name: 'Home', path: '/', icon: Home, color: 'emerald' },
-      { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, color: 'indigo' },
-    ]
+      { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+      { name: 'Course Library', path: '/hub', icon: Globe },
+      { name: 'Company Packs', path: '/hub/companies', icon: Building2 },
+      { name: 'Saved Questions', path: '/saved', icon: Bookmark },
+    ],
   },
   {
-    label: 'Course Library',
+    label: 'Preparation',
     items: [
-      { name: 'Course Library', path: '/hub', icon: Globe, color: 'cyan' },
-      { name: 'Company Packs', path: '/hub/companies', icon: Building2, color: 'indigo' },
-      { name: 'Saved Questions', path: '/saved', icon: Bookmark, color: 'amber' },
-      { name: 'My Profile', path: '/profile', icon: User, color: 'violet' },
-    ]
+      { name: 'Aptitude', path: '/aptitude', icon: BookOpen },
+      { name: 'Coding Arena', path: '/coding', icon: Code },
+      { name: 'Resume Review', path: '/resume', icon: FileText },
+      { name: 'Interview Prep', path: '/interview', icon: MessageSquare },
+    ],
   },
   {
-    label: 'PrepNex Tools',
+    label: 'Account',
     items: [
-      { name: 'Aptitude', path: '/aptitude', icon: BookOpen, color: 'indigo' },
-      { name: 'Coding', path: '/coding', icon: Code, color: 'purple' },
-      { name: 'Resume', path: '/resume', icon: FileText, color: 'cyan' },
-      { name: 'Interview', path: '/interview', icon: MessageSquare, color: 'pink' },
-    ]
-  }
+      { name: 'My Profile', path: '/profile', icon: User },
+      { name: 'Landing Page', path: '/', icon: Home },
+    ],
+  },
 ];
 
-const colorMap = {
-  indigo: 'text-indigo-400', violet: 'text-violet-400', sky: 'text-sky-400',
-  blue: 'text-blue-400', emerald: 'text-emerald-400', amber: 'text-amber-400',
-  orange: 'text-orange-400', rose: 'text-rose-400', cyan: 'text-cyan-400',
-  teal: 'text-teal-400', green: 'text-green-400', lime: 'text-lime-400',
-  pink: 'text-pink-400', purple: 'text-purple-400', red: 'text-red-400',
-  gray: 'text-slate-400'
-};
-
-const SidebarSection = ({ section, collapsed }) => {
-  const [open, setOpen] = useState(true);
-
-  return (
-    <div className="mb-2">
-      {!collapsed && (
-        <button
-          onClick={() => setOpen(o => !o)}
-          className="flex items-center justify-between w-full px-4 py-1.5 mb-1 text-[9px] font-bold text-slate-500 uppercase tracking-widest hover:text-slate-400 transition-colors"
-        >
-          {section.label}
-          <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${open ? '' : '-rotate-90'}`} />
-        </button>
-      )}
-      <AnimatePresence initial={false}>
-        {(open || collapsed) && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden space-y-0.5"
-          >
-            {section.items.map((item) => {
-              const Icon = item.icon;
-              const iconColor = colorMap[item.color] || 'text-slate-400';
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  title={collapsed ? item.name : undefined}
-                  className={({ isActive }) => `
-                    flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 group relative
-                    ${isActive
-                      ? 'bg-indigo-600/15 text-white'
-                      : 'hover:bg-white/5 text-slate-400 hover:text-slate-200'}
-                    ${collapsed ? 'justify-center' : ''}
-                  `}
-                >
-                  {({ isActive }) => (
-                    <>
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeNav"
-                          className="absolute inset-0 rounded-xl bg-indigo-600/15 border border-indigo-500/20"
-                          transition={{ duration: 0.2 }}
-                        />
-                      )}
-                      <Icon className={`h-4 w-4 relative z-10 shrink-0 ${isActive ? iconColor : 'text-slate-500 group-hover:' + iconColor}`} />
-                      {!collapsed && <span className="relative z-10">{item.name}</span>}
-                      {isActive && !collapsed && (
-                        <div className={`ml-auto w-1.5 h-1.5 rounded-full ${iconColor.replace('text-', 'bg-')} relative z-10`} />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
-          </motion.div>
+const SidebarNav = ({ collapsed, onNavigate }) => (
+  <nav className="flex-1 px-2.5 py-3 overflow-y-auto overflow-x-hidden space-y-5">
+    {NAV_SECTIONS.map((section) => (
+      <div key={section.label}>
+        {!collapsed && (
+          <p className="px-2.5 mb-1.5 text-[11px] font-medium text-zinc-500">
+            {section.label}
+          </p>
         )}
-      </AnimatePresence>
-    </div>
-  );
-};
+        <div className="space-y-0.5">
+          {section.items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                onClick={onNavigate}
+                title={collapsed ? item.name : undefined}
+                className={({ isActive }) =>
+                  `flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors duration-150 ${
+                    isActive
+                      ? 'bg-white/[0.08] text-zinc-50'
+                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
+                  } ${collapsed ? 'justify-center px-0' : ''}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? 'text-blue-400' : 'text-zinc-500'
+                      }`}
+                      strokeWidth={1.75}
+                    />
+                    {!collapsed && <span className="truncate">{item.name}</span>}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </nav>
+);
 
 const Sidebar = () => {
   const { user, logout } = useAuth();
@@ -122,89 +95,119 @@ const Sidebar = () => {
     navigate('/login');
   };
 
-  const sidebarContent = (
-    <div className={`flex flex-col h-full transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
-      {/* Brand */}
-      <div className={`flex items-center h-16 border-b border-slate-800/80 shrink-0 ${collapsed ? 'justify-center px-3' : 'gap-2 px-5'}`}>
-        {collapsed ? (
-          <div className="w-8 h-8 rounded-xl bg-indigo-600/15 border border-indigo-500/30 flex items-center justify-center shrink-0">
-            <GraduationCap className="h-4 w-4 text-indigo-400" />
-          </div>
-        ) : (
-          <Link to="/" className="flex-1 min-w-0">
-            <PrepNexLogo size="sm" showSubtitle />
-          </Link>
-        )}
-        <button
-          onClick={() => setCollapsed(c => !c)}
-          className="hidden lg:flex ml-auto p-1.5 rounded-lg hover:bg-white/5 text-slate-500 hover:text-slate-300 transition-colors shrink-0"
-        >
-          <Menu className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 px-2 py-4 overflow-y-auto overflow-x-hidden scrollbar-thin">
-        {NAV_SECTIONS.map((section) => (
-          <SidebarSection key={section.label} section={section} collapsed={collapsed} />
-        ))}
-
-        {/* Admin */}
-        {user?.role === 'admin' && (
-          <div className="mt-2 pt-2 border-t border-slate-800/60">
-            <NavLink
-              to="/admin"
-              className={({ isActive }) => `flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all ${isActive ? 'bg-purple-600/15 text-purple-300' : 'hover:bg-white/5 text-slate-400'} ${collapsed ? 'justify-center' : ''}`}
-              title={collapsed ? 'Admin Panel' : undefined}
-            >
-              <ShieldCheck className="h-4 w-4 text-purple-400 shrink-0" />
-              {!collapsed && <span>Admin Panel</span>}
-            </NavLink>
-          </div>
-        )}
-      </nav>
-
-      {/* User footer */}
-      <div className={`border-t border-slate-800/80 p-3 shrink-0 ${collapsed ? 'flex justify-center' : ''}`}>
-        {!collapsed && (
-          <Link to="/profile" className="flex items-center gap-2.5 mb-2.5 p-1 rounded-xl hover:bg-white/5 transition-colors group">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
-              {user?.name?.charAt(0).toUpperCase() || 'U'}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-slate-200 truncate group-hover:text-indigo-400 transition-colors">{user?.name}</p>
-              <p className="text-[10px] text-slate-500 truncate">{user?.email}</p>
-            </div>
-          </Link>
-        )}
-        <button
-          onClick={handleLogout}
-          title="Sign Out"
-          className={`flex items-center gap-2 py-2 px-3 rounded-xl text-xs font-medium text-slate-400 hover:text-red-400 hover:bg-red-500/10 border border-slate-800 hover:border-red-500/20 transition-all ${collapsed ? 'justify-center w-full' : 'w-full'}`}
-        >
-          <LogOut className="h-4 w-4 shrink-0" />
-          {!collapsed && 'Sign Out'}
-        </button>
-      </div>
-    </div>
-  );
-
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className={`hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col glass-card border-r border-slate-800 text-slate-300 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
-        {sidebarContent}
+      <aside
+        className={`hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col bg-[#0E0F12] border-r border-white/[0.06] transition-[width] duration-200 ease-out ${
+          collapsed ? 'w-[60px]' : 'w-60'
+        }`}
+      >
+        {/* Brand */}
+        <div
+          className={`flex items-center h-14 border-b border-white/[0.06] shrink-0 ${
+            collapsed ? 'justify-center px-2' : 'justify-between px-4'
+          }`}
+        >
+          <Link to="/" className="min-w-0">
+            {collapsed ? (
+              <div className="w-6 h-6 rounded-[6px] bg-zinc-50 text-zinc-950 flex items-center justify-center">
+                <span className="text-[11px] font-bold">P</span>
+              </div>
+            ) : (
+              <PrepNexLogo size="sm" />
+            )}
+          </Link>
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={() => setCollapsed(true)}
+              aria-label="Collapse sidebar"
+              className="p-1 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors"
+            >
+              <PanelLeftClose className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {collapsed && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={() => setCollapsed(false)}
+              aria-label="Expand sidebar"
+              className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors"
+            >
+              <PanelLeftOpen className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
+        <SidebarNav collapsed={collapsed} />
+
+        {user?.role === 'admin' && (
+          <div className="px-2.5 pb-2">
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors ${
+                  isActive
+                    ? 'bg-white/[0.08] text-zinc-50'
+                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
+                } ${collapsed ? 'justify-center px-0' : ''}`
+              }
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0 text-blue-400" strokeWidth={1.75} />
+              {!collapsed && <span>Admin</span>}
+            </NavLink>
+          </div>
+        )}
+
+        {/* User Footer */}
+        <div className="border-t border-white/[0.06] p-2.5 shrink-0">
+          {!collapsed && (
+            <Link
+              to="/profile"
+              className="flex items-center gap-2.5 px-2 py-1.5 mb-1 rounded-md hover:bg-white/[0.04] transition-colors"
+            >
+              <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-[11px] font-medium text-zinc-200 shrink-0">
+                {user?.name?.charAt(0).toUpperCase() || 'U'}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[12px] font-medium text-zinc-200 truncate leading-tight">
+                  {user?.name || 'Student'}
+                </p>
+                <p className="text-[11px] text-zinc-500 truncate leading-tight">
+                  {user?.email}
+                </p>
+              </div>
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={handleLogout}
+            title="Sign out"
+            className={`flex items-center gap-2 py-1.5 px-2.5 rounded-md text-[12px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] transition-colors w-full ${
+              collapsed ? 'justify-center px-0' : ''
+            }`}
+          >
+            <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+            {!collapsed && <span>Sign out</span>}
+          </button>
+        </div>
       </aside>
 
-      {/* Mobile Toggle Button */}
+      {/* Mobile Menu Trigger */}
       <button
+        type="button"
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-40 p-2.5 rounded-xl glass-card border border-slate-800 text-slate-400 hover:text-slate-200"
+        aria-label="Open navigation"
+        className="lg:hidden fixed top-2.5 left-3 z-40 p-2 rounded-md bg-[#111216] border border-white/[0.08] text-zinc-300 hover:text-zinc-50 transition-colors"
       >
-        <Menu className="h-5 w-5" />
+        <Menu className="h-4 w-4" />
       </button>
 
-      {/* Mobile Overlay Sidebar */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -212,48 +215,48 @@ const Sidebar = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+              transition={{ duration: 0.15 }}
+              className="lg:hidden fixed inset-0 z-40 bg-black/70"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
-              initial={{ x: -280 }}
+              initial={{ x: -272 }}
               animate={{ x: 0 }}
-              exit={{ x: -280 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="lg:hidden fixed inset-y-0 left-0 z-50 w-72 glass-card border-r border-slate-800 text-slate-300"
+              exit={{ x: -272 }}
+              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+              className="lg:hidden fixed inset-y-0 left-0 z-50 w-64 bg-[#0E0F12] border-r border-white/[0.08] flex flex-col"
             >
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="absolute top-4 right-4 p-2 rounded-lg hover:bg-white/5 text-slate-400"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <div className="flex flex-col h-full w-72">
-                {/* Brand - mobile */}
-                <div className="flex items-center h-16 px-5 border-b border-slate-800/80">
-                  <Link to="/" onClick={() => setMobileOpen(false)}>
-                    <PrepNexLogo size="sm" showSubtitle />
-                  </Link>
-                </div>
-                <nav className="flex-1 px-2 py-4 overflow-y-auto" onClick={() => setMobileOpen(false)}>
-                  {NAV_SECTIONS.map((section) => (
-                    <SidebarSection key={section.label} section={section} collapsed={false} />
-                  ))}
-                </nav>
-                <div className="p-3 border-t border-slate-800/80">
-                  <div className="flex items-center gap-2.5 mb-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-xs">
-                      {user?.name?.charAt(0).toUpperCase() || 'U'}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-slate-200 truncate">{user?.name}</p>
-                      <p className="text-[10px] text-slate-500 truncate">{user?.email}</p>
-                    </div>
+              <div className="flex items-center justify-between h-14 px-4 border-b border-white/[0.06]">
+                <Link to="/" onClick={() => setMobileOpen(false)}>
+                  <PrepNexLogo size="sm" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation"
+                  className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
+              <div className="p-3 border-t border-white/[0.06]">
+                <div className="flex items-center gap-2.5 px-2 py-1.5 mb-1.5">
+                  <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-[11px] font-medium text-zinc-200 shrink-0">
+                    {user?.name?.charAt(0).toUpperCase() || 'U'}
                   </div>
-                  <button onClick={handleLogout} className="flex items-center gap-2 w-full py-2 px-3 rounded-xl text-xs font-medium text-slate-400 hover:text-red-400 hover:bg-red-500/10 border border-slate-800 hover:border-red-500/20 transition-all">
-                    <LogOut className="h-4 w-4" /> Sign Out
-                  </button>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[12px] font-medium text-zinc-200 truncate">{user?.name}</p>
+                    <p className="text-[11px] text-zinc-500 truncate">{user?.email}</p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 w-full py-1.5 px-2.5 rounded-md text-[12px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] transition-colors"
+                >
+                  <LogOut className="h-3.5 w-3.5" /> Sign out
+                </button>
               </div>
             </motion.aside>
           </>

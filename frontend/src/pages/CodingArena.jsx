@@ -342,14 +342,14 @@ const CodingArena = () => {
       case 'easy': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
       case 'medium': return 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20';
       case 'hard': return 'text-red-400 bg-red-500/10 border-red-500/20';
-      default: return 'text-slate-400 bg-slate-900 border-white/5';
+      default: return 'text-zinc-400 bg-[#111216] border-white/[0.06]';
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden flex flex-col h-screen">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden flex flex-col h-screen">
         <Navbar title="Interactive Coding Practice" />
 
         <div className="flex-1 overflow-hidden flex">
@@ -359,10 +359,10 @@ const CodingArena = () => {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-white tracking-tight">Coding Question Library</h2>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-zinc-400 mt-1">
                     Practice placement coding challenges. Get immediate evaluation.
                     {dataSource === 'local' && (
-                      <span className="ml-2 text-indigo-400 font-semibold">(Offline — {questions.length} problems)</span>
+                      <span className="ml-2 text-blue-400 font-semibold">(Offline — {questions.length} problems)</span>
                     )}
                   </p>
                 </div>
@@ -371,31 +371,31 @@ const CodingArena = () => {
               {/* Search & Filters */}
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search problems..."
-                    className="w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30"
+                    className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30"
                   />
                 </div>
                 <div className="relative">
-                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none" />
                   <select
                     value={filterCategory}
                     onChange={(e) => setFilterCategory(e.target.value)}
-                    className="bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-8 text-sm text-white focus:outline-none focus:border-indigo-500/50 appearance-none cursor-pointer"
+                    className="bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-8 text-sm text-white focus:outline-none focus:border-indigo-500/50 appearance-none cursor-pointer"
                   >
                     {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
                 </div>
-                <div className="flex gap-1 bg-slate-950/50 border border-white/10 rounded-xl p-1">
+                <div className="flex gap-1 bg-[#0C0D10] border border-white/[0.09] rounded-xl p-1">
                   {difficulties.map(d => (
                     <button
                       key={d}
                       onClick={() => setFilterDifficulty(d)}
-                      className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase transition-colors ${filterDifficulty === d ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-500 hover:text-slate-300'}`}
+                      className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase transition-colors ${filterDifficulty === d ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25' : 'text-zinc-500 hover:text-zinc-300'}`}
                     >
                       {d === 'All' ? 'All' : d}
                     </button>
@@ -404,7 +404,7 @@ const CodingArena = () => {
               </div>
 
               {/* Stats */}
-              <div className="flex items-center gap-4 text-[10px] font-bold text-slate-500 uppercase">
+              <div className="flex items-center gap-4 text-[10px] font-bold text-zinc-500 uppercase">
                 <span>{filteredQuestions.length} problems</span>
                 <span className="text-emerald-500">{filteredQuestions.filter(q => q.difficulty === 'easy').length} easy</span>
                 <span className="text-yellow-500">{filteredQuestions.filter(q => q.difficulty === 'medium').length} medium</span>
@@ -417,30 +417,30 @@ const CodingArena = () => {
                 </div>
               ) : filteredQuestions.length === 0 ? (
                 <div className="text-center py-20">
-                  <AlertCircle className="h-8 w-8 text-slate-500 mx-auto mb-3" />
-                  <p className="text-sm text-slate-400">No problems match your filters.</p>
+                  <AlertCircle className="h-8 w-8 text-zinc-500 mx-auto mb-3" />
+                  <p className="text-sm text-zinc-400">No problems match your filters.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {filteredQuestions.map((q) => (
-                    <div key={q._id} className="glass-card p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/20 transition-all text-left">
+                    <div key={q._id} className="glass-card p-5 rounded-2xl flex flex-col justify-between hover:border-blue-500/20 transition-all text-left">
                       <div className="space-y-3">
                         <div className="flex justify-between items-start">
                           <span className={`text-[10px] font-bold px-2 py-0.5 border rounded uppercase ${getDifficultyColor(q.difficulty)}`}>
                             {q.difficulty}
                           </span>
-                          <span className="text-[10px] text-slate-500 font-bold uppercase">{q.category}</span>
+                          <span className="text-[10px] text-zinc-500 font-bold uppercase">{q.category}</span>
                         </div>
                         <h3 className="font-semibold text-sm text-white">{q.title}</h3>
-                        <p className="text-slate-400 text-[11px] line-clamp-2 leading-relaxed">
+                        <p className="text-zinc-400 text-[11px] line-clamp-2 leading-relaxed">
                           {q.description.replace(/`([^`]+)`/g, '$1').substring(0, 120)}...
                         </p>
                       </div>
                       <button
                         onClick={() => selectQuestion(q._id)}
-                        className="w-full bg-slate-900 hover:bg-slate-800/80 border border-white/5 py-2 mt-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 group transition-all"
+                        className="w-full bg-[#111216] hover:bg-slate-800/80 border border-white/[0.06] py-2 mt-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 group transition-all"
                       >
-                        <Code className="h-4 w-4 text-indigo-400" />
+                        <Code className="h-4 w-4 text-blue-400" />
                         Solve Challenge
                       </button>
                     </div>
@@ -451,22 +451,22 @@ const CodingArena = () => {
           ) : (
             <div className="flex-1 flex overflow-hidden">
               {/* Left Pane: Challenge Description */}
-              <div className="w-1/2 border-r border-slate-800/80 flex flex-col h-full bg-[#090D18]">
-                <div className="px-6 h-12 shrink-0 border-b border-slate-800/60 flex items-center justify-between bg-slate-950/20">
-                  <button onClick={() => setActiveQuestion(null)} className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
+              <div className="w-1/2 border-r border-white/[0.06] flex flex-col h-full bg-[#090D18]">
+                <div className="px-6 h-12 shrink-0 border-b border-white/[0.06] flex items-center justify-between bg-[#0C0D10]/20">
+                  <button onClick={() => setActiveQuestion(null)} className="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5">
                     <ChevronLeft className="h-4 w-4" />
                     Back to Library
                   </button>
                   <div className="flex items-center gap-3">
                     {filteredQuestions.length > 0 && (
-                      <span className="text-[10px] text-slate-500 font-semibold">
+                      <span className="text-[10px] text-zinc-500 font-semibold">
                         {getCurrentProblemNumber().current} / {getCurrentProblemNumber().total}
                       </span>
                     )}
                     <span className={`text-[10px] font-bold px-2.5 py-0.5 border rounded uppercase ${getDifficultyColor(activeQuestion.difficulty)}`}>
                       {activeQuestion.difficulty}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-bold uppercase">{activeQuestion.category}</span>
+                    <span className="text-[10px] text-zinc-500 font-bold uppercase">{activeQuestion.category}</span>
                   </div>
                 </div>
 
@@ -475,28 +475,28 @@ const CodingArena = () => {
                     <h2 className="text-lg font-bold text-white mb-2">{activeQuestion.title}</h2>
                   </div>
 
-                  <div className="space-y-3 bg-slate-950/20 border border-white/5 p-4 rounded-xl text-slate-300">
+                  <div className="space-y-3 bg-[#0C0D10]/20 border border-white/[0.06] p-4 rounded-xl text-zinc-300">
                     <p className="whitespace-pre-wrap">{activeQuestion.description}</p>
                   </div>
 
                   {activeQuestion.inputFormat && (
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Input Format</h4>
-                      <p className="text-slate-400">{activeQuestion.inputFormat}</p>
+                      <p className="text-zinc-400">{activeQuestion.inputFormat}</p>
                     </div>
                   )}
 
                   {activeQuestion.outputFormat && (
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Output Format</h4>
-                      <p className="text-slate-400">{activeQuestion.outputFormat}</p>
+                      <p className="text-zinc-400">{activeQuestion.outputFormat}</p>
                     </div>
                   )}
 
                   {activeQuestion.constraints && (
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Constraints</h4>
-                      <pre className="font-mono text-slate-400 bg-slate-950/40 p-2.5 border border-white/5 rounded-lg whitespace-pre-wrap">
+                      <pre className="font-mono text-zinc-400 bg-[#0C0D10] p-2.5 border border-white/[0.06] rounded-lg whitespace-pre-wrap">
                         {activeQuestion.constraints}
                       </pre>
                     </div>
@@ -505,13 +505,13 @@ const CodingArena = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Sample Input</h4>
-                      <pre className="font-mono text-[10px] text-slate-300 bg-slate-950/60 p-3 border border-white/5 rounded-xl whitespace-pre-wrap">
+                      <pre className="font-mono text-[10px] text-zinc-300 bg-[#0C0D10] p-3 border border-white/[0.06] rounded-xl whitespace-pre-wrap">
                         {activeQuestion.sampleInput}
                       </pre>
                     </div>
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Sample Output</h4>
-                      <pre className="font-mono text-[10px] text-slate-300 bg-slate-950/60 p-3 border border-white/5 rounded-xl whitespace-pre-wrap">
+                      <pre className="font-mono text-[10px] text-zinc-300 bg-[#0C0D10] p-3 border border-white/[0.06] rounded-xl whitespace-pre-wrap">
                         {activeQuestion.sampleOutput}
                       </pre>
                     </div>
@@ -520,7 +520,7 @@ const CodingArena = () => {
                   {activeQuestion.explanation && (
                     <div className="space-y-1.5">
                       <h4 className="font-bold text-white">Explanation</h4>
-                      <div className="bg-indigo-500/5 border border-indigo-500/20 p-4 rounded-xl text-slate-300 text-xs leading-relaxed">
+                      <div className="bg-white/[0.03] border border-blue-500/20 p-4 rounded-xl text-zinc-300 text-xs leading-relaxed">
                         {activeQuestion.explanation}
                       </div>
                     </div>
@@ -529,14 +529,14 @@ const CodingArena = () => {
               </div>
 
               {/* Right Pane: Code Editor and Console */}
-              <div className="w-1/2 flex flex-col h-full bg-[#070A13]">
-                <div className="px-6 h-12 shrink-0 border-b border-slate-800/60 bg-slate-950/20 flex items-center justify-between">
+              <div className="w-1/2 flex flex-col h-full bg-[#09090B]">
+                <div className="px-6 h-12 shrink-0 border-b border-white/[0.06] bg-[#0C0D10]/20 flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <span className="text-xs font-semibold text-slate-300">Editor Setup</span>
+                    <span className="text-xs font-semibold text-zinc-300">Editor Setup</span>
                     <select
                       value={language}
                       onChange={(e) => handleLanguageChange(e.target.value)}
-                      className="bg-slate-900 border border-white/10 px-2.5 py-1 rounded text-xs text-slate-300 outline-none"
+                      className="bg-[#111216] border border-white/[0.09] px-2.5 py-1 rounded text-xs text-zinc-300 outline-none"
                     >
                       <option value="c">C</option>
                       <option value="cpp">C++</option>
@@ -548,65 +548,65 @@ const CodingArena = () => {
 
                   <div className="flex gap-2">
                     <button onClick={handleResetCode}
-                      className="bg-slate-900 hover:bg-slate-800/80 border border-white/5 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      className="bg-[#111216] hover:bg-slate-800/80 border border-white/[0.06] text-zinc-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                       <RotateCcw className="h-3.5 w-3.5" />
                       Reset
                     </button>
                     <button onClick={handleGetAiHint} disabled={isLoadingHint}
-                      className="bg-purple-950/40 hover:bg-purple-900/40 border border-purple-500/20 text-purple-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
-                      {isLoadingHint ? <Loader2 className="h-3.5 w-3.5 animate-spin text-purple-400" /> : <Sparkles className="h-3.5 w-3.5 text-purple-400" />}
+                      className="bg-purple-950/40 hover:bg-purple-900/40 border border-white/[0.08] text-zinc-200 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      {isLoadingHint ? <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-300" /> : <Sparkles className="h-3.5 w-3.5 text-zinc-300" />}
                       AI Hint
                     </button>
                     <button onClick={handleRun} disabled={isRunning || isSubmitting}
-                      className="bg-slate-900 hover:bg-slate-800/80 border border-white/5 text-slate-300 px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      className="bg-[#111216] hover:bg-slate-800/80 border border-white/[0.06] text-zinc-300 px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                       {isRunning ? <Loader2 className="h-3 w-3 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
                       Run Code
                     </button>
                     <button onClick={handleSubmit} disabled={isRunning || isSubmitting}
-                      className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      className="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                       {isSubmitting ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                       Submit
                     </button>
                   </div>
                 </div>
 
-                <div className="flex-1 relative bg-slate-950/30">
+                <div className="flex-1 relative bg-[#0C0D10]/30">
                   <textarea
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     spellCheck="false"
-                    className="w-full h-full p-6 font-mono text-xs text-slate-200 bg-transparent border-none outline-none resize-none focus:ring-0 leading-normal"
+                    className="w-full h-full p-6 font-mono text-xs text-zinc-200 bg-transparent border-none outline-none resize-none focus:ring-0 leading-normal"
                     style={{ tabSize: 2 }}
                   />
                 </div>
 
                 {/* Console Panel */}
-                <div className="h-64 border-t border-slate-800/80 flex flex-col bg-[#090D18]">
-                  <div className="h-10 border-b border-slate-800/60 bg-slate-950/40 px-4 flex items-center gap-2">
+                <div className="h-64 border-t border-white/[0.06] flex flex-col bg-[#090D18]">
+                  <div className="h-10 border-b border-white/[0.06] bg-[#0C0D10] px-4 flex items-center gap-2">
                     <button onClick={() => setConsoleTab('input')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${consoleTab === 'input' ? 'bg-slate-800/80 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${consoleTab === 'input' ? 'bg-slate-800/80 text-white' : 'text-zinc-400 hover:text-zinc-200'}`}>
                       Custom Testcase
                     </button>
                     <button onClick={() => setConsoleTab('run')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'run' ? 'bg-slate-800/80 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'run' ? 'bg-slate-800/80 text-white' : 'text-zinc-400 hover:text-zinc-200'}`}>
                       <Terminal className="h-3.5 w-3.5" /> Run Output
                     </button>
                     <button onClick={() => setConsoleTab('submit')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'submit' ? 'bg-slate-800/80 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'submit' ? 'bg-slate-800/80 text-white' : 'text-zinc-400 hover:text-zinc-200'}`}>
                       Submission Results
                     </button>
                     <button onClick={() => setConsoleTab('hint')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'hint' ? 'bg-purple-900/60 text-purple-200' : 'text-slate-400 hover:text-slate-200'}`}>
-                      <Sparkles className="h-3.5 w-3.5 text-purple-400" /> AI Hint
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${consoleTab === 'hint' ? 'bg-purple-900/60 text-purple-200' : 'text-zinc-400 hover:text-zinc-200'}`}>
+                      <Sparkles className="h-3.5 w-3.5 text-zinc-300" /> AI Hint
                     </button>
                   </div>
 
                   <div className="flex-1 p-4 overflow-y-auto font-mono text-[11px] text-left">
                     {consoleTab === 'input' && (
                       <div className="h-full flex flex-col gap-2">
-                        <span className="text-[10px] text-slate-500 font-bold uppercase">Provide inputs to feed code execution:</span>
+                        <span className="text-[10px] text-zinc-500 font-bold uppercase">Provide inputs to feed code execution:</span>
                         <textarea value={customInput} onChange={(e) => setCustomInput(e.target.value)}
-                          className="flex-1 w-full bg-slate-950 border border-white/5 p-3 rounded-xl text-slate-300 outline-none resize-none focus:border-indigo-500/40 focus:ring-0"
+                          className="flex-1 w-full bg-[#0C0D10] border border-white/[0.06] p-3 rounded-xl text-zinc-300 outline-none resize-none focus:border-blue-500/30 focus:ring-0"
                           placeholder="Provide custom input details" />
                       </div>
                     )}
@@ -614,39 +614,39 @@ const CodingArena = () => {
                     {consoleTab === 'run' && (
                       <div className="space-y-3">
                         {isRunning ? (
-                          <div className="flex items-center gap-2 text-slate-400">
-                            <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
+                          <div className="flex items-center gap-2 text-zinc-400">
+                            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
                             Running execution...
                           </div>
                         ) : runResult ? (
                           <div className="space-y-3">
-                            <div className="flex justify-between items-center bg-slate-950/40 p-2 rounded-lg border border-white/5">
+                            <div className="flex justify-between items-center bg-[#0C0D10] p-2 rounded-lg border border-white/[0.06]">
                               <span className="font-semibold">Result Status:</span>
                               <span className={`font-bold px-2 py-0.5 rounded text-[10px] ${runResult.status === 'Successfully Run' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'}`}>
                                 {runResult.status}
                               </span>
                             </div>
                             {runResult.compileLog && (
-                              <div className="text-slate-400 bg-slate-950/80 p-2.5 rounded-lg border border-white/5">
-                                <p className="font-semibold text-slate-300">Compilation Logs:</p>
+                              <div className="text-zinc-400 bg-[#0C0D10]/80 p-2.5 rounded-lg border border-white/[0.06]">
+                                <p className="font-semibold text-zinc-300">Compilation Logs:</p>
                                 <pre className="mt-1 whitespace-pre-wrap">{runResult.compileLog}</pre>
                               </div>
                             )}
                             {runResult.output !== undefined && (
                               <div className="grid grid-cols-2 gap-4">
-                                <div className="bg-slate-950/40 p-2.5 rounded-lg border border-white/5">
-                                  <p className="font-semibold text-slate-400">Your Output:</p>
-                                  <pre className="mt-1 text-slate-200">{runResult.output || 'No output produced'}</pre>
+                                <div className="bg-[#0C0D10] p-2.5 rounded-lg border border-white/[0.06]">
+                                  <p className="font-semibold text-zinc-400">Your Output:</p>
+                                  <pre className="mt-1 text-zinc-200">{runResult.output || 'No output produced'}</pre>
                                 </div>
-                                <div className="bg-slate-950/40 p-2.5 rounded-lg border border-white/5">
-                                  <p className="font-semibold text-slate-400">Expected Output:</p>
-                                  <pre className="mt-1 text-slate-200">{runResult.expectedOutput}</pre>
+                                <div className="bg-[#0C0D10] p-2.5 rounded-lg border border-white/[0.06]">
+                                  <p className="font-semibold text-zinc-400">Expected Output:</p>
+                                  <pre className="mt-1 text-zinc-200">{runResult.expectedOutput}</pre>
                                 </div>
                               </div>
                             )}
                           </div>
                         ) : (
-                          <div className="text-slate-500 italic">No execution logs. Click "Run Code" to compile.</div>
+                          <div className="text-zinc-500 italic">No execution logs. Click "Run Code" to compile.</div>
                         )}
                       </div>
                     )}
@@ -654,22 +654,22 @@ const CodingArena = () => {
                     {consoleTab === 'submit' && (
                       <div className="space-y-3">
                         {isSubmitting ? (
-                          <div className="flex items-center gap-2 text-slate-400">
-                            <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
+                          <div className="flex items-center gap-2 text-zinc-400">
+                            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
                             Evaluating solutions...
                           </div>
                         ) : submitResult ? (
                           <div className="space-y-4">
-                            <div className="flex justify-between items-center bg-slate-950/40 p-2.5 rounded-lg border border-white/5">
+                            <div className="flex justify-between items-center bg-[#0C0D10] p-2.5 rounded-lg border border-white/[0.06]">
                               <span className="font-semibold">Submission Score:</span>
-                              <span className="font-bold text-indigo-400 text-sm">
+                              <span className="font-bold text-blue-400 text-sm">
                                 {submitResult.score}% passed ({submitResult.passedCount}/{submitResult.totalTestCases} cases)
                               </span>
                             </div>
 
                             <div className="space-y-2">
                               {submitResult.results.map((tc, idx) => (
-                                <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-950/50 border border-white/5">
+                                <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-[#0C0D10] border border-white/[0.06]">
                                   <div className="flex items-center gap-2">
                                     {tc.passed ? <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" /> : <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
                                     <span className="font-semibold">Test Case {idx + 1} {tc.isHidden && '(Hidden)'}</span>
@@ -684,19 +684,19 @@ const CodingArena = () => {
                             {/* Next / Prev Problem Buttons */}
                             <div className="flex gap-2">
                               <button onClick={goToPrevProblem}
-                                className="flex-1 bg-slate-900 hover:bg-slate-800 border border-white/5 text-slate-300 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                                className="flex-1 bg-[#111216] hover:bg-slate-800 border border-white/[0.06] text-zinc-300 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
                                 <ChevronLeft className="h-4 w-4" />
                                 Previous
                               </button>
                               <button onClick={goToNextProblem}
-                                className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                                className="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
                                 <SkipForward className="h-4 w-4" />
                                 Next Problem
                               </button>
                             </div>
                           </div>
                         ) : (
-                          <div className="text-slate-500 italic">No solution submitted yet. Click "Submit" to evaluate.</div>
+                          <div className="text-zinc-500 italic">No solution submitted yet. Click "Submit" to evaluate.</div>
                         )}
                       </div>
                     )}
@@ -704,17 +704,17 @@ const CodingArena = () => {
                     {consoleTab === 'hint' && (
                       <div className="space-y-3">
                         {isLoadingHint ? (
-                          <div className="flex items-center gap-2 text-purple-300">
-                            <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+                          <div className="flex items-center gap-2 text-zinc-200">
+                            <Loader2 className="h-4 w-4 animate-spin text-zinc-300" />
                             Analyzing code logic with AI...
                           </div>
                         ) : aiHint ? (
-                          <div className="space-y-3 bg-purple-950/20 border border-purple-500/20 p-4 rounded-xl">
-                            <div className="flex items-center gap-2 text-purple-300 font-bold text-xs">
-                              <Sparkles className="h-4 w-4 text-purple-400" />
+                          <div className="space-y-3 bg-purple-950/20 border border-white/[0.08] p-4 rounded-xl">
+                            <div className="flex items-center gap-2 text-zinc-200 font-bold text-xs">
+                              <Sparkles className="h-4 w-4 text-zinc-300" />
                               AI Socratic Hint
                             </div>
-                            <p className="text-xs text-slate-200 leading-relaxed bg-slate-950/60 p-3 rounded-lg border border-white/5">
+                            <p className="text-xs text-zinc-200 leading-relaxed bg-[#0C0D10] p-3 rounded-lg border border-white/[0.06]">
                               {aiHint.hint}
                             </p>
 
@@ -733,7 +733,7 @@ const CodingArena = () => {
                             )}
                           </div>
                         ) : (
-                          <div className="text-slate-500 italic">Click the "AI Hint" button above to get guided assistance for this problem.</div>
+                          <div className="text-zinc-500 italic">Click the "AI Hint" button above to get guided assistance for this problem.</div>
                         )}
                       </div>
                     )}

@@ -58,16 +58,16 @@ const BRANCH_OPTIONS = [
 
 const InputField = ({ label, icon: Icon, value, onChange, placeholder, type = 'text', readOnly = false }) => (
   <div>
-    <label className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
+    <label className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
     <div className="relative">
-      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none" />
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         readOnly={readOnly}
-        className={`w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors ${readOnly ? 'opacity-60 cursor-not-allowed' : ''}`}
+        className={`w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors ${readOnly ? 'opacity-60 cursor-not-allowed' : ''}`}
       />
     </div>
   </div>
@@ -75,13 +75,13 @@ const InputField = ({ label, icon: Icon, value, onChange, placeholder, type = 't
 
 const SelectField = ({ label, icon: Icon, value, onChange, options }) => (
   <div>
-    <label className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
+    <label className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
     <div className="relative">
-      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none" />
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors appearance-none cursor-pointer"
+        className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors appearance-none cursor-pointer"
       >
         <option value="">Select...</option>
         {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
@@ -129,9 +129,9 @@ const SearchableDropdown = ({ label, icon: Icon, value, onChange, options, place
 
   return (
     <div>
-      <label className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
+      <label className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1.5 block">{label}</label>
       <div className="relative" ref={ref}>
-        <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+        <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none" />
         <div className="relative">
           <input
             ref={inputRef}
@@ -140,21 +140,21 @@ const SearchableDropdown = ({ label, icon: Icon, value, onChange, options, place
             onChange={(e) => { setSearch(e.target.value); setOpen(true); }}
             onFocus={() => { setOpen(true); setSearch(value || ''); }}
             placeholder={placeholder || 'Search...'}
-            className="w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-8 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors"
+            className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-8 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors"
           />
           {value && (
-            <button onClick={handleClear} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+            <button onClick={handleClear} className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300">
               <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
         {open && filtered.length > 0 && (
-          <div className="absolute z-30 mt-1 w-full bg-slate-900 border border-white/10 rounded-xl max-h-48 overflow-y-auto shadow-xl">
+          <div className="absolute z-30 mt-1 w-full bg-[#111216] border border-white/[0.09] rounded-xl max-h-48 overflow-y-auto shadow-xl">
             {filtered.map(opt => (
               <button
                 key={opt}
                 onMouseDown={(e) => { e.preventDefault(); handleSelect(opt); }}
-                className={`w-full text-left px-4 py-2 text-xs transition-colors ${opt === value ? 'bg-indigo-500/20 text-indigo-300' : 'text-slate-300 hover:bg-indigo-500/10 hover:text-indigo-300'}`}
+                className={`w-full text-left px-4 py-2 text-xs transition-colors ${opt === value ? 'bg-blue-500/15 text-blue-300' : 'text-zinc-300 hover:bg-blue-500/10 hover:text-blue-300'}`}
               >
                 {opt}
               </button>
@@ -243,9 +243,9 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-slate-400">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center">
+        <div className="flex items-center gap-3 text-zinc-400">
+          <Loader2 className="h-6 w-6 animate-spin text-blue-400" />
           <span className="text-sm font-medium">Loading profile...</span>
         </div>
       </div>
@@ -254,13 +254,13 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center">
-        <div className="glass-card p-10 rounded-3xl text-center max-w-sm mx-auto space-y-5">
-          <div className="bg-indigo-500/10 w-16 h-16 rounded-2xl flex items-center justify-center text-indigo-400 mx-auto">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center">
+        <div className="glass-card p-10 rounded-xl text-center max-w-sm mx-auto space-y-5">
+          <div className="bg-blue-500/10 w-16 h-16 rounded-2xl flex items-center justify-center text-blue-400 mx-auto">
             <User className="h-8 w-8" />
           </div>
           <h2 className="text-xl font-bold text-white">Not Logged In</h2>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-zinc-400 leading-relaxed">
             Please log in to view your profile and track your placement preparation progress.
           </p>
           <Link to="/login" className="btn-gradient px-6 py-3 rounded-xl text-xs font-semibold inline-flex items-center gap-2">
@@ -594,19 +594,19 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="My Profile" />
         <main className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto text-left space-y-8">
           <BackButton fallbackTo="/dashboard" label="Back" />
 
           {/* Profile Header */}
-          <div className="glass-card p-8 rounded-3xl border border-white/5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none" />
+          <div className="glass-card p-8 rounded-xl border border-white/[0.06] relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none" />
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
               <div className="relative group">
-                <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-3xl shrink-0 border-2 border-white/10">
+                <div className="w-24 h-24 rounded-2xl overflow-hidden bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-white font-bold text-3xl shrink-0 border-2 border-white/[0.09]">
                   {avatarUrl ? (
                     <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
                   ) : initials}
@@ -638,15 +638,15 @@ const Profile = () => {
                 ) : (
                   <h2 className="text-2xl font-bold text-white tracking-tight">{user.name}</h2>
                 )}
-                <p className="text-xs text-slate-400 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                <p className="text-xs text-zinc-400 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
                   <Mail className="h-3.5 w-3.5" /> {user.email}
                 </p>
                 <div className="flex items-center gap-2 mt-3 justify-center sm:justify-start flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
+                  <span className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
                     <ShieldCheck className="h-3 w-3" /> {user.role || 'Student'}
                   </span>
                   {form.academicDetails.course && (
-                    <span className="inline-flex items-center gap-1.5 bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
+                    <span className="inline-flex items-center gap-1.5 bg-white/[0.04] border border-white/[0.08] text-zinc-200 text-[10px] font-bold px-3 py-1 rounded-lg uppercase">
                       {form.academicDetails.course}{form.academicDetails.branch ? ` — ${form.academicDetails.branch}` : ''}
                     </span>
                   )}
@@ -655,7 +655,7 @@ const Profile = () => {
               <div className="shrink-0">
                 {editMode ? (
                   <div className="flex items-center gap-2">
-                    <button onClick={handleCancel} className="px-4 py-2 text-xs font-semibold text-slate-400 bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors flex items-center gap-1.5" disabled={saving}>
+                    <button onClick={handleCancel} className="px-4 py-2 text-xs font-semibold text-zinc-400 bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors flex items-center gap-1.5" disabled={saving}>
                       <X className="h-3.5 w-3.5" /> Cancel
                     </button>
                     <button onClick={handleSave} className="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5" disabled={saving}>
@@ -664,7 +664,7 @@ const Profile = () => {
                     </button>
                   </div>
                 ) : (
-                  <button onClick={handleEnterEditMode} className="px-4 py-2 text-xs font-semibold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 rounded-xl hover:bg-indigo-500/20 transition-colors flex items-center gap-1.5">
+                  <button onClick={handleEnterEditMode} className="px-4 py-2 text-xs font-semibold text-blue-300 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:bg-blue-500/15 transition-colors flex items-center gap-1.5">
                     <Edit3 className="h-3.5 w-3.5" /> Edit Profile
                   </button>
                 )}
@@ -676,14 +676,14 @@ const Profile = () => {
               </div>
             )}
             {/* Profile Completion Bar */}
-            <div className="mt-5 pt-5 border-t border-white/5">
+            <div className="mt-5 pt-5 border-t border-white/[0.06]">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Profile Completion</span>
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Profile Completion</span>
                 <span className={`text-xs font-bold ${
                   completionPct >= 80 ? 'text-emerald-400' : completionPct >= 50 ? 'text-yellow-400' : 'text-red-400'
                 }`}>{completionPct}%</span>
               </div>
-              <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+              <div className="w-full bg-[#111216] rounded-full h-1.5 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-700 ${
                     completionPct >= 80 ? 'bg-emerald-500' : completionPct >= 50 ? 'bg-yellow-500' : 'bg-indigo-500'
@@ -692,7 +692,7 @@ const Profile = () => {
                 />
               </div>
               {completionPct < 100 && !editMode && (
-                <p className="text-[10px] text-slate-500 mt-1.5">
+                <p className="text-[10px] text-zinc-500 mt-1.5">
                   Complete your profile to improve your placement readiness score.
                 </p>
               )}
@@ -702,23 +702,23 @@ const Profile = () => {
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <User className="h-4 w-4 text-indigo-400" /> Personal Information
+              <User className="h-4 w-4 text-blue-400" /> Personal Information
             </h3>
-            <div className="glass-card p-6 rounded-2xl border border-white/5">
+            <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <InputField label="Full Name" icon={User} value={form.name} onChange={(v) => handleChange('name', v)} placeholder="Enter full name" />
                   <InputField label="Email" icon={Mail} value={form.email} onChange={(v) => handleChange('email', v)} placeholder="Enter email" type="email" />
                   <InputField label="Mobile" icon={Phone} value={form.mobile} onChange={(v) => handleChange('mobile', v)} placeholder="Enter mobile number" />
                   <div>
-                    <label className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5 block">Date of Birth</label>
+                    <label className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1.5 block">Date of Birth</label>
                     <div className="relative">
-                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none" />
                       <input
                         type="date"
                         value={form.dob}
                         onChange={(e) => handleChange('dob', e.target.value)}
-                        className="w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors [color-scheme:dark]"
+                        className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors [color-scheme:dark]"
                       />
                     </div>
                   </div>
@@ -764,10 +764,10 @@ const Profile = () => {
                     { label: 'College', icon: Building2, value: form.collegeName || '—' },
                     { label: 'University', icon: GraduationCap, value: form.university || '—' },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3 bg-slate-950/20 px-4 py-3 rounded-xl border border-white/5">
-                      <item.icon className="h-4 w-4 text-indigo-400 shrink-0" />
+                    <div key={i} className="flex items-center gap-3 bg-[#0C0D10]/20 px-4 py-3 rounded-xl border border-white/[0.06]">
+                      <item.icon className="h-4 w-4 text-blue-400 shrink-0" />
                       <div>
-                        <p className="text-[10px] text-slate-400 uppercase font-bold">{item.label}</p>
+                        <p className="text-[10px] text-zinc-400 uppercase font-bold">{item.label}</p>
                         <p className="text-xs font-semibold text-white">{item.value}</p>
                       </div>
                     </div>
@@ -775,12 +775,12 @@ const Profile = () => {
                   {(form.linkedinUrl || form.githubUrl) && (
                     <div className="flex items-center gap-4 col-span-full">
                       {form.linkedinUrl && (
-                        <a href={form.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+                        <a href={form.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
                           <Linkedin className="h-4 w-4" /> LinkedIn
                         </a>
                       )}
                       {form.githubUrl && (
-                        <a href={form.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+                        <a href={form.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
                           <Github className="h-4 w-4" /> GitHub
                         </a>
                       )}
@@ -794,19 +794,19 @@ const Profile = () => {
           {/* Bio */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <FileText className="h-4 w-4 text-indigo-400" /> Bio
+              <FileText className="h-4 w-4 text-blue-400" /> Bio
             </h3>
-            <div className="glass-card p-6 rounded-2xl border border-white/5">
+            <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
                 <textarea
                   value={form.bio}
                   onChange={(e) => handleChange('bio', e.target.value)}
                   placeholder="Write a short bio about yourself..."
                   rows={3}
-                  className="w-full bg-slate-950/50 border border-white/10 rounded-xl py-2.5 px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors resize-none"
+                  className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2.5 px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors resize-none"
                 />
               ) : (
-                <p className="text-sm text-slate-300">{form.bio || 'No bio added yet.'}</p>
+                <p className="text-sm text-zinc-300">{form.bio || 'No bio added yet.'}</p>
               )}
             </div>
           </div>
@@ -814,10 +814,10 @@ const Profile = () => {
           {/* Academic Details */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-indigo-400" /> Academic Details
+              <GraduationCap className="h-4 w-4 text-blue-400" /> Academic Details
             </h3>
             {editMode ? (
-              <div className="glass-card p-6 rounded-2xl border border-white/5">
+              <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <SearchableDropdown label="Course" icon={BookOpen} value={form.academicDetails.course} onChange={(v) => handleAcademicChange('course', v)} options={COURSE_OPTIONS} placeholder="Search course..." />
                   <SearchableDropdown label="Branch / Specialization" icon={BookOpen} value={form.academicDetails.branch} onChange={(v) => handleAcademicChange('branch', v)} options={BRANCH_OPTIONS} placeholder="Search branch..." />
@@ -838,7 +838,7 @@ const Profile = () => {
                     <div className={`bg-${item.color}-500/10 border border-${item.color}-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-${item.color}-400 mb-3`}>
                       <item.icon className="h-4 w-4" />
                     </div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">{item.label}</p>
+                    <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">{item.label}</p>
                     <p className="text-sm font-semibold text-white">{item.value}</p>
                   </div>
                 ))}
@@ -847,7 +847,7 @@ const Profile = () => {
                     <div className="bg-pink-500/10 border border-pink-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-pink-400 mb-3">
                       <CalendarClock className="h-4 w-4" />
                     </div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Current Semester</p>
+                    <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">Current Semester</p>
                     <p className="text-sm font-semibold text-white">{form.academicDetails.currentSemester}</p>
                   </div>
                 )}
@@ -858,16 +858,16 @@ const Profile = () => {
           {/* Skills */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <Code className="h-4 w-4 text-indigo-400" /> Technical Skills
+              <Code className="h-4 w-4 text-blue-400" /> Technical Skills
             </h3>
-            <div className="glass-card p-6 rounded-2xl border border-white/5">
+            <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
               {editMode ? (
                 <div className="space-y-3">
                   <div className="flex flex-wrap gap-2">
                     {form.skills.map((skill, idx) => (
-                      <span key={idx} className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase flex items-center gap-1.5">
+                      <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase flex items-center gap-1.5">
                         {skill}
-                        <button onClick={() => removeSkill(skill)} className="text-indigo-400 hover:text-red-400 transition-colors">
+                        <button onClick={() => removeSkill(skill)} className="text-blue-400 hover:text-red-400 transition-colors">
                           <X className="h-3 w-3" />
                         </button>
                       </span>
@@ -880,16 +880,16 @@ const Profile = () => {
                         onChange={(e) => { setSkillInput(e.target.value); setShowSkillDropdown(true); }}
                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSkill(skillInput); } }}
                         placeholder="Type a skill and press Enter..."
-                        className="flex-1 bg-slate-950/50 border border-white/10 rounded-xl py-2 px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30"
+                        className="flex-1 bg-[#0C0D10] border border-white/[0.09] rounded-xl py-2 px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30"
                       />
-                      <button onClick={() => addSkill(skillInput)} className="px-4 py-2 bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 rounded-xl text-xs font-semibold hover:bg-indigo-500/30 transition-colors flex items-center gap-1">
+                      <button onClick={() => addSkill(skillInput)} className="px-4 py-2 bg-blue-500/15 border border-blue-500/25 text-blue-300 rounded-xl text-xs font-semibold hover:bg-blue-500/30 transition-colors flex items-center gap-1">
                         <Plus className="h-3.5 w-3.5" /> Add
                       </button>
                     </div>
                     {showSkillDropdown && filteredSkills.length > 0 && (
-                      <div className="absolute z-20 mt-1 w-full bg-slate-900 border border-white/10 rounded-xl max-h-48 overflow-y-auto shadow-xl">
+                      <div className="absolute z-20 mt-1 w-full bg-[#111216] border border-white/[0.09] rounded-xl max-h-48 overflow-y-auto shadow-xl">
                         {filteredSkills.slice(0, 10).map(skill => (
-                          <button key={skill} onClick={() => addSkill(skill)} className="w-full text-left px-4 py-2 text-xs text-slate-300 hover:bg-indigo-500/10 hover:text-indigo-300 transition-colors">
+                          <button key={skill} onClick={() => addSkill(skill)} className="w-full text-left px-4 py-2 text-xs text-zinc-300 hover:bg-blue-500/10 hover:text-blue-300 transition-colors">
                             {skill}
                           </button>
                         ))}
@@ -900,10 +900,10 @@ const Profile = () => {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {form.skills.length > 0 ? form.skills.map((skill, idx) => (
-                    <span key={idx} className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase">
+                    <span key={idx} className="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase">
                       {skill}
                     </span>
-                  )) : <p className="text-xs text-slate-500">No skills added yet.</p>}
+                  )) : <p className="text-xs text-zinc-500">No skills added yet.</p>}
                 </div>
               )}
             </div>
@@ -934,8 +934,8 @@ const Profile = () => {
                     { label: 'Preferred Location', value: form.placementGoals.preferredLocation || '—' },
                     { label: 'Target Year', value: form.placementGoals.targetPlacementYear || form.academicDetails.graduationYear || '—' }
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between bg-slate-950/20 px-4 py-3 rounded-xl border border-white/5">
-                      <span className="text-[10px] text-slate-400 uppercase font-bold">{item.label}</span>
+                    <div key={i} className="flex items-center justify-between bg-[#0C0D10]/20 px-4 py-3 rounded-xl border border-white/[0.06]">
+                      <span className="text-[10px] text-zinc-400 uppercase font-bold">{item.label}</span>
                       <span className="text-xs font-semibold text-white">{item.value}</span>
                     </div>
                   ))}
@@ -949,7 +949,7 @@ const Profile = () => {
               </h4>
               {form.resumeName ? (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between bg-slate-950/20 px-4 py-3 rounded-xl border border-white/5">
+                  <div className="flex items-center justify-between bg-[#0C0D10]/20 px-4 py-3 rounded-xl border border-white/[0.06]">
                     <div className="flex items-center gap-2 min-w-0">
                       <FileText className="h-4 w-4 text-cyan-400 shrink-0" />
                       <span className="text-xs font-semibold text-white truncate">{form.resumeName}</span>
@@ -975,9 +975,9 @@ const Profile = () => {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between bg-slate-950/20 px-4 py-3 rounded-xl border border-white/5">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold">Status</span>
-                    <span className="text-xs font-semibold text-slate-500">No resume uploaded</span>
+                  <div className="flex items-center justify-between bg-[#0C0D10]/20 px-4 py-3 rounded-xl border border-white/[0.06]">
+                    <span className="text-[10px] text-zinc-400 uppercase font-bold">Status</span>
+                    <span className="text-xs font-semibold text-zinc-500">No resume uploaded</span>
                   </div>
                   {editMode && (
                     <label className="block text-center bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold px-4 py-2.5 rounded-xl uppercase hover:bg-cyan-500/20 transition-colors cursor-pointer">
@@ -986,7 +986,7 @@ const Profile = () => {
                       <input ref={resumeInputRef} type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeSelect} disabled={uploadingResume} />
                     </label>
                   )}
-                  <Link to="/resume" className="block text-center bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[10px] font-bold px-4 py-2.5 rounded-xl uppercase hover:bg-purple-500/20 transition-colors">
+                  <Link to="/resume" className="block text-center bg-white/[0.04] border border-white/[0.08] text-zinc-200 text-[10px] font-bold px-4 py-2.5 rounded-xl uppercase hover:bg-purple-500/20 transition-colors">
                     Analyze My Resume
                   </Link>
                 </div>
@@ -997,30 +997,30 @@ const Profile = () => {
           {/* Progress Summary */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-indigo-400" /> Preparation Progress
+              <BarChart3 className="h-4 w-4 text-blue-400" /> Preparation Progress
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-card p-5 rounded-2xl text-left">
-                <div className="bg-indigo-500/10 border border-indigo-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-indigo-400 mb-3">
+                <div className="bg-blue-500/10 border border-blue-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-blue-400 mb-3">
                   <BookOpen className="h-4 w-4" />
                 </div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Aptitude Tests</p>
+                <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">Aptitude Tests</p>
                 <p className="text-sm font-semibold text-white">Start practicing</p>
-                <Link to="/aptitude" className="text-[10px] text-indigo-400 font-semibold mt-1 inline-block hover:underline">Go to Aptitude Arena →</Link>
+                <Link to="/aptitude" className="text-[10px] text-blue-400 font-semibold mt-1 inline-block hover:underline">Go to Aptitude Arena →</Link>
               </div>
               <div className="glass-card p-5 rounded-2xl text-left">
-                <div className="bg-purple-500/10 border border-purple-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-purple-400 mb-3">
+                <div className="bg-white/[0.04] border border-white/[0.08] w-9 h-9 rounded-lg flex items-center justify-center text-zinc-300 mb-3">
                   <Code className="h-4 w-4" />
                 </div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Coding Practice</p>
+                <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">Coding Practice</p>
                 <p className="text-sm font-semibold text-white">Start solving</p>
-                <Link to="/coding" className="text-[10px] text-purple-400 font-semibold mt-1 inline-block hover:underline">Go to Coding Arena →</Link>
+                <Link to="/coding" className="text-[10px] text-zinc-300 font-semibold mt-1 inline-block hover:underline">Go to Coding Arena →</Link>
               </div>
               <div className="glass-card p-5 rounded-2xl text-left">
                 <div className="bg-pink-500/10 border border-pink-500/20 w-9 h-9 rounded-lg flex items-center justify-center text-pink-400 mb-3">
                   <Briefcase className="h-4 w-4" />
                 </div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Interview Prep</p>
+                <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">Interview Prep</p>
                 <p className="text-sm font-semibold text-white">Start preparing</p>
                 <Link to="/interview" className="text-[10px] text-pink-400 font-semibold mt-1 inline-block hover:underline">Go to Interview Prep →</Link>
               </div>

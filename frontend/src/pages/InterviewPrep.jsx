@@ -56,9 +56,9 @@ const technicalTopics = [
   {
     title: "Object-Oriented Programming (OOPs)",
     icon: Code,
-    color: "text-indigo-400",
-    bgColor: "bg-indigo-500/10",
-    borderColor: "border-indigo-500/20",
+    color: "text-blue-400",
+    bgColor: "bg-blue-500/10",
+    borderColor: "border-blue-500/20",
     concepts: [
       { name: "Encapsulation", detail: "Bundling data and methods within a class, restricting direct access to internals." },
       { name: "Inheritance", detail: "Creating new classes from existing ones to promote code reuse (IS-A relationship)." },
@@ -69,9 +69,9 @@ const technicalTopics = [
   {
     title: "Database Management (DBMS)",
     icon: Database,
-    color: "text-purple-400",
-    bgColor: "bg-purple-500/10",
-    borderColor: "border-purple-500/20",
+    color: "text-zinc-300",
+    bgColor: "bg-white/[0.04]",
+    borderColor: "border-white/[0.08]",
     concepts: [
       { name: "Normalization", detail: "Organizing tables to reduce redundancy (1NF, 2NF, 3NF, BCNF)." },
       { name: "ACID Properties", detail: "Atomicity, Consistency, Isolation, Durability — guarantees for reliable transactions." },
@@ -233,7 +233,7 @@ const InterviewPrep = () => {
 
   const getCategoryBadgeStyle = (category) => {
     switch (category) {
-      case 'Project': return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25';
+      case 'Project': return 'bg-blue-500/10 text-blue-300 border-blue-500/20';
       case 'Tech Stack': return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/25';
       case 'Experience/Internship': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25';
       case 'Achievement': return 'bg-amber-500/15 text-amber-300 border-amber-500/25';
@@ -487,35 +487,35 @@ const InterviewPrep = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Interview Preparation" />
 
         <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-left space-y-10">
           <BackButton fallbackTo="/dashboard" label="Back" />
 
           {/* Welcome Banner */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-950/30 via-slate-900/60 to-[#070A13] border border-white/5 p-8">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-pink-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+          <div className="relative overflow-hidden rounded-xl bg-[#111216] border border-white/[0.08]">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-pink-500/10 rounded-full hidden pointer-events-none"></div>
             <h2 className="text-xl font-bold text-white tracking-tight">Interview Preparation Hub</h2>
-            <p className="text-xs text-slate-400 mt-1.5 max-w-xl">
+            <p className="text-xs text-zinc-400 mt-1.5 max-w-xl">
               Review behavioral HR questions and core technical subject topics commonly asked during campus placement interviews.
             </p>
           </div>
 
           {/* Resume-Based Personalized Interview Generator */}
-          <section className="glass-card rounded-3xl border border-indigo-500/20 p-5 sm:p-6 space-y-5">
+          <section className="glass-card rounded-xl border border-blue-500/20 p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
-                  <FileText className="h-5 w-5 text-indigo-400" />
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                  <FileText className="h-5 w-5 text-blue-400" />
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
                     Resume-Based Interview
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-zinc-400 mt-0.5">
                     Upload your resume or reuse your latest analyzed resume to generate 8–10 tailored questions on your projects, tech stack, internships &amp; achievements.
                   </p>
                 </div>
@@ -523,9 +523,9 @@ const InterviewPrep = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-              <label className="flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-950/50 border border-dashed border-white/15 hover:border-indigo-500/40 cursor-pointer transition-colors">
-                <Upload className="h-4 w-4 text-indigo-400 shrink-0" />
-                <span className="text-xs text-slate-300 truncate">
+              <label className="flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0C0D10] border border-dashed border-white/15 hover:border-blue-500/30 cursor-pointer transition-colors">
+                <Upload className="h-4 w-4 text-blue-400 shrink-0" />
+                <span className="text-xs text-zinc-300 truncate">
                   {resumeFile ? resumeFile.name : 'Choose resume (.pdf, .docx, .txt)'}
                 </span>
                 <input
@@ -551,18 +551,18 @@ const InterviewPrep = () => {
             </div>
 
             {latestResume && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950/40 border border-white/5 rounded-xl px-4 py-2.5">
-                <p className="text-[11px] text-slate-400 truncate">
-                  Latest analyzed resume: <span className="text-slate-200 font-medium">{latestResume.fileName}</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0C0D10] border border-white/[0.06] rounded-xl px-4 py-2.5">
+                <p className="text-[11px] text-zinc-400 truncate">
+                  Latest analyzed resume: <span className="text-zinc-200 font-medium">{latestResume.fileName}</span>
                   {typeof latestResume.score === 'number' && (
-                    <span className="ml-2 text-indigo-300 font-semibold">({latestResume.score}/100)</span>
+                    <span className="ml-2 text-blue-300 font-semibold">({latestResume.score}/100)</span>
                   )}
                 </p>
                 <button
                   type="button"
                   onClick={() => handleGenerateFromResume(true)}
                   disabled={resumeLoading}
-                  className="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 disabled:opacity-50 shrink-0"
+                  className="text-[11px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1 disabled:opacity-50 shrink-0"
                 >
                   <Sparkles className="h-3 w-3" />
                   Use Latest Analyzed Resume
@@ -577,15 +577,15 @@ const InterviewPrep = () => {
             )}
 
             {resumeQuestions.length > 0 && (
-              <div className="space-y-3 pt-2 border-t border-white/5">
+              <div className="space-y-3 pt-2 border-t border-white/[0.06]">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <p className="text-xs font-semibold text-indigo-300">
+                  <p className="text-xs font-semibold text-blue-300">
                     {resumeQuestions.length} Personalized Questions from <span className="text-white">{resumeSource}</span>
                   </p>
                   <button
                     type="button"
                     onClick={() => setResumeQuestions([])}
-                    className="text-[11px] text-slate-500 hover:text-slate-300"
+                    className="text-[11px] text-zinc-500 hover:text-zinc-300"
                   >
                     Clear
                   </button>
@@ -595,7 +595,7 @@ const InterviewPrep = () => {
                   const key = `resume-${idx}`;
                   const isOpen = expandedResumeIdx === idx;
                   return (
-                    <div key={item.id || key} className="bg-slate-950/40 p-4 rounded-2xl border border-white/5 space-y-3">
+                    <div key={item.id || key} className="bg-[#0C0D10] p-4 rounded-2xl border border-white/[0.06] space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <button
                           type="button"
@@ -606,9 +606,9 @@ const InterviewPrep = () => {
                             <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getCategoryBadgeStyle(item.category)}`}>
                               {item.category}
                             </span>
-                            <span className="text-[10px] text-slate-500 font-semibold">Q{idx + 1}</span>
+                            <span className="text-[10px] text-zinc-500 font-semibold">Q{idx + 1}</span>
                           </div>
-                          <p className="text-sm font-medium text-slate-200">{item.question}</p>
+                          <p className="text-sm font-medium text-zinc-200">{item.question}</p>
                         </button>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <BookmarkButton
@@ -625,7 +625,7 @@ const InterviewPrep = () => {
                           <button
                             type="button"
                             onClick={() => setExpandedResumeIdx(isOpen ? null : idx)}
-                            className="p-1.5 text-slate-500 hover:text-slate-300"
+                            className="p-1.5 text-zinc-500 hover:text-zinc-300"
                           >
                             {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                           </button>
@@ -633,16 +633,16 @@ const InterviewPrep = () => {
                       </div>
 
                       {isOpen && (
-                        <div className="pt-3 border-t border-white/5 space-y-3">
+                        <div className="pt-3 border-t border-white/[0.06] space-y-3">
                           {/* Tip & Key Points */}
-                          <div className="text-xs text-slate-400 leading-relaxed bg-slate-900/50 p-3.5 rounded-xl border border-white/5 space-y-2">
+                          <div className="text-xs text-zinc-400 leading-relaxed bg-[#111216] p-3.5 rounded-xl border border-white/[0.06] space-y-2">
                             <div className="flex items-center gap-2">
                               <CheckCircle className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                               <span className="font-bold text-emerald-300 text-[10px] uppercase tracking-wider">Preparation Tip</span>
                             </div>
                             <p>{item.tip}</p>
                             {item.keyPoints?.length > 0 && (
-                              <ul className="list-disc list-inside text-[11px] text-slate-300 space-y-0.5 pt-1">
+                              <ul className="list-disc list-inside text-[11px] text-zinc-300 space-y-0.5 pt-1">
                                 {item.keyPoints.map((kp, kpIdx) => (
                                   <li key={kpIdx}>{kp}</li>
                                 ))}
@@ -651,9 +651,9 @@ const InterviewPrep = () => {
                           </div>
 
                           {/* Answer + Voice Mic + STAR Evaluation */}
-                          <div className="space-y-2 bg-indigo-950/10 border border-indigo-500/10 p-4 rounded-xl">
-                            <label className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+                          <div className="space-y-2 bg-indigo-950/10 border border-white/[0.07] p-4 rounded-xl">
+                            <label className="text-[11px] font-semibold text-zinc-300 flex items-center gap-1.5">
+                              <Sparkles className="h-3.5 w-3.5 text-blue-400" />
                               Practice Your Answer (AI Evaluation)
                             </label>
                             <textarea
@@ -661,7 +661,7 @@ const InterviewPrep = () => {
                               value={userAnswers[key] || ''}
                               onChange={(e) => setUserAnswers({ ...userAnswers, [key]: e.target.value })}
                               placeholder="Type or click the mic to speak your answer..."
-                              className="w-full bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
+                              className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
                             />
                             {speechError && (
                               <p className="text-[11px] text-amber-400">{speechError}</p>
@@ -690,7 +690,7 @@ const InterviewPrep = () => {
                                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
                                   recordingIdx === key
                                     ? 'bg-red-500/20 border-red-500/40 text-red-300 animate-pulse'
-                                    : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-indigo-500/40 hover:text-white'
+                                    : 'bg-[#111216] border-white/[0.09] text-zinc-300 hover:border-blue-500/30 hover:text-white'
                                 }`}
                               >
                                 {recordingIdx === key ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -699,10 +699,10 @@ const InterviewPrep = () => {
                             </div>
 
                             {evaluations[key] && (
-                              <div className="mt-3 bg-slate-950/80 border border-indigo-500/20 p-4 rounded-xl space-y-3">
+                              <div className="mt-3 bg-[#0C0D10]/80 border border-blue-500/20 p-4 rounded-xl space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
-                                    <Award className="h-4 w-4 text-indigo-400" /> AI Rating
+                                  <span className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                                    <Award className="h-4 w-4 text-blue-400" /> AI Rating
                                   </span>
                                   <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                                     evaluations[key].score >= 8
@@ -714,7 +714,7 @@ const InterviewPrep = () => {
                                     {evaluations[key].score} / 10
                                   </span>
                                 </div>
-                                <p className="text-xs text-slate-300 leading-relaxed">{evaluations[key].feedback}</p>
+                                <p className="text-xs text-zinc-300 leading-relaxed">{evaluations[key].feedback}</p>
                                 {(evaluations[key].grammar !== undefined || evaluations[key].clarity !== undefined) && (
                                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                                     {[
@@ -723,19 +723,19 @@ const InterviewPrep = () => {
                                       { label: 'Confidence', val: evaluations[key].confidence },
                                       { label: 'Technical', val: evaluations[key].technicalAccuracy }
                                     ].map(metric => (
-                                      <div key={metric.label} className="bg-slate-900/70 border border-white/5 rounded-lg p-2 text-center">
-                                        <p className="text-[10px] text-slate-500 uppercase tracking-wider">{metric.label}</p>
+                                      <div key={metric.label} className="bg-[#111216] border border-white/[0.06] rounded-lg p-2 text-center">
+                                        <p className="text-[10px] text-zinc-500 uppercase tracking-wider">{metric.label}</p>
                                         <p className="text-xs font-bold text-cyan-300 mt-0.5">{metric.val ?? evaluations[key].score}/10</p>
                                       </div>
                                     ))}
                                   </div>
                                 )}
                                 {evaluations[key].modelAnswer && (
-                                  <div className="pt-2 border-t border-white/5">
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-1">
+                                  <div className="pt-2 border-t border-white/[0.06]">
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-blue-400 mb-1">
                                       Recommended STAR Model Answer:
                                     </p>
-                                    <p className="text-[11px] text-slate-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
+                                    <p className="text-[11px] text-zinc-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
                                       &ldquo;{evaluations[key].modelAnswer}&rdquo;
                                     </p>
                                   </div>
@@ -758,13 +758,13 @@ const InterviewPrep = () => {
               <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-pink-400" />
                 HR Behavioral Questions
-                <span className="text-[10px] font-medium text-slate-500">({allHrQuestions.length})</span>
+                <span className="text-[10px] font-medium text-zinc-500">({allHrQuestions.length})</span>
               </h3>
               <button
                 type="button"
                 onClick={handleGenerateHrQuestions}
                 disabled={hrLoading}
-                className="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
+                className="px-3.5 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
               >
                 {hrLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                 {hrLoading ? 'Generating...' : '✨ Generate New HR Questions'}
@@ -776,7 +776,7 @@ const InterviewPrep = () => {
 
             <div className="space-y-3">
               {allHrQuestions.map((item, idx) => (
-                <div key={idx} className="glass-card p-5 rounded-2xl border border-white/5">
+                <div key={idx} className="glass-card p-5 rounded-2xl border border-white/[0.06]">
                   <div className="flex items-start justify-between gap-2">
                     <button
                       onClick={() => handleHrToggle(idx)}
@@ -790,19 +790,19 @@ const InterviewPrep = () => {
                         }`}>
                           {reviewedHr.includes(idx) ? <CheckCircle className="h-3.5 w-3.5" /> : idx + 1}
                         </span>
-                        <span className="text-sm font-medium text-slate-200">
+                        <span className="text-sm font-medium text-zinc-200">
                           {item.question}
                           {item.isAi && (
-                            <span className="ml-2 text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                            <span className="ml-2 text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
                               AI
                             </span>
                           )}
                         </span>
                       </div>
                       {expandedHr === idx ? (
-                        <ChevronUp className="h-4 w-4 text-slate-500 shrink-0" />
+                        <ChevronUp className="h-4 w-4 text-zinc-500 shrink-0" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 text-slate-500 shrink-0" />
+                        <ChevronDown className="h-4 w-4 text-zinc-500 shrink-0" />
                       )}
                     </button>
                     <BookmarkButton
@@ -819,9 +819,9 @@ const InterviewPrep = () => {
                   </div>
 
                   {expandedHr === idx && (
-                    <div className="mt-4 pt-4 border-t border-white/5 space-y-4">
+                    <div className="mt-4 pt-4 border-t border-white/[0.06] space-y-4">
                       {/* Suggestion Box */}
-                      <div className="text-xs text-slate-400 leading-relaxed bg-slate-950/20 p-3.5 rounded-xl border border-white/5">
+                      <div className="text-xs text-zinc-400 leading-relaxed bg-[#0C0D10]/20 p-3.5 rounded-xl border border-white/[0.06]">
                         <div className="flex items-center gap-2 mb-1.5">
                           <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
                           <span className="font-bold text-emerald-300 text-[10px] uppercase tracking-wider">Preparation Tip</span>
@@ -830,9 +830,9 @@ const InterviewPrep = () => {
                       </div>
 
                       {/* Interactive Student Answer Area */}
-                      <div className="space-y-2 bg-indigo-950/10 border border-indigo-500/10 p-4 rounded-xl">
-                        <label className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                          <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+                      <div className="space-y-2 bg-indigo-950/10 border border-white/[0.07] p-4 rounded-xl">
+                        <label className="text-[11px] font-semibold text-zinc-300 flex items-center gap-1.5">
+                          <Sparkles className="h-3.5 w-3.5 text-blue-400" />
                           Practice Your Answer (AI Evaluation)
                         </label>
                         <textarea
@@ -840,7 +840,7 @@ const InterviewPrep = () => {
                           value={userAnswers[idx] || ''}
                           onChange={(e) => setUserAnswers({ ...userAnswers, [idx]: e.target.value })}
                           placeholder="Type or click the mic to speak your answer... e.g., 'In my final-year project, I noticed...'"
-                          className="w-full bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
+                          className="w-full bg-[#0C0D10] border border-white/[0.09] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 resize-y"
                         />
                         {speechError && (
                           <p className="text-[11px] text-amber-400">{speechError}</p>
@@ -869,7 +869,7 @@ const InterviewPrep = () => {
                             className={`px-3.5 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
                               recordingIdx === idx
                                 ? 'bg-red-500/20 border-red-500/40 text-red-300 animate-pulse'
-                                : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-indigo-500/40 hover:text-white'
+                                : 'bg-[#111216] border-white/[0.09] text-zinc-300 hover:border-blue-500/30 hover:text-white'
                             }`}
                           >
                             {recordingIdx === idx ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -879,10 +879,10 @@ const InterviewPrep = () => {
 
                         {/* AI Evaluation Result Card */}
                         {evaluations[idx] && (
-                          <div className="mt-3 bg-slate-950/80 border border-indigo-500/20 p-4 rounded-xl space-y-3">
+                          <div className="mt-3 bg-[#0C0D10]/80 border border-blue-500/20 p-4 rounded-xl space-y-3">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
-                                <Award className="h-4 w-4 text-indigo-400" /> AI Rating
+                              <span className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                                <Award className="h-4 w-4 text-blue-400" /> AI Rating
                               </span>
                               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                                 evaluations[idx].score >= 8
@@ -895,7 +895,7 @@ const InterviewPrep = () => {
                               </span>
                             </div>
 
-                            <p className="text-xs text-slate-300 leading-relaxed">
+                            <p className="text-xs text-zinc-300 leading-relaxed">
                               {evaluations[idx].feedback}
                             </p>
 
@@ -908,8 +908,8 @@ const InterviewPrep = () => {
                                   { label: 'Confidence', val: evaluations[idx].confidence },
                                   { label: 'Technical', val: evaluations[idx].technicalAccuracy }
                                 ].map(metric => (
-                                  <div key={metric.label} className="bg-slate-900/70 border border-white/5 rounded-lg p-2 text-center">
-                                    <p className="text-[10px] text-slate-500 uppercase tracking-wider">{metric.label}</p>
+                                  <div key={metric.label} className="bg-[#111216] border border-white/[0.06] rounded-lg p-2 text-center">
+                                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider">{metric.label}</p>
                                     <p className="text-xs font-bold text-cyan-300 mt-0.5">{metric.val ?? evaluations[idx].score}/10</p>
                                   </div>
                                 ))}
@@ -921,7 +921,7 @@ const InterviewPrep = () => {
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1 flex items-center gap-1">
                                   <ThumbsUp className="h-3 w-3" /> Strengths:
                                 </p>
-                                <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                                <ul className="list-disc list-inside text-[11px] text-zinc-400 space-y-0.5">
                                   {evaluations[idx].strengths.map((s, sI) => (
                                     <li key={sI}>{s}</li>
                                   ))}
@@ -934,7 +934,7 @@ const InterviewPrep = () => {
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
                                   <AlertCircle className="h-3 w-3" /> Areas to Improve:
                                 </p>
-                                <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                                <ul className="list-disc list-inside text-[11px] text-zinc-400 space-y-0.5">
                                   {evaluations[idx].improvements.map((imp, impI) => (
                                     <li key={impI}>{imp}</li>
                                   ))}
@@ -943,11 +943,11 @@ const InterviewPrep = () => {
                             )}
 
                             {evaluations[idx].modelAnswer && (
-                              <div className="pt-2 border-t border-white/5">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-1">
+                              <div className="pt-2 border-t border-white/[0.06]">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-blue-400 mb-1">
                                   Recommended STAR Model Answer:
                                 </p>
-                                <p className="text-[11px] text-slate-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
+                                <p className="text-[11px] text-zinc-300 italic bg-white/5 p-2.5 rounded-lg leading-relaxed">
                                   "{evaluations[idx].modelAnswer}"
                                 </p>
                               </div>
@@ -966,7 +966,7 @@ const InterviewPrep = () => {
           <section className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-                <Code className="h-4 w-4 text-indigo-400" />
+                <Code className="h-4 w-4 text-blue-400" />
                 Core Technical Subjects
               </h3>
               <form onSubmit={handleGenerateCustomTopic} className="flex gap-2 w-full sm:w-auto">
@@ -975,12 +975,12 @@ const InterviewPrep = () => {
                   value={customTopic}
                   onChange={e => setCustomTopic(e.target.value)}
                   placeholder="Any topic (e.g., System Design, React)..."
-                  className="flex-1 sm:w-64 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-white/10 focus:border-indigo-500/50 text-xs text-slate-100 placeholder-slate-500 outline-none"
+                  className="flex-1 sm:w-64 px-3 py-1.5 rounded-xl bg-[#111216] border border-white/[0.09] focus:border-indigo-500/50 text-xs text-zinc-100 placeholder-slate-500 outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!customTopic.trim() || customLoading}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center gap-1.5 disabled:opacity-40 shrink-0"
                 >
                   {customLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                   Generate
@@ -993,24 +993,24 @@ const InterviewPrep = () => {
             )}
 
             {customResults.length > 0 && (
-              <div className="glass-card p-5 rounded-2xl border border-indigo-500/25 space-y-3">
+              <div className="glass-card p-5 rounded-2xl border border-blue-500/20 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-blue-300 uppercase tracking-wider">
                     AI Interview Questions — {customResults[0].topic}
                   </h4>
                   <button
                     type="button"
                     onClick={() => setCustomResults([])}
-                    className="text-[10px] text-slate-500 hover:text-slate-300"
+                    className="text-[10px] text-zinc-500 hover:text-zinc-300"
                   >
                     Clear
                   </button>
                 </div>
                 <div className="space-y-2">
                   {customResults.map((item, idx) => (
-                    <div key={idx} className="bg-slate-950/40 border border-white/5 rounded-xl p-3.5 space-y-1.5">
+                    <div key={idx} className="bg-[#0C0D10] border border-white/[0.06] rounded-xl p-3.5 space-y-1.5">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-xs font-semibold text-slate-200">{item.name}</p>
+                        <p className="text-xs font-semibold text-zinc-200">{item.name}</p>
                         <BookmarkButton
                           active={isBookmarked(`interview:custom:${item.name}`)}
                           onClick={() => toggleBookmark({
@@ -1023,7 +1023,7 @@ const InterviewPrep = () => {
                           })}
                         />
                       </div>
-                      <p className="text-xs text-slate-400 leading-relaxed">{item.detail}</p>
+                      <p className="text-xs text-zinc-400 leading-relaxed">{item.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -1051,38 +1051,38 @@ const InterviewPrep = () => {
                         <h4 className="font-semibold text-sm text-white truncate">{topic.title}</h4>
                       </div>
                       {isTopicOpen ? (
-                        <ChevronUp className="h-4 w-4 text-slate-500 shrink-0" />
+                        <ChevronUp className="h-4 w-4 text-zinc-500 shrink-0" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 text-slate-500 shrink-0" />
+                        <ChevronDown className="h-4 w-4 text-zinc-500 shrink-0" />
                       )}
                     </button>
 
                     {isTopicOpen && (
-                      <div className="mt-4 pt-4 border-t border-white/5 space-y-2">
+                      <div className="mt-4 pt-4 border-t border-white/[0.06] space-y-2">
                         {mergedConcepts.map((concept, cIdx) => {
                           const isConceptOpen = expandedConcept === `${tIdx}-${cIdx}`;
                           return (
-                            <div key={cIdx} className="bg-slate-950/30 border border-white/5 rounded-xl overflow-hidden">
+                            <div key={cIdx} className="bg-[#0C0D10]/30 border border-white/[0.06] rounded-xl overflow-hidden">
                               <button
                                 onClick={() => setExpandedConcept(isConceptOpen ? null : `${tIdx}-${cIdx}`)}
                                 className="w-full px-4 py-3 flex items-center justify-between text-left gap-2"
                               >
-                                <span className="text-xs font-semibold text-slate-300">
+                                <span className="text-xs font-semibold text-zinc-300">
                                   {concept.name}
                                   {concept.isAi && (
-                                    <span className="ml-2 text-[9px] uppercase px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                                    <span className="ml-2 text-[9px] uppercase px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
                                       AI
                                     </span>
                                   )}
                                 </span>
                                 {isConceptOpen ? (
-                                  <ChevronUp className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                                  <ChevronUp className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
                                 ) : (
-                                  <ChevronDown className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                                  <ChevronDown className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
                                 )}
                               </button>
                               {isConceptOpen && (
-                                <div className="px-4 pb-3 text-xs text-slate-400 leading-relaxed border-t border-white/5 pt-2.5 flex items-start justify-between gap-2">
+                                <div className="px-4 pb-3 text-xs text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-2.5 flex items-start justify-between gap-2">
                                   <span>{concept.detail}</span>
                                   <BookmarkButton
                                     active={isBookmarked(`interview:tech:${topic.title}:${concept.name}`)}
@@ -1105,7 +1105,7 @@ const InterviewPrep = () => {
                           type="button"
                           onClick={() => handleGenerateTechQuestions(topic.title, topic.title)}
                           disabled={techLoading[topic.title]}
-                          className="w-full mt-2 px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
+                          className="w-full mt-2 px-3 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/15 flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all"
                         >
                           {techLoading[topic.title] ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                           {techLoading[topic.title] ? 'Generating...' : '✨ Generate More Questions'}

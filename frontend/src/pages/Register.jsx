@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import PrepNexLogo from '../components/PrepNexLogo';
 import { GoogleLogin } from '@react-oauth/google';
-import { GraduationCap, ArrowRight, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 
 const Register = () => {
   const { user, loading, register, loginWithGoogle } = useAuth();
@@ -19,12 +19,11 @@ const Register = () => {
   const [formError, setFormError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Form State
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  
+
   const [course, setCourse] = useState('BCA');
   const [branch, setBranch] = useState('');
   const [cgpa, setCgpa] = useState('');
@@ -58,7 +57,6 @@ const Register = () => {
     e.preventDefault();
     setFormError('');
 
-    // Prevent premature submission if user presses Enter on Step 1
     if (step === 1) {
       nextStep();
       return;
@@ -75,10 +73,8 @@ const Register = () => {
     }
 
     setIsLoading(true);
-    
-    // Parse skills list
     const skills = skillsText
-      ? skillsText.split(',').map(s => s.trim().toUpperCase()).filter(s => s.length > 0)
+      ? skillsText.split(',').map((s) => s.trim().toUpperCase()).filter((s) => s.length > 0)
       : [];
 
     const userData = {
@@ -89,7 +85,7 @@ const Register = () => {
       branch: branch.trim(),
       cgpa: parsedCgpa,
       graduationYear: parseInt(graduationYear, 10) || 2026,
-      skills
+      skills,
     };
 
     try {
@@ -103,46 +99,44 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-x-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-indigo-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-x-hidden">
+      <div className="w-full max-w-[440px] mb-5 flex items-center justify-between">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 border border-white/[0.08] hover:border-white/[0.16] px-2.5 py-1.5 rounded-md transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span>Back to Home</span>
+        </Link>
+        <PrepNexLogo size="sm" />
+      </div>
 
-      <div className="w-full max-w-lg glass-card p-5 sm:p-8 rounded-3xl relative overflow-hidden shadow-2xl border border-white/5">
-        
-        {/* Brand Header */}
-        <div className="mb-8">
-          <PrepNexLogo size="md" />
-        </div>
-
-        {/* Step Indicator */}
-        <div className="flex items-center justify-between mb-8">
+      <div className="w-full max-w-[440px] bg-[#111216] p-6 sm:p-7 rounded-xl border border-white/[0.08] space-y-6">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold text-white tracking-tight">Create Account</h1>
-            <p className="text-xs text-slate-400 mt-1">
-              {step === 1 ? 'Step 1: Personal Credentials' : 'Step 2: Academic Profile & Skills'}
+            <h1 className="text-xl font-semibold text-zinc-50 tracking-[-0.02em]">
+              Create account
+            </h1>
+            <p className="text-xs text-zinc-400 mt-1">
+              {step === 1 ? 'Step 1 of 2 · Account credentials' : 'Step 2 of 2 · Academic details'}
             </p>
           </div>
-          <div className="flex gap-1.5">
-            <span className={`w-6 h-1.5 rounded-full transition-all duration-300 ${step === 1 ? 'bg-indigo-500 w-8' : 'bg-slate-700'}`}></span>
-            <span className={`w-6 h-1.5 rounded-full transition-all duration-300 ${step === 2 ? 'bg-indigo-500 w-8' : 'bg-slate-700'}`}></span>
+          <div className="flex gap-1.5 pt-1.5">
+            <span className={`h-1 rounded-full transition-all ${step === 1 ? 'w-6 bg-blue-500' : 'w-4 bg-zinc-700'}`} />
+            <span className={`h-1 rounded-full transition-all ${step === 2 ? 'w-6 bg-blue-500' : 'w-4 bg-zinc-700'}`} />
           </div>
         </div>
 
         {formError && (
-          <div className="flex items-center gap-2.5 bg-red-500/10 border border-red-500/20 text-red-400 p-3.5 rounded-xl text-xs mb-6">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+          <div className="flex items-start gap-2 bg-rose-500/10 border border-rose-500/20 text-rose-300 px-3 py-2.5 rounded-lg text-xs">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{formError}</span>
           </div>
         )}
 
-        {/* Google Sign-In (always visible) */}
         {step === 1 && (
           <>
-            <div className="relative flex items-center gap-4 mb-6">
-              <div className="flex-1 h-px bg-white/10"></div>
-              <span className="text-[10px] text-slate-500 uppercase tracking-widest font-medium">or sign up with</span>
-              <div className="flex-1 h-px bg-white/10"></div>
-            </div>
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center">
               <GoogleLogin
                 onSuccess={async (credentialResponse) => {
                   setFormError('');
@@ -166,57 +160,64 @@ const Register = () => {
                 text="signup_with"
               />
             </div>
+
+            <div className="relative flex items-center gap-3">
+              <div className="flex-1 h-px bg-white/[0.07]" />
+              <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-medium">
+                or register with email
+              </span>
+              <div className="flex-1 h-px bg-white/[0.07]" />
+            </div>
           </>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* STEP 1: Personal Credentials */}
+        <form onSubmit={handleSubmit} className="space-y-4">
           {step === 1 && (
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Full Name</label>
+                <label className="text-xs font-medium text-zinc-300">Full name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Email Address</label>
+                <label className="text-xs font-medium text-zinc-300">Email</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="aarav@placement.com"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  placeholder="aarav@example.com"
+                  className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                   required
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Password</label>
+                  <label className="text-xs font-medium text-zinc-300">Password</label>
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                     required
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Confirm Password</label>
+                  <label className="text-xs font-medium text-zinc-300">Confirm password</label>
                   <input
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                     required
                   />
                 </div>
@@ -225,62 +226,61 @@ const Register = () => {
               <button
                 type="button"
                 onClick={nextStep}
-                className="w-full btn-gradient py-3 mt-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+                className="w-full saas-btn-primary h-10 mt-2 text-sm"
               >
-                Continue to Academic Details
+                Continue
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* STEP 2: Academic Profile & Skills */}
           {step === 2 && (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Course / Degree</label>
+                  <label className="text-xs font-medium text-zinc-300">Degree</label>
                   <select
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                   >
-                    <option value="BCA" className="bg-slate-900 text-slate-100">BCA</option>
-                    <option value="B.Tech" className="bg-slate-900 text-slate-100">B.Tech</option>
-                    <option value="MCA" className="bg-slate-900 text-slate-100">MCA</option>
-                    <option value="B.Sc" className="bg-slate-900 text-slate-100">B.Sc</option>
+                    <option value="BCA" className="bg-[#111216] text-zinc-100">BCA</option>
+                    <option value="B.Tech" className="bg-[#111216] text-zinc-100">B.Tech</option>
+                    <option value="MCA" className="bg-[#111216] text-zinc-100">MCA</option>
+                    <option value="B.Sc" className="bg-[#111216] text-zinc-100">B.Sc</option>
                   </select>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Graduation Year</label>
+                  <label className="text-xs font-medium text-zinc-300">Graduation year</label>
                   <select
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                   >
-                    <option value="2025" className="bg-slate-900 text-slate-100">2025</option>
-                    <option value="2026" className="bg-slate-900 text-slate-100">2026</option>
-                    <option value="2027" className="bg-slate-900 text-slate-100">2027</option>
-                    <option value="2028" className="bg-slate-900 text-slate-100">2028</option>
+                    <option value="2025" className="bg-[#111216] text-zinc-100">2025</option>
+                    <option value="2026" className="bg-[#111216] text-zinc-100">2026</option>
+                    <option value="2027" className="bg-[#111216] text-zinc-100">2027</option>
+                    <option value="2028" className="bg-[#111216] text-zinc-100">2028</option>
                   </select>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Branch / Specialization</label>
+                  <label className="text-xs font-medium text-zinc-300">Branch / Major</label>
                   <input
                     type="text"
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
-                    placeholder="Information Technology"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    placeholder="Computer Science"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                     required
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Current CGPA</label>
+                  <label className="text-xs font-medium text-zinc-300">CGPA</label>
                   <input
                     type="number"
                     step="0.01"
@@ -289,28 +289,30 @@ const Register = () => {
                     value={cgpa}
                     onChange={(e) => setCgpa(e.target.value)}
                     placeholder="8.50"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg saas-input text-sm tabular-nums"
                     required
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Technical Skills (comma-separated)</label>
+                <label className="text-xs font-medium text-zinc-300">
+                  Skills <span className="text-zinc-500 font-normal">(comma-separated)</span>
+                </label>
                 <input
                   type="text"
                   value={skillsText}
                   onChange={(e) => setSkillsText(e.target.value)}
-                  placeholder="React, Java, Node.js, Python, SQL"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  placeholder="React, Java, Python, SQL"
+                  className="w-full px-3 py-2 rounded-lg saas-input text-sm"
                 />
               </div>
 
-              <div className="flex gap-4 pt-4">
+              <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={prevStep}
-                  className="flex-1 bg-slate-900/60 hover:bg-slate-800/60 border border-white/10 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 saas-btn-secondary h-10 text-sm"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back
@@ -319,27 +321,27 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="flex-1 btn-gradient py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+                  className="flex-1 saas-btn-primary h-10 text-sm"
                 >
                   {isLoading ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Creating...
+                      Creating…
                     </>
                   ) : (
-                    'Register Account'
+                    'Create account'
                   )}
                 </button>
               </div>
             </div>
           )}
 
-          <div className="text-center text-xs text-slate-500 pt-4 border-t border-white/5">
+          <p className="text-center text-xs text-zinc-500 pt-4 border-t border-white/[0.06]">
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-400 hover:underline">
-              Sign In here
+            <Link to="/login" className="text-blue-400 hover:text-blue-300 font-medium">
+              Sign in
             </Link>
-          </div>
+          </p>
         </form>
       </div>
     </div>

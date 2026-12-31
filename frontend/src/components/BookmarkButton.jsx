@@ -10,13 +10,13 @@ const BookmarkButton = ({ active = false, onClick, className = '' }) => (
     }}
     title={active ? 'Remove bookmark' : 'Save for later'}
     aria-label={active ? 'Remove bookmark' : 'Save for later'}
-    className={`p-1.5 rounded-lg border transition-all shrink-0 ${
+    className={`p-1.5 rounded-md border transition-colors shrink-0 ${
       active
-        ? 'bg-amber-500/15 border-amber-500/30 text-amber-400'
-        : 'bg-slate-900/40 border-white/5 text-slate-500 hover:text-slate-200 hover:border-white/15'
+        ? 'bg-blue-500/10 border-blue-500/30 text-blue-400'
+        : 'bg-transparent border-white/[0.08] text-zinc-500 hover:text-zinc-200 hover:border-white/[0.16]'
     } ${className}`}
   >
-    <Bookmark className={`h-3.5 w-3.5 ${active ? 'fill-current' : ''}`} />
+    <Bookmark className={`h-3.5 w-3.5 ${active ? 'fill-current' : ''}`} strokeWidth={1.75} />
   </button>
 );
 

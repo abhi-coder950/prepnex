@@ -4,33 +4,34 @@ import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import BackButton from '../components/BackButton';
-import { 
-  LineChart, 
-  Line, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   AreaChart,
-  Area
+  Area,
 } from 'recharts';
-import { 
-  Award, 
-  BookOpen, 
-  Code, 
-  FileText, 
-  TrendingUp, 
-  Clock, 
+import {
+  BookOpen,
+  Code,
+  FileText,
+  TrendingUp,
+  Clock,
   ArrowUpRight,
   MessageSquare,
-  Target
+  Target,
+  User,
+  Flame,
+  Building2,
+  Bookmark,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Dashboard = () => {
   const { user, apiUrl } = useAuth();
-  
+
   const [stats, setStats] = useState({
     aptitudeCount: 0,
     avgAptitude: 0,
@@ -39,40 +40,54 @@ const Dashboard = () => {
     latestResumeScore: 0,
     readinessScore: 0,
     interviewReviewed: 0,
-    interviewTopics: 0
+    interviewTopics: 0,
   });
 
   const [scoreHistory, setScoreHistory] = useState([]);
   const [recentActivities, setRecentActivities] = useState([]);
   const [dailyStreak, setDailyStreak] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [displayStats, setDisplayStats] = useState({ aptitudeCount: 0, codingCount: 0, avgAptitude: 0, avgCoding: 0, readinessScore: 0, latestResumeScore: 0 });
+  const [displayStats, setDisplayStats] = useState({
+    aptitudeCount: 0,
+    codingCount: 0,
+    avgAptitude: 0,
+    avgCoding: 0,
+    readinessScore: 0,
+    latestResumeScore: 0,
+  });
 
-  // Profile completion calculation
   const profileCompletion = React.useMemo(() => {
     if (!user) return 0;
     const fields = [
-      user.name, user.mobile, user.dob, user.gender, user.city, user.state,
-      user.linkedinUrl, user.githubUrl, user.collegeName,
-      user.academicDetails?.course, user.academicDetails?.branch,
-      user.academicDetails?.cgpa, user.academicDetails?.graduationYear,
-      user.placementGoals?.targetRole, user.placementGoals?.dreamCompany,
-      user.resumePath
+      user.name,
+      user.mobile,
+      user.dob,
+      user.gender,
+      user.city,
+      user.state,
+      user.linkedinUrl,
+      user.githubUrl,
+      user.collegeName,
+      user.academicDetails?.course,
+      user.academicDetails?.branch,
+      user.academicDetails?.cgpa,
+      user.academicDetails?.graduationYear,
+      user.placementGoals?.targetRole,
+      user.placementGoals?.dreamCompany,
+      user.resumePath,
     ];
-    const skillBonus = (user.skills?.length > 0) ? 1 : 0;
-    const filled = fields.filter(f => f && String(f).trim() !== '').length + skillBonus;
+    const skillBonus = user.skills?.length > 0 ? 1 : 0;
+    const filled = fields.filter((f) => f && String(f).trim() !== '').length + skillBonus;
     return Math.round((filled / (fields.length + 1)) * 100);
   }, [user]);
 
-  // Animate counters on stats update
   useEffect(() => {
-    const animateValue = (key, target, duration = 800) => {
-      const start = 0;
+    const animateValue = (key, target, duration = 600) => {
       const increment = target / (duration / 16);
-      let current = start;
+      let current = 0;
       const timer = setInterval(() => {
         current = Math.min(current + increment, target);
-        setDisplayStats(prev => ({ ...prev, [key]: Math.round(current) }));
+        setDisplayStats((prev) => ({ ...prev, [key]: Math.round(current) }));
         if (current >= target) clearInterval(timer);
       }, 16);
     };
@@ -92,25 +107,18 @@ const Dashboard = () => {
       if (!token) return;
 
       try {
-        // Fetch Aptitude history
-        const aptRes = await fetch(`${apiUrl}/aptitude/history`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const aptData = await aptRes.json();
+        const [aptRes, codeRes, resumeRes] = await Promise.all([
+          fetch(`${apiUrl}/aptitude/history`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${apiUrl}/coding/history`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${apiUrl}/resume/history`, { headers: { Authorization: `Bearer ${token}` } }),
+        ]);
 
-        // Fetch Coding history
-        const codeRes = await fetch(`${apiUrl}/coding/history`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const codeData = await codeRes.json();
+        const [aptData, codeData, resumeData] = await Promise.all([
+          aptRes.json(),
+          codeRes.json(),
+          resumeRes.json(),
+        ]);
 
-        // Fetch Resume history
-        const resumeRes = await fetch(`${apiUrl}/resume/history`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const resumeData = await resumeRes.json();
-
-        // Calculate Stats
         const aptHistory = aptData.success ? aptData.history : [];
         const codingHistory = codeData.success ? codeData.history : [];
         const resumeHistory = resumeData.success ? resumeData.history : [];
@@ -118,17 +126,18 @@ const Dashboard = () => {
         const aptCount = aptHistory.length;
         const codeCount = codingHistory.length;
 
-        const avgApt = aptCount > 0 
-          ? Math.round(aptHistory.reduce((sum, r) => sum + r.score, 0) / aptCount)
-          : 0;
+        const avgApt =
+          aptCount > 0
+            ? Math.round(aptHistory.reduce((sum, r) => sum + r.score, 0) / aptCount)
+            : 0;
 
-        const avgCode = codeCount > 0
-          ? Math.round(codingHistory.reduce((sum, r) => sum + r.score, 0) / codeCount)
-          : 0;
+        const avgCode =
+          codeCount > 0
+            ? Math.round(codingHistory.reduce((sum, r) => sum + r.score, 0) / codeCount)
+            : 0;
 
         const resumeScore = resumeHistory.length > 0 ? resumeHistory[0].score : 0;
 
-        // Read interview progress from localStorage
         let interviewReviewed = 0;
         let interviewTopics = 0;
         try {
@@ -136,22 +145,33 @@ const Dashboard = () => {
           const storedTopics = JSON.parse(localStorage.getItem('interview_topics_explored') || '[]');
           interviewReviewed = Array.isArray(storedHr) ? storedHr.length : 0;
           interviewTopics = Array.isArray(storedTopics) ? storedTopics.length : 0;
-        } catch (e) {
-          // localStorage may be empty or corrupted
+        } catch {
+          // ignore
         }
 
-        // Placement Readiness Score Calculation
-        // Formula: 35% Aptitude, 35% Coding, 15% Interview, 15% Resume
         let readiness = 0;
         let dividers = 0;
-        if (avgApt > 0) { readiness += avgApt * 0.35; dividers += 0.35; }
-        if (avgCode > 0) { readiness += avgCode * 0.35; dividers += 0.35; }
-        if (interviewReviewed > 0) {
-          const interviewScore = Math.min(100, Math.round(((interviewReviewed / 5) * 50) + ((interviewTopics / 4) * 50)));
-          readiness += interviewScore * 0.15; dividers += 0.15;
+        if (avgApt > 0) {
+          readiness += avgApt * 0.35;
+          dividers += 0.35;
         }
-        if (resumeScore > 0) { readiness += resumeScore * 0.15; dividers += 0.15; }
-        
+        if (avgCode > 0) {
+          readiness += avgCode * 0.35;
+          dividers += 0.35;
+        }
+        if (interviewReviewed > 0) {
+          const interviewScore = Math.min(
+            100,
+            Math.round((interviewReviewed / 5) * 50 + (interviewTopics / 4) * 50)
+          );
+          readiness += interviewScore * 0.15;
+          dividers += 0.15;
+        }
+        if (resumeScore > 0) {
+          readiness += resumeScore * 0.15;
+          dividers += 0.15;
+        }
+
         const finalReadiness = dividers > 0 ? Math.round(readiness / dividers) : 0;
 
         setStats({
@@ -162,107 +182,89 @@ const Dashboard = () => {
           latestResumeScore: resumeScore,
           readinessScore: finalReadiness,
           interviewReviewed,
-          interviewTopics
+          interviewTopics,
         });
 
-        // Construct chart history
         const mergedHistory = [];
-        
-        // Add aptitude points
-        aptHistory.forEach(item => {
+        aptHistory.forEach((item) => {
           mergedHistory.push({
             date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
             timestamp: new Date(item.date).getTime(),
             score: item.score,
-            type: 'Aptitude'
+            type: 'Aptitude',
           });
         });
-
-        // Add coding points
-        codingHistory.forEach(item => {
+        codingHistory.forEach((item) => {
           mergedHistory.push({
             date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
             timestamp: new Date(item.date).getTime(),
             score: item.score,
-            type: 'Coding'
+            type: 'Coding',
           });
         });
-
-        // Sort by timestamp
         mergedHistory.sort((a, b) => a.timestamp - b.timestamp);
-        setScoreHistory(mergedHistory.slice(-8)); // Limit to last 8 attempts
+        setScoreHistory(mergedHistory.slice(-10));
 
-        // Activity list
         const activities = [];
-        aptHistory.slice(0, 3).forEach(a => {
+        aptHistory.slice(0, 3).forEach((a) => {
           activities.push({
-            title: `Completed ${a.category} Assessment`,
+            title: `${a.category} assessment`,
             desc: `Scored ${a.score}% (${a.correctAnswers}/${a.totalQuestions} correct)`,
             date: new Date(a.date),
             icon: BookOpen,
-            color: 'text-indigo-400'
           });
         });
-
-        codingHistory.slice(0, 3).forEach(c => {
+        codingHistory.slice(0, 3).forEach((c) => {
           activities.push({
-            title: `Submitted Solution for ${c.category}`,
-            desc: `Passed ${c.score}% of functional test cases`,
+            title: `${c.category} submission`,
+            desc: `Passed ${c.score}% of test cases`,
             date: new Date(c.date),
             icon: Code,
-            color: 'text-purple-400'
           });
         });
-
-        resumeHistory.slice(0, 1).forEach(r => {
+        resumeHistory.slice(0, 1).forEach((r) => {
           activities.push({
-            title: 'Uploaded Resume for AI Check',
-            desc: `Calculated Resume Rating: ${r.score}/100`,
+            title: 'AI resume analysis',
+            desc: `ATS score: ${r.score}/100`,
             date: new Date(r.analyzedAt),
             icon: FileText,
-            color: 'text-cyan-400'
           });
         });
 
-        // Add interview activity from localStorage
         try {
           const reviewedHr = JSON.parse(localStorage.getItem('interview_hr_reviewed') || '[]');
           const exploredTopics = JSON.parse(localStorage.getItem('interview_topics_explored') || '[]');
           if (Array.isArray(reviewedHr) && reviewedHr.length > 0) {
             activities.push({
-              title: `Reviewed ${reviewedHr.length} HR Question${reviewedHr.length > 1 ? 's' : ''}`,
-              desc: 'Practiced behavioral interview responses',
+              title: `Reviewed ${reviewedHr.length} HR question${reviewedHr.length > 1 ? 's' : ''}`,
+              desc: 'Behavioral interview practice',
               date: new Date(localStorage.getItem('interview_last_activity') || Date.now()),
               icon: MessageSquare,
-              color: 'text-pink-400'
             });
           }
           if (Array.isArray(exploredTopics) && exploredTopics.length > 0) {
             activities.push({
-              title: `Explored ${exploredTopics.length} Technical Topic${exploredTopics.length > 1 ? 's' : ''}`,
-              desc: 'Studied core CS interview concepts',
+              title: `Explored ${exploredTopics.length} core CS topic${exploredTopics.length > 1 ? 's' : ''}`,
+              desc: 'Technical interview study',
               date: new Date(localStorage.getItem('interview_last_activity') || Date.now()),
               icon: MessageSquare,
-              color: 'text-pink-400'
             });
           }
-        } catch (e) {
-          // Ignore localStorage errors
+        } catch {
+          // ignore
         }
 
         activities.sort((a, b) => b.date - a.date);
-        setRecentActivities(activities.slice(0, 4));
+        setRecentActivities(activities.slice(0, 5));
 
-        // Calculate consecutive daily streak from real activity timestamps
         const dayKey = (d) => {
           const dt = new Date(d);
           if (Number.isNaN(dt.getTime())) return null;
           return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
         };
-        const activeDays = new Set(activities.map(a => dayKey(a.date)).filter(Boolean));
+        const activeDays = new Set(activities.map((a) => dayKey(a.date)).filter(Boolean));
         let streak = 0;
         const cursor = new Date();
-        // Start from today, or yesterday if user hasn't done an activity yet today
         if (!activeDays.has(dayKey(cursor))) {
           cursor.setDate(cursor.getDate() - 1);
         }
@@ -271,7 +273,6 @@ const Dashboard = () => {
           cursor.setDate(cursor.getDate() - 1);
         }
         setDailyStreak(streak);
-
       } catch (err) {
         console.error('Error fetching dashboard statistics:', err);
       } finally {
@@ -282,52 +283,109 @@ const Dashboard = () => {
     fetchDashboardData();
   }, [apiUrl]);
 
+  const metricCards = [
+    {
+      label: 'Profile',
+      value: `${profileCompletion}%`,
+      meta: profileCompletion >= 80 ? 'Ready for drives' : 'Complete remaining fields',
+      to: '/profile',
+      icon: User,
+      progress: profileCompletion,
+    },
+    {
+      label: 'Aptitude',
+      value: `${displayStats.aptitudeCount}`,
+      unit: 'tests',
+      meta: `Average score ${displayStats.avgAptitude}%`,
+      to: '/aptitude',
+      icon: BookOpen,
+    },
+    {
+      label: 'Coding',
+      value: `${displayStats.codingCount}`,
+      unit: 'solved',
+      meta: `Average pass ${displayStats.avgCoding}%`,
+      to: '/coding',
+      icon: Code,
+    },
+    {
+      label: 'Resume ATS',
+      value: displayStats.latestResumeScore > 0 ? `${displayStats.latestResumeScore}` : '—',
+      unit: displayStats.latestResumeScore > 0 ? '/100' : '',
+      meta: stats.latestResumeScore > 0 ? 'Latest AI scan' : 'Upload to analyze',
+      to: '/resume',
+      icon: FileText,
+    },
+    {
+      label: 'Interview',
+      value: `${stats.interviewReviewed + stats.interviewTopics}`,
+      unit: 'items',
+      meta: `${stats.interviewReviewed} HR · ${stats.interviewTopics} topics`,
+      to: '/interview',
+      icon: MessageSquare,
+    },
+    {
+      label: 'Placement Prep',
+      value: '16',
+      unit: 'tracks',
+      meta: 'Course-wise roadmaps',
+      to: '/placement',
+      icon: Target,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
-        <Navbar title="Student Dashboard" />
-        
-        <main className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 max-w-7xl mx-auto">
-          <BackButton fallbackTo="/" label="Back" />
-          {/* Welcome banner */}
-          <div className="relative overflow-hidden rounded-3xl bg-slate-900/60 border border-white/5 p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none"></div>
-            
-            <div className="text-left">
-              <h2 className="text-2xl font-bold text-white tracking-tight">Welcome back, {user?.name?.split(' ')[0]}! 👋</h2>
-              <p className="text-xs text-slate-400 mt-1 max-w-xl">
-                Track your placement readiness across aptitude, coding, resume, and interviews — all in one place.
-              </p>
-              {user?.academicDetails?.course && (
-                <div className="flex flex-wrap items-center gap-2 mt-3">
-                  <span className="text-[10px] font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 px-2.5 py-1 rounded-lg uppercase">
-                    {user.academicDetails.course}{user.academicDetails.branch ? ` — ${user.academicDetails.branch}` : ''}
-                  </span>
-                  {user.collegeName && (
-                    <span className="text-[10px] font-bold bg-slate-800/60 text-slate-400 border border-white/5 px-2.5 py-1 rounded-lg">
-                      {user.collegeName}
-                    </span>
-                  )}
-                </div>
-              )}
+
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
+        <Navbar title="Dashboard" />
+
+        <main className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-6xl mx-auto">
+          <div className="flex items-center justify-between">
+            <BackButton fallbackTo="/" label="Back" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-xs font-medium text-zinc-300 tabular-nums">
+              <Flame className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.85} />
+              <span>{dailyStreak} day streak</span>
             </div>
-            
-            {/* Circular Readiness Gauge */}
-            <div className="flex items-center gap-4 bg-slate-950/40 border border-white/5 p-4 rounded-2xl shrink-0">
-              <div className="relative w-16 h-16 flex items-center justify-center">
-                <svg className="absolute w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+          </div>
+
+          {/* Header Overview Card */}
+          <section className="bg-[#111216] border border-white/[0.08] rounded-xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="min-w-0">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-zinc-50">
+                Welcome back, {user?.name?.split(' ')[0] || 'Student'}
+              </h2>
+              <p className="text-sm text-zinc-400 mt-1 max-w-lg">
+                Your live placement readiness summary across aptitude, coding, resume review, and interviews.
+              </p>
+              <div className="flex flex-wrap items-center gap-2 mt-3.5">
+                {user?.academicDetails?.course && (
+                  <span className="saas-badge">
+                    {user.academicDetails.course}
+                    {user.academicDetails.branch ? ` · ${user.academicDetails.branch}` : ''}
+                  </span>
+                )}
+                {user?.collegeName && (
+                  <span className="saas-badge text-zinc-400">{user.collegeName}</span>
+                )}
+              </div>
+            </div>
+
+            {/* Readiness Ring */}
+            <div className="flex items-center gap-4 bg-[#0C0D10] border border-white/[0.07] px-4 py-3 rounded-lg shrink-0 w-full md:w-auto">
+              <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+                <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 36 36">
                   <path
-                    className="text-slate-800"
-                    strokeWidth="3"
+                    className="text-white/[0.08]"
+                    strokeWidth="2.75"
                     stroke="currentColor"
                     fill="none"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-indigo-500 transition-all duration-1000 ease-out"
-                    strokeWidth="3"
+                    className="text-blue-500 transition-all duration-700 ease-out"
+                    strokeWidth="2.75"
                     strokeDasharray={`${displayStats.readinessScore}, 100`}
                     strokeLinecap="round"
                     stroke="currentColor"
@@ -335,246 +393,185 @@ const Dashboard = () => {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                 </svg>
-                <span className="text-sm font-bold text-white">{displayStats.readinessScore}%</span>
+                <span className="text-xs font-semibold text-zinc-50 tabular-nums">
+                  {displayStats.readinessScore}%
+                </span>
               </div>
-              <div className="text-left">
-                <h4 className="text-xs font-semibold text-slate-200">Readiness Score</h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">Overall Job Suitability</p>
-                <div className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] font-bold">
-                  <span>🔥</span>
-                  <span>{dailyStreak} Day Streak</span>
-                </div>
+              <div>
+                <p className="text-xs font-medium text-zinc-200">Placement Readiness</p>
+                <p className="text-[11px] text-zinc-500 mt-0.5">Weighted across all modules</p>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Analytics grid */}
-          <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-            {/* Profile Completion Card */}
-            <Link
-              to="/profile"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-violet-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-violet-500/10 border border-violet-500/20 p-2.5 rounded-xl text-violet-400">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-violet-400 transition-colors" />
-              </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-1">Profile</p>
-                <div className="w-full bg-slate-900 rounded-full h-1.5 mb-1.5 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-700 ${
-                      profileCompletion >= 80 ? 'bg-emerald-500' : profileCompletion >= 50 ? 'bg-yellow-500' : 'bg-violet-500'
-                    }`}
-                    style={{ width: `${profileCompletion}%` }}
-                  />
-                </div>
-                <p className={`text-lg font-bold ${
-                  profileCompletion >= 80 ? 'text-emerald-400' : profileCompletion >= 50 ? 'text-yellow-400' : 'text-violet-400'
-                }`}>{profileCompletion}%</p>
-                <p className="text-[10px] text-slate-400">Complete</p>
-              </div>
-            </Link>
+          {/* Compact Metric Grid (2 cols mobile, 3 cols desktop) */}
+          <section className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {metricCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.label}
+                  to={card.to}
+                  className="group bg-[#111216] hover:bg-[#15171C] border border-white/[0.08] hover:border-white/[0.14] rounded-xl p-4 sm:p-5 transition-colors flex flex-col justify-between min-h-[116px]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+                      <Icon className="h-3.5 w-3.5 text-zinc-500 group-hover:text-zinc-300 transition-colors" strokeWidth={1.75} />
+                      <span className="truncate">{card.label}</span>
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-zinc-600 group-hover:text-zinc-300 transition-colors shrink-0" />
+                  </div>
 
-            {/* Placement Prep Card */}
-            <Link
-              to="/placement"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-amber-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-amber-500/10 border border-amber-500/20 p-2 md:p-2.5 rounded-xl text-amber-400">
-                  <Target className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
-              </div>
-              <div className="mt-2 md:mt-3">
-                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Placement Prep</p>
-                <p className="text-xl md:text-2xl font-bold text-white">16 <span className="text-[10px] md:text-xs font-normal text-slate-400">courses</span></p>
-                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Course-wise roadmaps</p>
-              </div>
-            </Link>
+                  <div className="mt-3">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-semibold tracking-[-0.02em] text-zinc-50 tabular-nums leading-none">
+                        {card.value}
+                      </span>
+                      {card.unit && (
+                        <span className="text-xs text-zinc-500">{card.unit}</span>
+                      )}
+                    </div>
 
-            {/* Aptitude stats */}
-            <Link
-              to="/aptitude"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-indigo-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-indigo-500/10 border border-indigo-500/20 p-2 md:p-2.5 rounded-xl text-indigo-400">
-                  <BookOpen className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-indigo-400 transition-colors" />
-              </div>
-              <div className="mt-2 md:mt-3">
-                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Aptitude</p>
-                <p className="text-xl md:text-2xl font-bold text-white">{displayStats.aptitudeCount} <span className="text-[10px] md:text-xs font-normal text-slate-400">tests</span></p>
-                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Avg: {displayStats.avgAptitude}%</p>
-              </div>
-            </Link>
+                    {typeof card.progress === 'number' ? (
+                      <div className="w-full bg-white/[0.06] rounded-full h-1 mt-2.5 overflow-hidden">
+                        <div
+                          className="h-full bg-blue-500 rounded-full transition-all duration-500"
+                          style={{ width: `${card.progress}%` }}
+                        />
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-zinc-500 mt-2 truncate">{card.meta}</p>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </section>
 
-            {/* Coding stats */}
-            <Link
-              to="/coding"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-purple-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-purple-500/10 border border-purple-500/20 p-2 md:p-2.5 rounded-xl text-purple-400">
-                  <Code className="h-4 w-4 md:h-5 md:w-5" />
+          {/* Chart & Activity Row */}
+          <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+            {/* Performance Chart */}
+            <div className="bg-[#111216] border border-white/[0.08] rounded-xl p-5 lg:col-span-2 flex flex-col">
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <div>
+                  <h3 className="text-sm font-medium text-zinc-100">Performance trend</h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">Recent aptitude and coding scores</p>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-purple-400 transition-colors" />
+                <Clock className="h-4 w-4 text-zinc-600" />
               </div>
-              <div className="mt-2 md:mt-3">
-                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Coding</p>
-                <p className="text-xl md:text-2xl font-bold text-white">{displayStats.codingCount} <span className="text-[10px] md:text-xs font-normal text-slate-400">solved</span></p>
-                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">Avg: {displayStats.avgCoding}%</p>
-              </div>
-            </Link>
 
-            {/* Resume rating */}
-            <Link
-              to="/resume"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-cyan-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-cyan-500/10 border border-cyan-500/20 p-2 md:p-2.5 rounded-xl text-cyan-400">
-                  <FileText className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-cyan-400 transition-colors" />
-              </div>
-              <div className="mt-2 md:mt-3">
-                <p className="text-[11px] md:text-xs font-bold text-white mb-0.5 truncate">Resume</p>
-                <p className="text-xl md:text-2xl font-bold text-white">
-                  {displayStats.latestResumeScore > 0 ? `${displayStats.latestResumeScore}` : '—'} <span className="text-[10px] md:text-xs font-normal text-slate-400">/100</span>
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1 truncate">
-                  {stats.latestResumeScore > 0 ? 'AI analysis done' : 'Not analyzed yet'}
-                </p>
-              </div>
-            </Link>
-
-            {/* Quick action card - Refine Resume */}
-            <Link 
-              to="/resume"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] border-indigo-500/15"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-emerald-500/10 border border-emerald-500/20 p-2 md:p-2.5 rounded-xl text-emerald-400">
-                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5 text-slate-500 group-hover:text-indigo-400 transition-colors" />
-              </div>
-              <div className="mt-2 md:mt-3">
-                <p className="text-[11px] md:text-xs font-bold text-white truncate">Refine Resume</p>
-                <p className="text-[10px] text-slate-400 mt-0.5 md:mt-1">AI feedback to boost score</p>
-              </div>
-            </Link>
-
-            {/* Interview Prep stats */}
-            <Link
-              to="/interview"
-              className="glass-card glass-card-hover p-3.5 md:p-5 rounded-2xl text-left relative overflow-hidden flex flex-col justify-between min-h-[120px] md:min-h-[140px] transition-all hover:border-pink-500/20"
-            >
-              <div className="flex justify-between items-start">
-                <div className="bg-pink-500/10 border border-pink-500/20 p-2.5 rounded-xl text-pink-400">
-                  <MessageSquare className="h-5 w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 hover:text-pink-400 transition-colors" />
-              </div>
-              <div className="mt-3">
-                <p className="text-xs font-bold text-white mb-0.5">Interview</p>
-                <p className="text-2xl font-bold text-white">
-                  {stats.interviewReviewed + stats.interviewTopics > 0
-                    ? `${stats.interviewReviewed + stats.interviewTopics}`
-                    : '0'} <span className="text-xs font-normal text-slate-400">items</span>
-                </p>
-                <p className="text-[10px] text-slate-400 mt-1">
-                  {stats.interviewReviewed > 0 || stats.interviewTopics > 0
-                    ? `${stats.interviewReviewed} HR · ${stats.interviewTopics} topics`
-                    : 'Start preparing'}
-                </p>
-              </div>
-            </Link>
-          </div>
-
-          {/* Graph & Activity Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Performance chart */}
-            <div className="glass-card p-6 rounded-3xl lg:col-span-2 text-left space-y-6">
-              <h3 className="text-sm font-bold text-slate-200 tracking-tight flex items-center gap-2">
-                <Clock className="h-4.5 w-4.5 text-indigo-400" />
-                Preparation Performance Analytics
-              </h3>
-              
-              <div className="h-[260px] w-full">
+              <div className="h-[240px] w-full flex-1">
                 {scoreHistory.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={scoreHistory} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
+                    <AreaChart data={scoreHistory} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
                       <defs>
-                        <linearGradient id="scoreColor" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#6366F1" stopOpacity={0.25}/>
-                          <stop offset="95%" stopColor="#6366F1" stopOpacity={0.0}/>
+                        <linearGradient id="prepScoreFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#3B82F6" stopOpacity={0.18} />
+                          <stop offset="100%" stopColor="#3B82F6" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.03)" />
-                      <XAxis dataKey="date" stroke="#64748B" fontSize={10} tickLine={false} />
-                      <YAxis domain={[0, 100]} stroke="#64748B" fontSize={10} tickLine={false} />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: '#0F172A', 
-                          borderColor: 'rgba(255,255,255,0.08)',
-                          borderRadius: '12px',
-                          color: '#F8FAFC',
-                          fontSize: '11px'
-                        }} 
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                      <XAxis dataKey="date" stroke="#71717A" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis domain={[0, 100]} stroke="#71717A" fontSize={11} tickLine={false} axisLine={false} />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: '#14161B',
+                          borderColor: 'rgba(255,255,255,0.1)',
+                          borderRadius: '8px',
+                          color: '#FAFAFA',
+                          fontSize: '12px',
+                          boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
+                        }}
                       />
-                      <Area type="monotone" dataKey="score" stroke="#6366F1" strokeWidth={2} fillOpacity={1} fill="url(#scoreColor)" name="Score" />
+                      <Area
+                        type="monotone"
+                        dataKey="score"
+                        stroke="#3B82F6"
+                        strokeWidth={1.75}
+                        fillOpacity={1}
+                        fill="url(#prepScoreFill)"
+                        name="Score (%)"
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 text-xs">
-                    <TrendingUp className="h-8 w-8 text-slate-600 mb-2" />
-                    Take a test or practice coding to see score history.
+                  <div className="w-full h-full flex flex-col items-center justify-center text-center border border-dashed border-white/[0.08] rounded-lg px-4">
+                    <TrendingUp className="h-5 w-5 text-zinc-600 mb-2" />
+                    <p className="text-xs font-medium text-zinc-300">No attempts yet</p>
+                    <p className="text-[11px] text-zinc-500 mt-1">
+                      Take an aptitude test or submit a coding solution to populate your chart.
+                    </p>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Recent activity list */}
-            <div className="glass-card p-6 rounded-3xl text-left space-y-6 flex flex-col">
-              <h3 className="text-sm font-bold text-slate-200 tracking-tight flex items-center gap-2">
-                <Award className="h-4.5 w-4.5 text-indigo-400" />
-                Recent Prep Timeline
-              </h3>
+            {/* Recent Activity */}
+            <div className="bg-[#111216] border border-white/[0.08] rounded-xl p-5 flex flex-col">
+              <div className="mb-4">
+                <h3 className="text-sm font-medium text-zinc-100">Recent activity</h3>
+                <p className="text-xs text-zinc-500 mt-0.5">Latest sessions across modules</p>
+              </div>
 
-              <div className="flex-1 space-y-5 overflow-y-auto">
+              <div className="flex-1 divide-y divide-white/[0.05]">
                 {recentActivities.length > 0 ? (
                   recentActivities.map((act, idx) => {
                     const ActIcon = act.icon;
                     return (
-                      <div key={idx} className="flex gap-3">
-                        <div className={`mt-0.5 shrink-0 bg-slate-900 border border-white/5 p-2 rounded-lg ${act.color}`}>
-                          <ActIcon className="h-4 w-4" />
+                      <div key={idx} className="flex items-start gap-3 py-3 first:pt-1 last:pb-0">
+                        <div className="mt-0.5 p-1.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-zinc-400 shrink-0">
+                          <ActIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
                         </div>
-                        <div className="text-left flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-slate-200 truncate">{act.title}</p>
-                          <p className="text-[10px] text-slate-400 mt-0.5 truncate">{act.desc}</p>
-                          <p className="text-[9px] text-slate-500 mt-1 font-semibold uppercase">
-                            {new Date(act.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-medium text-zinc-200 truncate">{act.title}</p>
+                          <p className="text-[11px] text-zinc-500 mt-0.5 truncate">{act.desc}</p>
+                          <p className="text-[10px] text-zinc-600 mt-1 tabular-nums">
+                            {new Date(act.date).toLocaleDateString('en-US', {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
                           </p>
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="h-full flex flex-col items-center justify-center text-slate-500 text-xs pt-12">
-                    No recent activity found.
+                  <div className="h-full min-h-[140px] flex items-center justify-center text-xs text-zinc-500">
+                    No recent activity recorded.
                   </div>
                 )}
               </div>
             </div>
-          </div>
+          </section>
+
+          {/* Quick Shortcuts */}
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { label: 'Company Prep Packs', desc: '20+ recruiters + AI generator', to: '/hub/companies', icon: Building2 },
+              { label: 'Saved Questions', desc: 'Review bookmarked weak areas', to: '/saved', icon: Bookmark },
+              { label: 'Resume Analyzer', desc: 'Run ATS check & get fixes', to: '/resume', icon: FileText },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0E0F12] hover:bg-[#14161B] border border-white/[0.07] hover:border-white/[0.14] transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon className="h-4 w-4 text-zinc-400 group-hover:text-blue-400 transition-colors shrink-0" strokeWidth={1.75} />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-zinc-200 truncate">{item.label}</p>
+                      <p className="text-[11px] text-zinc-500 truncate">{item.desc}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-zinc-600 group-hover:text-zinc-300 shrink-0" />
+                </Link>
+              );
+            })}
+          </section>
         </main>
       </div>
     </div>

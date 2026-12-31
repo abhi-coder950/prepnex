@@ -18,14 +18,14 @@ import {
 } from 'lucide-react';
 
 const categoryColors = {
-  Engineering: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-  Computer: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+  Engineering: 'bg-blue-500/15 text-blue-300 border-blue-500/25',
+  Computer: 'bg-purple-500/20 text-zinc-200 border-purple-500/30',
   Commerce: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
   Management: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
   Science: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
   Arts: 'bg-pink-500/20 text-pink-300 border-pink-500/30',
   ITI: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-  Other: 'bg-slate-500/20 text-slate-300 border-slate-500/30',
+  Other: 'bg-slate-500/20 text-zinc-300 border-slate-500/30',
 };
 
 const difficultyColors = {
@@ -38,98 +38,98 @@ const difficultyColors = {
 
 const courseQuickActions = {
   btech: [
-    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-indigo-500 to-indigo-700' },
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
   ],
   be: [
-    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-indigo-500 to-indigo-700' },
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
   ],
   bca: [
-    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-indigo-500 to-indigo-700' },
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
   ],
   mca: [
-    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-indigo-500 to-indigo-700' },
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Coding Practice', path: '/coding', icon: Code, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
   ],
   diploma_engineering: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Trade Questions', path: '/aptitude/quiz/quantitative', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   polytechnic: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Trade Questions', path: '/aptitude/quiz/quantitative', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   bcom: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Reasoning Practice', path: '/aptitude/quiz/reasoning', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   mcom: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Reasoning Practice', path: '/aptitude/quiz/reasoning', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   bba: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Verbal Ability', path: '/aptitude/quiz/verbal', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   mba: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Verbal Ability', path: '/aptitude/quiz/verbal', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   bsc: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Subject MCQs', path: '/aptitude/quiz/quantitative', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   msc: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Subject MCQs', path: '/aptitude/quiz/quantitative', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   ba: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Verbal Ability', path: '/aptitude/quiz/verbal', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   ma: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Verbal Ability', path: '/aptitude/quiz/verbal', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   iti: [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Trade Questions', path: '/aptitude/quiz/quantitative', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
   'other-professional': [
-    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-purple-500 to-purple-700' },
-    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-pink-500 to-pink-700' },
+    { label: 'Aptitude Arena', path: '/aptitude', icon: Brain, color: 'from-zinc-700 to-zinc-800' },
+    { label: 'Interview Prep', path: '/interview', icon: MessageSquare, color: 'from-zinc-700 to-zinc-800' },
     { label: 'Resume Analyzer', path: '/resume', icon: BarChart3, color: 'from-emerald-500 to-emerald-700' },
     { label: 'Reasoning Practice', path: '/aptitude/quiz/reasoning', icon: Target, color: 'from-amber-500 to-amber-700' },
   ],
@@ -179,22 +179,22 @@ export default function CoursePrep() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
         <Sidebar />
-        <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+        <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
           <Navbar title="Course Not Found" />
           <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-center py-24">
-            <div className="glass-card p-12 rounded-3xl border border-white/5 max-w-md mx-auto">
+            <div className="glass-card p-12 rounded-xl border border-white/[0.06] max-w-md mx-auto">
               <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-6">
                 <BookOpen className="h-8 w-8 text-red-400" />
               </div>
               <h2 className="text-2xl font-bold text-white mb-3">Course Not Found</h2>
-              <p className="text-slate-400 text-sm mb-8">
+              <p className="text-zinc-400 text-sm mb-8">
                 The course you're looking for doesn't exist or has been removed.
               </p>
               <button
                 onClick={() => navigate('/placement')}
-                className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-all duration-300 inline-flex items-center gap-2"
+                className="px-6 py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-500 transition-all duration-300 inline-flex items-center gap-2"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Placement
@@ -207,63 +207,63 @@ export default function CoursePrep() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title={course.name || 'Course Prep'} />
         <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-8">
 
           <Link
             to="/placement"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Placement
           </Link>
 
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/30 via-slate-900/60 to-[#070A13] border border-white/5 p-8">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+          <div className="relative overflow-hidden rounded-xl bg-[#111216] border border-white/[0.08]">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none"></div>
             <div className="relative">
               <div className="flex items-center gap-3 mb-4">
                 <span className={`px-3 py-1 rounded-full text-xs font-medium border ${categoryColors[course.category] || categoryColors.Other}`}>
                   {course.category}
                 </span>
-                <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+                <div className="flex items-center gap-1.5 text-zinc-400 text-sm">
                   <BookOpen className="w-4 h-4" />
                   <span>{course.topics?.length || 0} topics</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+                <div className="flex items-center gap-1.5 text-zinc-400 text-sm">
                   <Clock className="w-4 h-4" />
                   <span>{totalHours} hrs</span>
                 </div>
               </div>
               <h1 className="text-3xl font-bold text-white mb-3">{course.name}</h1>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-2xl">{course.description}</p>
+              <p className="text-zinc-400 text-sm leading-relaxed max-w-2xl">{course.description}</p>
             </div>
           </div>
 
-          <div className="glass-card p-6 rounded-2xl border border-white/5">
+          <div className="glass-card p-6 rounded-2xl border border-white/[0.06]">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Target className="h-4 w-4 text-indigo-400" />
+                <Target className="h-4 w-4 text-blue-400" />
                 Course Progress
               </h3>
-              <span className="text-sm font-semibold text-indigo-300">
+              <span className="text-sm font-semibold text-blue-300">
                 {completedTopics.length}/{course.topics?.length || 0} completed
               </span>
             </div>
             <div className="w-full h-3 bg-slate-800/60 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${progress}%` }}
               ></div>
             </div>
-            <p className="text-xs text-slate-500 mt-2">{progress}% complete</p>
+            <p className="text-xs text-zinc-500 mt-2">{progress}% complete</p>
           </div>
 
           <section className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-indigo-400" />
+              <BookOpen className="h-4 w-4 text-blue-400" />
               Course Topics
             </h3>
 
@@ -278,7 +278,7 @@ export default function CoursePrep() {
                     className={`glass-card rounded-2xl border transition-all ${
                       isCompleted
                         ? 'border-emerald-500/20 ring-1 ring-emerald-500/10'
-                        : 'border-white/5'
+                        : 'border-white/[0.06]'
                     }`}
                   >
                     <div className="p-5">
@@ -290,7 +290,7 @@ export default function CoursePrep() {
                           {isCompleted ? (
                             <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                           ) : (
-                            <Circle className="h-5 w-5 text-slate-600 hover:text-indigo-400 transition-colors" />
+                            <Circle className="h-5 w-5 text-zinc-600 hover:text-blue-400 transition-colors" />
                           )}
                         </button>
 
@@ -300,7 +300,7 @@ export default function CoursePrep() {
                               <h4 className={`font-semibold text-sm ${isCompleted ? 'text-emerald-300 line-through opacity-80' : 'text-white'}`}>
                                 {topic.name}
                               </h4>
-                              <p className="text-xs text-slate-400 mt-1 line-clamp-2">{topic.description}</p>
+                              <p className="text-xs text-zinc-400 mt-1 line-clamp-2">{topic.description}</p>
                             </div>
                             <div className="flex items-center gap-2 ml-4">
                               <div className="flex items-center gap-2 flex-wrap">
@@ -314,14 +314,14 @@ export default function CoursePrep() {
                                     {d}
                                   </span>
                                 ))}
-                                <span className="flex items-center gap-1 text-xs text-slate-500">
+                                <span className="flex items-center gap-1 text-xs text-zinc-500">
                                   <Clock className="h-3 w-3" />
                                   {topicHours}h
                                 </span>
                               </div>
                               <button
                                 onClick={() => navigate(`/placement/course/${courseId}/topic/${topic.id}`)}
-                                className="shrink-0 px-4 py-2 rounded-xl bg-indigo-600/20 text-indigo-300 font-medium text-xs hover:bg-indigo-600 hover:text-white transition-all duration-300 flex items-center gap-1.5 border border-indigo-500/20 hover:border-indigo-500/50"
+                                className="shrink-0 px-4 py-2 rounded-xl bg-blue-500/10 text-blue-300 font-medium text-xs hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center gap-1.5 border border-blue-500/20 hover:border-indigo-500/50"
                               >
                                 Practice
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export default function CoursePrep() {
 
           <section className="space-y-4">
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-indigo-400" />
+              <BarChart3 className="h-4 w-4 text-blue-400" />
               Quick Actions
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -349,15 +349,15 @@ export default function CoursePrep() {
                   <Link
                     key={action.path}
                     to={action.path}
-                    className="glass-card p-5 rounded-2xl border border-white/5 hover:border-indigo-500/30 hover:scale-[1.02] transition-all duration-300 group"
+                    className="glass-card p-5 rounded-2xl border border-white/[0.06] hover:border-blue-500/25 hover:scale-[1.02] transition-all duration-300 group"
                   >
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center shadow-lg mb-3`}>
                       <ActionIcon className="h-6 w-6 text-white" />
                     </div>
-                    <h4 className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                    <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
                       {action.label}
                     </h4>
-                    <div className="flex items-center gap-1 text-xs text-slate-500 mt-1 group-hover:text-indigo-400 transition-colors">
+                    <div className="flex items-center gap-1 text-xs text-zinc-500 mt-1 group-hover:text-blue-400 transition-colors">
                       Go to section
                       <ChevronRight className="h-3 w-3" />
                     </div>

@@ -7,24 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        brandPrimary: '#6366F1',   // Indigo
-        brandSecondary: '#8B5CF6', // Violet
-        brandCyan: '#06B6D4',      // Cyan accent
-        darkBg: '#0B0F19',         // Deep slate background
-        darkSurface: '#111827',    // Gray-900 surface
-        darkCard: '#1F2937',       // Gray-800 card
+        // Refined neutral obsidian-zinc & subtle blue SaaS palette
+        canvas: '#09090B',
+        surface: '#0E0F12',
+        card: '#111216',
+        'card-hover': '#16181D',
+        brandPrimary: '#2563EB',
+        brandSecondary: '#3B82F6',
+        brandCyan: '#38BDF8',
+        darkBg: '#09090B',
+        darkSurface: '#0E0F12',
+        darkCard: '#111216',
       },
       fontFamily: {
-        sans: ['Inter', 'Outfit', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        glowIndigo: '0 0 15px rgba(99, 102, 241, 0.35)',
-        glowCyan: '0 0 15px rgba(6, 182, 212, 0.35)',
+        glass: '0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.6)',
+        panel: '0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55)',
+        subtle: '0 1px 2px 0 rgba(0, 0, 0, 0.3)',
+        glowIndigo: '0 1px 2px 0 rgba(0, 0, 0, 0.4)',
+        glowCyan: '0 1px 2px 0 rgba(0, 0, 0, 0.4)',
       },
-      backdropBlur: {
-        glass: '12px',
-      }
+      borderRadius: {
+        DEFAULT: '0.375rem',
+      },
     },
   },
   plugins: [],

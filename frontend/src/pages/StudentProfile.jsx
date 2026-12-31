@@ -106,10 +106,10 @@ const StudentProfile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       {/* Header */}
-      <div className="relative overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/5" />
+      <div className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="absolute inset-0 bg-transparent" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-8">
           <div className="mb-4">
             <BackButton fallbackTo="/dashboard" label="Back" />
@@ -117,7 +117,7 @@ const StudentProfile = () => {
           <div className="flex flex-col sm:flex-row items-start gap-6">
             {/* Avatar */}
             <div className="relative group">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white text-3xl font-bold border-4 border-[#070A13] overflow-hidden">
+              <div className="w-24 h-24 rounded-2xl bg-zinc-800 border border-white/[0.1] flex items-center justify-center text-white text-3xl font-bold border-4 border-[#070A13] overflow-hidden">
                 {(user?.profilePhoto || user?.avatar) ? (
                   <img src={user.profilePhoto || user.avatar} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
@@ -134,8 +134,8 @@ const StudentProfile = () => {
               <div className="flex items-start justify-between">
                 <div>
                   <h1 className="text-2xl font-bold mb-1">{profile.name}</h1>
-                  <p className="text-sm text-slate-400 mb-2">{profile.bio || 'No bio added yet.'}</p>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                  <p className="text-sm text-zinc-400 mb-2">{profile.bio || 'No bio added yet.'}</p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
                     {profile.course && <span className="flex items-center gap-1"><GraduationCap className="h-3.5 w-3.5" />{profile.course} {profile.branch}</span>}
                     {profile.semester && <span className="flex items-center gap-1"><BookOpen className="h-3.5 w-3.5" />Sem {profile.semester}</span>}
                     {profile.college && <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{profile.college}</span>}
@@ -143,7 +143,7 @@ const StudentProfile = () => {
                 </div>
                 <Link
                   to="/profile"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium hover:bg-indigo-500/20 transition-all"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium hover:bg-blue-500/15 transition-all"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                   Edit Profile
@@ -158,11 +158,11 @@ const StudentProfile = () => {
                   { label: 'Avg Score', value: `${profile.averageScore}%`, icon: TrendingUp, color: 'text-blue-400' },
                   { label: 'Achievements', value: ACHIEVEMENTS.filter(a => a.earned).length, icon: Award, color: 'text-amber-400' },
                 ].map((stat, i) => (
-                  <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/40 border border-white/5">
+                  <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0E0F12] border border-white/[0.06]">
                     <stat.icon className={`h-4 w-4 ${stat.color}`} />
                     <div>
                       <p className="text-sm font-bold text-white">{stat.value}</p>
-                      <p className="text-[10px] text-slate-500">{stat.label}</p>
+                      <p className="text-[10px] text-zinc-500">{stat.label}</p>
                     </div>
                   </div>
                 ))}
@@ -185,8 +185,8 @@ const StudentProfile = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
                       activeTab === tab.id
-                        ? 'bg-indigo-600/15 text-white border border-indigo-500/20'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                        ? 'bg-blue-500/10 text-white border border-blue-500/20'
+                        : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -206,14 +206,14 @@ const StudentProfile = () => {
                 className="space-y-6"
               >
                 {/* Profile Completion */}
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold text-white text-sm">Profile Completion</h3>
-                    <span className="text-lg font-bold text-indigo-400">{profile.profileCompletion}%</span>
+                    <span className="text-lg font-bold text-blue-400">{profile.profileCompletion}%</span>
                   </div>
-                  <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden mb-4">
+                  <div className="w-full bg-[#111216] h-2 rounded-full overflow-hidden mb-4">
                     <div
-                      className="bg-gradient-to-r from-indigo-500 to-violet-500 h-full rounded-full transition-all duration-500"
+                      className="bg-blue-500 h-full rounded-full transition-all duration-500"
                       style={{ width: `${profile.profileCompletion}%` }}
                     />
                   </div>
@@ -225,14 +225,14 @@ const StudentProfile = () => {
                         ) : (
                           <div className="w-3.5 h-3.5 rounded-full border border-slate-600" />
                         )}
-                        <span className={item.done ? 'text-slate-300' : 'text-slate-500'}>{item.label}</span>
+                        <span className={item.done ? 'text-zinc-300' : 'text-zinc-500'}>{item.label}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Overview Info */}
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <h3 className="font-semibold text-white text-sm mb-4">Profile Overview</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[
@@ -249,18 +249,18 @@ const StudentProfile = () => {
                       { label: 'State', value: profile.state || '—', icon: MapPin },
                       { label: 'Country', value: profile.country || '—', icon: MapPin },
                     ].map((item, i) => (
-                      <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-900/30 border border-white/5">
-                        <item.icon className="h-4 w-4 text-indigo-400 mt-0.5 shrink-0" />
+                      <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-[#111216]/30 border border-white/[0.06]">
+                        <item.icon className="h-4 w-4 text-blue-400 mt-0.5 shrink-0" />
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">{item.label}</p>
-                          <p className="text-xs text-slate-200">{item.value}</p>
+                          <p className="text-[10px] text-zinc-500 uppercase tracking-wider mb-0.5">{item.label}</p>
+                          <p className="text-xs text-zinc-200">{item.value}</p>
                         </div>
                       </div>
                     ))}
                   </div>
 
                   {/* Location Detection */}
-                  <div className="mt-4 pt-4 border-t border-white/5">
+                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
                     <button
                       onClick={handleDetectLocation}
                       disabled={detectingLocation}
@@ -269,7 +269,7 @@ const StudentProfile = () => {
                       {detectingLocation ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5" />}
                       {detectingLocation ? 'Detecting...' : 'Enable Location (Auto-detect City, State, Country)'}
                     </button>
-                    <p className="text-[10px] text-slate-500 mt-1.5">
+                    <p className="text-[10px] text-zinc-500 mt-1.5">
                       Click to auto-detect your location. You can also set it manually in your profile settings.
                     </p>
                   </div>
@@ -277,11 +277,11 @@ const StudentProfile = () => {
 
                 {/* Skills */}
                 {profile.skills.length > 0 && (
-                  <div className="glass-card rounded-2xl border border-white/5 p-6">
+                  <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                     <h3 className="font-semibold text-white text-sm mb-4">Skills</h3>
                     <div className="flex flex-wrap gap-2">
                       {profile.skills.map((skill, i) => (
-                        <span key={i} className="text-xs px-3 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-medium">
+                        <span key={i} className="text-xs px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium">
                           {skill}
                         </span>
                       ))}
@@ -297,17 +297,17 @@ const StudentProfile = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <h3 className="font-semibold text-white text-sm mb-4">Academic Progress</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     {[
-                      { label: 'Current Semester', value: profile.semester ? `${profile.semester}th` : '—', color: 'text-indigo-400' },
-                      { label: 'CGPA', value: profile.cgpa ? Number(profile.cgpa).toFixed(2) : '—', color: 'text-violet-400' },
+                      { label: 'Current Semester', value: profile.semester ? `${profile.semester}th` : '—', color: 'text-blue-400' },
+                      { label: 'CGPA', value: profile.cgpa ? Number(profile.cgpa).toFixed(2) : '—', color: 'text-zinc-300' },
                       { label: 'Course', value: profile.course || '—', color: 'text-emerald-400' },
                     ].map((stat, i) => (
-                      <div key={i} className="text-center p-4 rounded-xl bg-slate-900/40 border border-white/5">
+                      <div key={i} className="text-center p-4 rounded-xl bg-[#0E0F12] border border-white/[0.06]">
                         <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-                        <p className="text-[10px] text-slate-500 uppercase tracking-wider mt-1">{stat.label}</p>
+                        <p className="text-[10px] text-zinc-500 uppercase tracking-wider mt-1">{stat.label}</p>
                       </div>
                     ))}
                   </div>
@@ -320,10 +320,10 @@ const StudentProfile = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-semibold text-white text-sm">Achievements & Badges</h3>
-                    <span className="text-xs text-slate-500">{ACHIEVEMENTS.filter(a => a.earned).length}/{ACHIEVEMENTS.length} earned</span>
+                    <span className="text-xs text-zinc-500">{ACHIEVEMENTS.filter(a => a.earned).length}/{ACHIEVEMENTS.length} earned</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {ACHIEVEMENTS.map((achievement, i) => (
@@ -335,19 +335,19 @@ const StudentProfile = () => {
                         className={`p-4 rounded-xl border transition-all ${
                           achievement.earned
                             ? 'bg-gradient-to-br from-amber-500/5 to-orange-500/5 border-amber-500/20'
-                            : 'bg-slate-900/30 border-white/5 opacity-50'
+                            : 'bg-[#111216]/30 border-white/[0.06] opacity-50'
                         }`}
                       >
                         <div className="text-3xl mb-2">{achievement.icon}</div>
                         <h4 className="text-sm font-semibold text-white mb-0.5">{achievement.title}</h4>
-                        <p className="text-[11px] text-slate-400 mb-2">{achievement.description}</p>
+                        <p className="text-[11px] text-zinc-400 mb-2">{achievement.description}</p>
                         {achievement.earned ? (
                           <span className="text-[10px] text-amber-400 flex items-center gap-1">
                             <Trophy className="h-3 w-3" />
                             Earned {achievement.date}
                           </span>
                         ) : (
-                          <span className="text-[10px] text-slate-500">Not yet earned</span>
+                          <span className="text-[10px] text-zinc-500">Not yet earned</span>
                         )}
                       </motion.div>
                     ))}
@@ -361,32 +361,32 @@ const StudentProfile = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <h3 className="font-semibold text-white text-sm mb-4">Saved Courses</h3>
                   <div className="space-y-3">
                     {SAVED_COURSES.map((course, i) => (
                       <Link
                         key={i}
                         to={`/hub/course/${course.id}`}
-                        className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/30 border border-white/5 hover:border-white/10 transition-all cursor-pointer group"
+                        className="flex items-center gap-4 p-4 rounded-xl bg-[#111216]/30 border border-white/[0.06] hover:border-white/[0.09] transition-all cursor-pointer group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                           <BookOpen className="h-5 w-5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">{course.name}</h4>
-                          <p className="text-[10px] text-slate-500">Last accessed: {course.lastAccessed}</p>
+                          <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">{course.name}</h4>
+                          <p className="text-[10px] text-zinc-500">Last accessed: {course.lastAccessed}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm font-bold text-indigo-400">{course.progress}%</p>
-                          <div className="w-16 bg-slate-950 h-1.5 rounded-full overflow-hidden mt-1">
+                          <p className="text-sm font-bold text-blue-400">{course.progress}%</p>
+                          <div className="w-16 bg-[#0C0D10] h-1.5 rounded-full overflow-hidden mt-1">
                             <div
                               className="bg-indigo-500 h-full rounded-full"
                               style={{ width: `${course.progress}%` }}
                             />
                           </div>
                         </div>
-                        <ChevronRight className="h-4 w-4 text-slate-600 group-hover:text-indigo-400 transition-colors" />
+                        <ChevronRight className="h-4 w-4 text-zinc-600 group-hover:text-blue-400 transition-colors" />
                       </Link>
                     ))}
                   </div>
@@ -399,15 +399,15 @@ const StudentProfile = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <div className="glass-card rounded-2xl border border-white/5 p-6">
+                <div className="glass-card rounded-2xl border border-white/[0.06] p-6">
                   <h3 className="font-semibold text-white text-sm mb-4">Recently Studied Topics</h3>
                   <div className="space-y-3">
                     {RECENT_ACTIVITY.map((activity, i) => (
-                      <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-900/30 border border-white/5">
+                      <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-[#111216]/30 border border-white/[0.06]">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           activity.type === 'question' ? 'bg-emerald-500/10 text-emerald-400' :
                           activity.type === 'note' ? 'bg-blue-500/10 text-blue-400' :
-                          activity.type === 'mock' ? 'bg-purple-500/10 text-purple-400' :
+                          activity.type === 'mock' ? 'bg-white/[0.04] text-zinc-300' :
                           'bg-amber-500/10 text-amber-400'
                         }`}>
                           {activity.type === 'question' ? <Target className="h-4 w-4" /> :
@@ -416,8 +416,8 @@ const StudentProfile = () => {
                            <BookOpen className="h-4 w-4" />}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-medium text-slate-200 mb-0.5">{activity.title}</p>
-                          <p className="text-[10px] text-slate-500">{activity.time}</p>
+                          <p className="text-xs font-medium text-zinc-200 mb-0.5">{activity.title}</p>
+                          <p className="text-[10px] text-zinc-500">{activity.time}</p>
                         </div>
                         {activity.score && (
                           <span className="text-xs font-semibold text-emerald-400">{activity.score}</span>

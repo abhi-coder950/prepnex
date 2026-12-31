@@ -175,15 +175,15 @@ const AptitudeArena = () => {
   };
 
   const categories = [
-    { key: 'quantitative', colorClass: 'indigo', hoverBorder: 'hover:border-indigo-500/20' },
-    { key: 'reasoning', colorClass: 'purple', hoverBorder: 'hover:border-purple-500/20' },
+    { key: 'quantitative', colorClass: 'indigo', hoverBorder: 'hover:border-blue-500/20' },
+    { key: 'reasoning', colorClass: 'purple', hoverBorder: 'hover:border-white/[0.08]' },
     { key: 'verbal', colorClass: 'cyan', hoverBorder: 'hover:border-cyan-500/20' }
   ];
 
   return (
-    <div className="min-h-screen bg-[#070A13] text-slate-100 flex">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
       <Sidebar />
-      <div className="flex-1 pl-0 lg:pl-64 pt-16 w-full min-w-0 overflow-x-hidden">
+      <div className="flex-1 pl-0 lg:pl-60 pt-14 w-full min-w-0 overflow-x-hidden">
         <Navbar title="Aptitude Assessment Arena" />
 
         <main className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto text-left">
@@ -197,7 +197,7 @@ const AptitudeArena = () => {
               {/* Header */}
               <div className="text-left">
                 <h2 className="text-2xl font-bold text-white tracking-tight">Practice Assessments</h2>
-                <p className="text-sm text-slate-400 mt-2 max-w-xl">
+                <p className="text-sm text-zinc-400 mt-2 max-w-xl">
                   Select a category below to test your speed and accuracy. Each test includes 10 questions with a 10-minute timer.
                 </p>
               </div>
@@ -205,21 +205,21 @@ const AptitudeArena = () => {
               {/* Quick Stats */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="glass-card px-5 py-4 rounded-2xl flex items-center gap-4">
-                  <div className="bg-indigo-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-indigo-400">
+                  <div className="bg-blue-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-blue-400">
                     <Hash className="h-5 w-5" />
                   </div>
                   <div>
                     <p className="text-lg font-bold text-white">30</p>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Total Questions</p>
+                    <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Total Questions</p>
                   </div>
                 </div>
                 <div className="glass-card px-5 py-4 rounded-2xl flex items-center gap-4">
-                  <div className="bg-purple-500/10 w-10 h-10 rounded-xl flex items-center justify-center text-purple-400">
+                  <div className="bg-white/[0.04] w-10 h-10 rounded-xl flex items-center justify-center text-zinc-300">
                     <Target className="h-5 w-5" />
                   </div>
                   <div>
                     <p className="text-lg font-bold text-white">3</p>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Categories</p>
+                    <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Categories</p>
                   </div>
                 </div>
                 <div className="glass-card px-5 py-4 rounded-2xl flex items-center gap-4">
@@ -228,7 +228,7 @@ const AptitudeArena = () => {
                   </div>
                   <div>
                     <p className="text-lg font-bold text-white">10 min</p>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Per Test</p>
+                    <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Per Test</p>
                   </div>
                 </div>
               </div>
@@ -248,20 +248,20 @@ const AptitudeArena = () => {
                           <Icon className="h-6 w-6" />
                         </div>
                         <h3 className="font-semibold text-base text-white">{meta.title}</h3>
-                        <p className="text-slate-400 text-xs leading-relaxed">
+                        <p className="text-zinc-400 text-xs leading-relaxed">
                           {meta.description}
                         </p>
 
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2">
-                          <span className="text-[10px] font-bold bg-slate-900/60 text-slate-400 px-2.5 py-1 rounded-md border border-white/5">
+                          <span className="text-[10px] font-bold bg-[#111216] text-zinc-400 px-2.5 py-1 rounded-md border border-white/[0.06]">
                             {meta.questionCount} Questions
                           </span>
-                          <span className="text-[10px] font-bold bg-slate-900/60 text-slate-400 px-2.5 py-1 rounded-md border border-white/5">
+                          <span className="text-[10px] font-bold bg-[#111216] text-zinc-400 px-2.5 py-1 rounded-md border border-white/[0.06]">
                             <Clock className="h-3 w-3 inline mr-1" />
                             {meta.duration}
                           </span>
-                          <span className="text-[10px] font-bold bg-slate-900/60 text-slate-400 px-2.5 py-1 rounded-md border border-white/5">
+                          <span className="text-[10px] font-bold bg-[#111216] text-zinc-400 px-2.5 py-1 rounded-md border border-white/[0.06]">
                             {meta.difficulty}
                           </span>
                         </div>
@@ -284,30 +284,30 @@ const AptitudeArena = () => {
           {/* 2. Active Test Panel (API fallback path) */}
           {activeTest && questions.length > 0 && (
             <div className="space-y-6">
-              <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-indigo-500/20">
+              <div className="glass-card px-6 py-4 rounded-2xl flex items-center justify-between border-blue-500/20">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold bg-indigo-500/10 text-indigo-400 px-3 py-1.5 rounded-lg uppercase">
+                  <span className="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1.5 rounded-lg uppercase">
                     {category}
                   </span>
-                  <span className="text-xs text-slate-400 font-semibold">
+                  <span className="text-xs text-zinc-400 font-semibold">
                     Question {currentIdx + 1} of {questions.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-indigo-400 bg-indigo-500/5 px-4 py-2 rounded-xl border border-indigo-500/15">
+                <div className="flex items-center gap-2 text-blue-400 bg-white/[0.03] px-4 py-2 rounded-xl border border-white/[0.08]">
                   <Clock className="h-4 w-4" />
                   <span className="font-mono text-sm font-bold">{formatTime(timeLeft)}</span>
                 </div>
               </div>
 
-              <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#111216] h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-indigo-500 h-full transition-all duration-300"
                   style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
                 />
               </div>
 
-              <div className="glass-card p-8 rounded-3xl space-y-6">
-                <p className="text-slate-200 font-medium text-base leading-relaxed">
+              <div className="glass-card p-8 rounded-xl space-y-6">
+                <p className="text-zinc-200 font-medium text-base leading-relaxed">
                   {questions[currentIdx].question}
                 </p>
 
@@ -320,13 +320,13 @@ const AptitudeArena = () => {
                         onClick={() => handleSelectOption(questions[currentIdx]._id, oIdx)}
                         className={`w-full text-left px-5 py-4 rounded-xl border text-sm font-medium transition-all flex items-center gap-4
                           ${isSelected
-                            ? 'bg-indigo-600/10 border-indigo-500 text-indigo-200'
-                            : 'border-white/5 bg-slate-950/20 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 hover:border-white/10'}`}
+                            ? 'bg-blue-500/10 border-indigo-500 text-zinc-200'
+                            : 'border-white/[0.06] bg-[#0C0D10]/20 text-zinc-400 hover:text-zinc-200 hover:bg-[#0C0D10] hover:border-white/[0.09]'}`}
                       >
                         <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold border
                           ${isSelected
                             ? 'bg-indigo-500 border-indigo-400 text-white'
-                            : 'border-slate-700 text-slate-500'}`}
+                            : 'border-white/[0.1] text-zinc-500'}`}
                         >
                           {String.fromCharCode(65 + oIdx)}
                         </span>
@@ -341,7 +341,7 @@ const AptitudeArena = () => {
                 <button
                   onClick={() => setCurrentIdx(prev => Math.max(0, prev - 1))}
                   disabled={currentIdx === 0}
-                  className="bg-slate-900/60 border border-white/10 px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-slate-800/60 disabled:opacity-40 transition-colors"
+                  className="bg-[#111216] border border-white/[0.09] px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-slate-800/60 disabled:opacity-40 transition-colors"
                 >
                   Previous
                 </button>
@@ -368,23 +368,23 @@ const AptitudeArena = () => {
           {/* 3. Results Panel */}
           {result && (
             <div className="space-y-8">
-              <div className="glass-card p-8 rounded-3xl relative overflow-hidden border-indigo-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="glass-card p-8 rounded-xl relative overflow-hidden border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full hidden pointer-events-none" />
 
                 <div className="text-left">
-                  <span className="text-[10px] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 px-2.5 py-1 rounded-md">
+                  <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md">
                     Test Completed
                   </span>
                   <h2 className="text-2xl font-bold text-white mt-3">{result.category}</h2>
-                  <p className="text-xs text-slate-400 mt-1.5">
+                  <p className="text-xs text-zinc-400 mt-1.5">
                     You answered <strong className="text-white">{result.correctAnswers}</strong> out of <strong className="text-white">{result.totalQuestions}</strong> questions correctly.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-4 bg-slate-950/40 border border-white/5 p-4 rounded-2xl shrink-0">
+                <div className="flex items-center gap-4 bg-[#0C0D10] border border-white/[0.06] p-4 rounded-2xl shrink-0">
                   <div className="text-center">
-                    <span className="text-4xl font-extrabold text-indigo-400">{result.score}%</span>
-                    <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold mt-1">Final Score</p>
+                    <span className="text-4xl font-extrabold text-blue-400">{result.score}%</span>
+                    <p className="text-[9px] text-zinc-400 uppercase tracking-wider font-bold mt-1">Final Score</p>
                   </div>
                 </div>
               </div>
@@ -399,7 +399,7 @@ const AptitudeArena = () => {
                 </button>
                 <button
                   onClick={() => { setResult(null); setActiveTest(false); }}
-                  className="bg-slate-900 border border-white/10 px-5 py-3 rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors"
+                  className="bg-[#111216] border border-white/[0.09] px-5 py-3 rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors"
                 >
                   Back to Categories
                 </button>
@@ -418,39 +418,39 @@ const AptitudeArena = () => {
                       >
                         <div className="flex justify-between items-start gap-4">
                           <div className="text-left flex-1">
-                            <p className="text-slate-200 font-medium text-sm leading-relaxed">
+                            <p className="text-zinc-200 font-medium text-sm leading-relaxed">
                               {idx + 1}. {item.question}
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-xs font-semibold">
                               <div className="flex items-center gap-2">
-                                <span className="text-slate-500">Your Answer:</span>
+                                <span className="text-zinc-500">Your Answer:</span>
                                 {item.selectedOption !== undefined ? (
                                   <span className={`flex items-center gap-1.5 ${isCorrect ? 'text-emerald-400' : 'text-red-400'}`}>
                                     {isCorrect ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
                                     {item.options[item.selectedOption]}
                                   </span>
                                 ) : (
-                                  <span className="text-slate-500 italic">Not Answered</span>
+                                  <span className="text-zinc-500 italic">Not Answered</span>
                                 )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-slate-500">Correct Answer:</span>
+                                <span className="text-zinc-500">Correct Answer:</span>
                                 <span className="text-emerald-400 font-medium">{item.options[item.correctOption]}</span>
                               </div>
                             </div>
                           </div>
                           <button
                             onClick={() => toggleExplanation(item.questionId)}
-                            className="bg-slate-900 border border-white/5 p-1.5 rounded-lg text-slate-400 hover:text-slate-200"
+                            className="bg-[#111216] border border-white/[0.06] p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200"
                           >
                             {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                           </button>
                         </div>
                         {isExpanded && (
-                          <div className="mt-4 pt-4 border-t border-white/5 space-y-3 text-xs leading-relaxed text-left">
+                          <div className="mt-4 pt-4 border-t border-white/[0.06] space-y-3 text-xs leading-relaxed text-left">
                             {item.explanation && (
-                              <div className="bg-slate-950/20 p-3.5 rounded-xl text-slate-400">
-                                <p className="font-bold text-slate-300 mb-1">Standard Explanation:</p>
+                              <div className="bg-[#0C0D10]/20 p-3.5 rounded-xl text-zinc-400">
+                                <p className="font-bold text-zinc-300 mb-1">Standard Explanation:</p>
                                 {item.explanation}
                               </div>
                             )}
@@ -459,33 +459,33 @@ const AptitudeArena = () => {
                               <button
                                 onClick={() => handleGetAiExplanation(item)}
                                 disabled={loadingAiExpl[item.questionId]}
-                                className="bg-purple-950/40 hover:bg-purple-900/40 border border-purple-500/20 text-purple-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+                                className="bg-purple-950/40 hover:bg-purple-900/40 border border-white/[0.08] text-zinc-200 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
                               >
                                 {loadingAiExpl[item.questionId] ? (
                                   <>
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-purple-400" />
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-300" />
                                     Analyzing with AI...
                                   </>
                                 ) : (
                                   <>
-                                    <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+                                    <Sparkles className="h-3.5 w-3.5 text-zinc-300" />
                                     AI Speed Math Shortcut & Formulas
                                   </>
                                 )}
                               </button>
 
                               {aiExplanations[item.questionId] && (
-                                <div className="mt-2.5 bg-slate-950/80 border border-purple-500/20 p-3.5 rounded-xl space-y-2 text-slate-300">
+                                <div className="mt-2.5 bg-[#0C0D10]/80 border border-white/[0.08] p-3.5 rounded-xl space-y-2 text-zinc-300">
                                   {aiExplanations[item.questionId].keyFormula && (
-                                    <div className="text-[11px] bg-purple-500/10 border border-purple-500/20 p-2 rounded-lg text-purple-300 font-mono">
+                                    <div className="text-[11px] bg-white/[0.04] border border-white/[0.08] p-2 rounded-lg text-zinc-200 font-mono">
                                       <span className="font-bold">Key Formula: </span>
                                       {aiExplanations[item.questionId].keyFormula}
                                     </div>
                                   )}
 
                                   <div>
-                                    <p className="font-bold text-slate-200 text-[11px] mb-0.5">Step-by-Step Breakdown:</p>
-                                    <p className="text-slate-400">{aiExplanations[item.questionId].stepByStep}</p>
+                                    <p className="font-bold text-zinc-200 text-[11px] mb-0.5">Step-by-Step Breakdown:</p>
+                                    <p className="text-zinc-400">{aiExplanations[item.questionId].stepByStep}</p>
                                   </div>
 
                                   {aiExplanations[item.questionId].shortcutTrick && (

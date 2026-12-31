@@ -1,13 +1,13 @@
 import { getAuthToken } from '../utils/authStorage';
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Minus, Send, Trash2, Sparkles, Loader2 } from 'lucide-react';
+import { MessageSquare, X, Minus, Send, Trash2, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const WELCOME_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm **PrepNex AI Doubt Solver**. Ask me anything about:\n- DSA, C, Java, Python, JavaScript\n- Aptitude shortcuts & formulas\n- DBMS, OS, Networks, OOPs\n- Interview tips & resume advice"
+    "Hi! I'm **PrepNex AI**. Ask anything about:\n- DSA, C, Java, Python, JavaScript\n- Aptitude shortcuts & formulas\n- DBMS, OS, Networks, OOPs\n- Interview prep & resume advice"
 };
 
 function renderInline(text) {
@@ -15,7 +15,7 @@ function renderInline(text) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-white">
+        <strong key={idx} className="font-medium text-zinc-50">
           {part.slice(2, -2)}
         </strong>
       );
@@ -24,7 +24,7 @@ function renderInline(text) {
       return (
         <code
           key={idx}
-          className="px-1 py-0.5 rounded bg-slate-800/90 text-cyan-300 font-mono text-[11px]"
+          className="px-1 py-0.5 rounded bg-white/[0.06] text-blue-300 font-mono text-[11px]"
         >
           {part.slice(1, -1)}
         </code>
@@ -37,14 +37,14 @@ function renderInline(text) {
 function FormattedMessage({ content }) {
   const segments = String(content || '').split(/(```[\s\S]*?```)/g);
   return (
-    <div className="space-y-2 text-xs leading-relaxed">
+    <div className="space-y-2 text-[12.5px] leading-relaxed">
       {segments.map((seg, i) => {
         if (seg.startsWith('```') && seg.endsWith('```')) {
           const inner = seg.slice(3, -3).replace(/^[a-zA-Z0-9_+-]*\n/, '');
           return (
             <pre
               key={i}
-              className="p-2.5 rounded-lg bg-[#050811] border border-white/10 text-cyan-200 font-mono text-[11px] overflow-x-auto whitespace-pre"
+              className="p-2.5 rounded-lg bg-[#09090B] border border-white/[0.08] text-zinc-200 font-mono text-[11px] overflow-x-auto whitespace-pre"
             >
               <code>{inner.trim()}</code>
             </pre>
@@ -59,8 +59,8 @@ function FormattedMessage({ content }) {
               if (!trimmed) return <div key={j} className="h-1" />;
               if (/^[-*•]\s+/.test(trimmed)) {
                 return (
-                  <div key={j} className="flex items-start gap-1.5 pl-1">
-                    <span className="text-indigo-400 mt-0.5">•</span>
+                  <div key={j} className="flex items-start gap-2 pl-0.5">
+                    <span className="text-zinc-500 mt-0.5">—</span>
                     <span className="flex-1">{renderInline(trimmed.replace(/^[-*•]\s+/, ''))}</span>
                   </div>
                 );
@@ -140,7 +140,7 @@ const DoubtSolverChat = () => {
           : err.message || 'Something went wrong. Please try again.';
       setMessages(prev => [
         ...prev,
-        { id: `e-${Date.now()}`, role: 'assistant', content: `⚠️ ${msg}`, isError: true }
+        { id: `e-${Date.now()}`, role: 'assistant', content: msg, isError: true }
       ]);
     } finally {
       setLoading(false);
@@ -155,26 +155,24 @@ const DoubtSolverChat = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5">
       {isOpen && (
-        <div className="w-[calc(100vw-2rem)] sm:w-96 h-[min(520px,75vh)] bg-[#0B1020]/95 backdrop-blur-xl border border-indigo-500/25 rounded-2xl shadow-2xl shadow-indigo-950/60 flex flex-col overflow-hidden">
+        <div className="w-[calc(100vw-2rem)] sm:w-[380px] h-[min(500px,74vh)] bg-[#0E0F12] border border-white/[0.1] rounded-xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3 bg-gradient-to-r from-indigo-600/25 to-cyan-600/15 border-b border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-md shadow-indigo-500/30">
-                <Sparkles className="h-4 w-4 text-white" />
-              </div>
-              <div>
-                <h3 className="text-xs font-bold text-white leading-tight">AI Doubt Solver</h3>
-                <p className="text-[10px] text-cyan-300/80 leading-tight">PrepNex Placement Mentor</p>
-              </div>
+          <div className="px-4 h-12 bg-[#111216] border-b border-white/[0.07] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500" />
+              <h3 className="text-[13px] font-medium text-zinc-100">AI Doubt Solver</h3>
+              <span className="text-[10px] font-mono text-zinc-500 border border-white/[0.07] px-1.5 py-0.5 rounded">
+                BETA
+              </span>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={handleClear}
-                title="Clear chat"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/10 transition-colors"
+                title="Clear conversation"
+                className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -182,7 +180,7 @@ const DoubtSolverChat = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Minimize"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -190,7 +188,7 @@ const DoubtSolverChat = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Close"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -198,23 +196,23 @@ const DoubtSolverChat = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.map(msg => (
               <div
                 key={msg.id}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] px-3 py-2.5 rounded-2xl ${
+                  className={`max-w-[86%] px-3 py-2 rounded-lg ${
                     msg.role === 'user'
-                      ? 'bg-indigo-600 text-white rounded-br-sm'
+                      ? 'bg-zinc-100 text-zinc-950 font-medium'
                       : msg.isError
-                        ? 'bg-red-500/10 border border-red-500/25 text-red-300 rounded-bl-sm'
-                        : 'bg-slate-900/90 border border-white/10 text-slate-200 rounded-bl-sm'
+                        ? 'bg-rose-500/10 border border-rose-500/20 text-rose-300'
+                        : 'bg-[#14161B] border border-white/[0.07] text-zinc-200'
                   }`}
                 >
                   {msg.role === 'user' ? (
-                    <p className="text-xs leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                    <p className="text-[12.5px] leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                   ) : (
                     <FormattedMessage content={msg.content} />
                   )}
@@ -224,9 +222,9 @@ const DoubtSolverChat = () => {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="px-3 py-2 rounded-2xl rounded-bl-sm bg-slate-900/90 border border-white/10 text-slate-400 text-xs flex items-center gap-2">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-400" />
-                  <span>Thinking...</span>
+                <div className="px-3 py-2 rounded-lg bg-[#14161B] border border-white/[0.07] text-zinc-400 text-xs flex items-center gap-2">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-300" />
+                  <span>Thinking…</span>
                 </div>
               </div>
             )}
@@ -234,7 +232,7 @@ const DoubtSolverChat = () => {
           </div>
 
           {/* Input */}
-          <div className="p-3 border-t border-white/10 bg-[#070A13]/80">
+          <div className="p-3 border-t border-white/[0.07] bg-[#111216]">
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
@@ -242,15 +240,15 @@ const DoubtSolverChat = () => {
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder="Ask a doubt (Enter to send)..."
-                className="flex-1 resize-none max-h-24 bg-slate-900/80 border border-white/10 focus:border-indigo-500/50 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none transition-colors"
+                placeholder="Ask a doubt… (Enter to send)"
+                className="flex-1 resize-none max-h-24 bg-[#09090B] border border-white/[0.09] focus:border-blue-500/60 rounded-lg px-3 py-2 text-[12.5px] text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors"
               />
               <button
                 type="button"
                 onClick={handleSend}
                 disabled={!input.trim() || loading}
                 title="Send"
-                className="p-2 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
+                className="p-2 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 disabled:opacity-35 disabled:cursor-not-allowed transition-colors shrink-0"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -265,9 +263,16 @@ const DoubtSolverChat = () => {
         onClick={() => setIsOpen(prev => !prev)}
         aria-label="Toggle AI Doubt Solver"
         title="AI Doubt Solver"
-        className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white shadow-lg shadow-indigo-600/40 border border-white/15 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+        className="h-10 px-3.5 rounded-full bg-[#14161B] hover:bg-[#1B1E24] text-zinc-100 border border-white/[0.12] hover:border-white/[0.2] shadow-[0_8px_24px_rgba(0,0,0,0.5)] flex items-center gap-2 text-xs font-medium transition-colors"
       >
-        {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+        {isOpen ? (
+          <X className="h-4 w-4 text-zinc-300" />
+        ) : (
+          <>
+            <MessageSquare className="h-3.5 w-3.5 text-blue-400" strokeWidth={1.85} />
+            <span className="hidden sm:inline">Ask AI</span>
+          </>
+        )}
       </button>
     </div>
   );
